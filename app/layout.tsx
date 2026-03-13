@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Scripts from "./components/Scripts";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Meditek - Health & Medical",

@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-body font-normal text-text-body;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-body text-text-secondary font-sbold leading-[1.3] mt-0 mb-0;
+  }
+  
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  h4 { @apply text-h4; }
+  h5 { @apply text-h5; }
+  h6 { @apply text-h6; }
+  
+  p {
+    @apply text-p font-normal text-text-body mb-[15px] leading-[26px];
+  }
+  
+  a, button {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--clr-theme-primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(7, 108, 236, 0.18);
+    color: var(--clr-common-heading);
+  }
+  
+  input[type=text],
+  input[type=email],
+  input[type=tel],
+  input[type=number],
+  input[type=password],
+  textarea {
+    @apply outline-none bg-common-white h-[65px] w-full leading-[65px] text-base text-common-heading px-[26px] border border-[#E0E2E3];
+  }
+  
+  textarea {
+    @apply h-[150px] leading-normal py-[15px];
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .pulse-btn {
+    @apply inline-flex items-center justify-center w-[80px] h-[80px] leading-[80px] bg-common-white rounded-full text-common-black animate-[pulse_2s_infinite] hover:bg-theme-secondary hover:text-common-white;
+  }
+  .pulse-btn i {
+    @apply pl-[2px];
+  }
+
+  .fill-btn {
+    @apply text-base font-medium text-common-white bg-theme-secondary h-[60px] inline-flex items-center justify-center px-[35px] rounded-[50px] relative z-[1] overflow-hidden transition-all duration-500 capitalize gap-[5px];
+  }
+  .fill-btn:focus, .fill-btn:hover {
+    @apply text-common-white;
+  }
+  .fill-btn::before {
+    @apply content-[''] bg-theme-primary h-[450px] w-[200%] rounded-full absolute top-full left-1/2 -translate-x-1/2 transition-all duration-500;
+  }
+  .fill-btn i {
+    @apply text-common-white;
+  }
+  .fill-btn-inner, .fill-btn-hover, .fill-btn-normal {
+    @apply pointer-events-none flex gap-[7px] items-center;
+  }
+  .fill-btn-inner {
+    @apply relative;
+  }
+  .fill-btn-hover {
+    @apply absolute top-0 left-0 opacity-0 translate-y-[70%];
+  }
+  .fill-btn:hover .fill-btn-normal {
+    opacity: 0;
+    transform: translateY(-70%);
+    transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.2s linear;
+  }
+  .fill-btn:hover .fill-btn-hover {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1), opacity 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+  .fill-btn:hover::before {
+    transform: translate(-50%, -80%);
+  }
+  .fill-btn.secondary:hover::before {
+    @apply bg-text-secondary;
+  }
+
+  .border-btn {
+    @apply h-[50px] inline-flex items-center justify-center border-2 border-theme-secondary px-[30px] rounded-[30px] capitalize font-sbold text-text-secondary relative overflow-hidden transition-all duration-500 z-[1];
+  }
+  .border-btn::after {
+    @apply bg-theme-secondary content-[''] absolute z-[-1] w-[2px] h-[2px] top-1/2 left-[50%] -translate-x-1/2 -translate-y-1/2 opacity-0 rounded-full transition-all duration-[600ms];
+  }
+  .border-btn:hover {
+    @apply text-common-white border-transparent;
+  }
+  .border-btn:hover::after {
+    @apply h-[300px] w-[300px] opacity-100;
+  }
+
+  /* Homepage section utilities — scoped to home components */
+  .hs-section {
+    @apply py-28 md:py-[120px];
+  }
+
+  .hs-container {
+    @apply mx-auto px-4 sm:px-6 max-w-[1620px];
+  }
+
+  .hs-label {
+    @apply font-bold uppercase tracking-[1px] text-sm mb-3 block;
+  }
+}
+
+/* Hero viewport height — 100svh with 100vh fallback for mobile browser chrome stability */
+.hero-min-h {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--clr-theme-primary);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+body.mobile-menu-open,
+body.ui-overlay-open {
+  overflow: hidden;
+}
+
+.route-transition {
+  animation: route-fade-in 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  will-change: opacity, transform;
+}
+
+.route-transition main > * {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: section-fade-up 0.65s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+}
+
+.route-transition main > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+.route-transition main > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.route-transition main > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.route-transition main > *:nth-child(4) {
+  animation-delay: 0.22s;
+}
+
+.route-transition main > *:nth-child(5) {
+  animation-delay: 0.28s;
+}
+
+.route-transition main > *:nth-child(6) {
+  animation-delay: 0.34s;
+}
+
+.route-transition main > *:nth-child(n + 7) {
+  animation-delay: 0.38s;
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes section-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .route-transition,
+  .route-transition main > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

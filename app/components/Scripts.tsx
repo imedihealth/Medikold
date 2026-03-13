@@ -1,40 +1,181 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+
+function initPlugins() {
+  const jq = (window as any).jQuery;
+  if (!jq) {
+    return;
+  }
+
+  const setBodyOverlayState = () => {
+    const hasOpenLayer =
+      jq(".offcanvas__overlay").hasClass("overlay-open") ||
+      jq(".df-search-area").hasClass("opened") ||
+      jq(".body-overlay").hasClass("opened");
+
+    document.body.classList.toggle("ui-overlay-open", hasOpenLayer);
+  };
+
+  const closeLayers = () => {
+    jq(".offcanvas__info").removeClass("info-open");
+    jq(".offcanvas__overlay").removeClass("overlay-open");
+    jq(".df-search-area").removeClass("opened");
+    jq(".body-overlay").removeClass("opened");
+    setBodyOverlayState();
+  };
+
+  jq("#preloader").fadeOut(350);
+
+  jq(".offcanvas__close, .offcanvas__overlay")
+    .off("click.codexOffcanvasClose")
+    .on("click.codexOffcanvasClose", function () {
+      jq(".offcanvas__info").removeClass("info-open");
+      jq(".offcanvas__overlay").removeClass("overlay-open");
+      setBodyOverlayState();
+    });
+
+  jq(".sidebar__toggle, .offcanvas-open-btn")
+    .off("click.codexOffcanvasOpen")
+    .on("click.codexOffcanvasOpen", function () {
+      jq(".offcanvas__info").addClass("info-open");
+      jq(".offcanvas__overlay").addClass("overlay-open");
+      setBodyOverlayState();
+    });
+
+  jq(".search-toggle-open")
+    .off("click.codexSearchOpen")
+    .on("click.codexSearchOpen", function () {
+      jq(".df-search-area").addClass("opened");
+      jq(".body-overlay").addClass("opened");
+      setBodyOverlayState();
+    });
+
+  jq(".df-search-close-btn, .tp-search-close-btn, .body-overlay")
+    .off("click.codexSearchClose")
+    .on("click.codexSearchClose", function () {
+      closeLayers();
+    });
+
+  jq(document)
+    .off("keydown.codexEscape")
+    .on("keydown.codexEscape", function (event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        closeLayers();
+      }
+    });
+
+  jq("a[href='#']")
+    .off("click.codexNoopAnchor")
+    .on("click.codexNoopAnchor", function (event: Event) {
+      event.preventDefault();
+    });
+
+  jq("form[action='#']")
+    .off("submit.codexNoopForm")
+    .on("submit.codexNoopForm", function (event: Event) {
+      event.preventDefault();
+    });
+
+  jq("[data-background]").each(function (this: HTMLElement) {
+    jq(this).css("background-image", "url(" + jq(this).attr("data-background") + ")");
+  });
+
+  const progressPath = document.querySelector(".backtotop-wrap path") as SVGPathElement | null;
+  if (progressPath) {
+    const pathLength = progressPath.getTotalLength();
+    progressPath.style.transition = "none";
+    progressPath.style.strokeDasharray = `${pathLength} ${pathLength}`;
+    progressPath.style.strokeDashoffset = String(pathLength);
+    progressPath.getBoundingClientRect();
+    progressPath.style.transition = "stroke-dashoffset 10ms linear";
+
+    const updateProgress = () => {
+      const scroll = jq(window).scrollTop();
+      const height = jq(document).height() - jq(window).height();
+      const progress = pathLength - (scroll * pathLength) / height;
+      progressPath.style.strokeDashoffset = String(progress);
+    };
+
+    updateProgress();
+    jq(window).off("scroll.codexBttProgress").on("scroll.codexBttProgress", updateProgress);
+    jq(window)
+      .off("scroll.codexBttVisibility")
+      .on("scroll.codexBttVisibility", function () {
+        if (jq(window as any).scrollTop() > 150) {
+          jq(".backtotop-wrap").addClass("active-progress");
+        } else {
+          jq(".backtotop-wrap").removeClass("active-progress");
+        }
+      });
+    jq(".backtotop-wrap")
+      .off("click.codexBttClick")
+      .on("click.codexBttClick", function (event: Event) {
+        event.preventDefault();
+        jq("html, body").animate({ scrollTop: 0 }, 550);
+      });
+  }
+
+  if (jq(".counter").length && typeof (jq.fn as any).counterUp === "function") {
+    jq(".counter").counterUp({ delay: 10, time: 1000 });
+  }
+
+  const win = window as any;
+  if (typeof win.WOW !== "undefined") {
+    if (win.__wowInstance) {
+      win.__wowInstance.sync?.();
+    } else {
+      win.__wowInstance = new win.WOW({ mobile: false, live: false });
+      win.__wowInstance.init();
+    }
+  }
+
+  if (typeof jq.fn.magnificPopup === "function") {
+    jq(".popup-image").magnificPopup({ type: "image", gallery: { enabled: true } });
+    jq(".popup-video").magnificPopup({ type: "iframe" });
+  }
+}
 
 export default function Scripts() {
-    return (
-        <>
-            {/* JS loaded after hydration — order matters because jQuery plugins depend on jQuery */}
-            <Script src="/assets/js/jquery-3.6.0.min.js" strategy="beforeInteractive" />
-            <Script src="/assets/js/waypoints.min.js" strategy="afterInteractive" />
-            <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />
-            <Script src="/assets/js/meanmenu.min.js" strategy="afterInteractive" />
-            <Script src="/assets/js/swiper.min.js" strategy="afterInteractive" />
-            <Script src="/assets/js/slick.min.js" strategy="afterInteractive" />
-            <Script src="/assets/js/magnific-popup.min.js" strategy="afterInteractive" />
-            <Script src="/assets/js/counterup.js" strategy="afterInteractive" />
-            <Script src="/assets/js/wow.js" strategy="afterInteractive" />
-            <Script src="/assets/js/ajax-form.js" strategy="afterInteractive" />
-            <Script src="/assets/js/beforeafter.jquery-1.0.0.min.js" strategy="afterInteractive" />
-            {/*
-        main.js uses $(window).on('load', ...) to hide the preloader.
-        In Next.js, window's load event fires BEFORE afterInteractive scripts run,
-        so the callback never executes and the preloader stays forever.
-        Fix: use onLoad to explicitly dismiss the preloader after main.js loads.
-      */}
-            <Script
-                src="/assets/js/main.js"
-                strategy="afterInteractive"
-                onLoad={() => {
-                    const jq = (window as any).jQuery;
-                    if (jq) {
-                        setTimeout(() => {
-                            jq("#preloader").fadeOut(500);
-                        }, 300);
-                    }
-                }}
-            />
-        </>
-    );
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      initPlugins();
+    }, 140);
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  return (
+    <>
+      <Script src="/assets/js/jquery-3.6.0.min.js" strategy="beforeInteractive" />
+      <Script src="/assets/js/waypoints.min.js" strategy="afterInteractive" />
+      <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />
+      <Script src="/assets/js/swiper.min.js" strategy="afterInteractive" />
+      <Script src="/assets/js/slick.min.js" strategy="afterInteractive" />
+      <Script src="/assets/js/magnific-popup.min.js" strategy="afterInteractive" />
+      <Script src="/assets/js/counterup.js" strategy="afterInteractive" />
+      <Script src="/assets/js/wow.js" strategy="afterInteractive" />
+      <Script src="/assets/js/ajax-form.js" strategy="afterInteractive" />
+      <Script src="/assets/js/beforeafter.jquery-1.0.0.min.js" strategy="afterInteractive" />
+      <Script
+        src="/assets/js/main.js"
+        strategy="afterInteractive"
+        onLoad={() => {
+          const jq = (window as any).jQuery;
+          if (!jq) {
+            return;
+          }
+
+          setTimeout(() => {
+            jq("#preloader").fadeOut(350);
+          }, 180);
+        }}
+      />
+    </>
+  );
 }
