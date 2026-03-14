@@ -28,20 +28,32 @@ const infoItems = [
 
 export default function AboutSection() {
   const [active, setActive] = useState(0);
-  const timerRef = useRef(null);
-  const startX = useRef(null);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const startX = useRef<number | null>(null);
 
   // Auto-advance every 4s
   useEffect(() => {
     timerRef.current = setInterval(() => {
       setActive(a => (a + 1) % carouselImages.length);
     }, 4000);
-    return () => clearInterval(timerRef.current);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
   }, []);
 
-  const go = (idx) => {
-    clearInterval(timerRef.current);
+  const go = (idx: number) => {
+    if (timerRef.current) clearInterval(timerRef.current);
     setActive(idx);
+    timerRef.current = setInterval(() => {
+      setActive(a => (a + 1) % carouselImages.length);
+    }, 4000);
+  };
+
+  const handleDragEnd = (e: React.DragEvent | React.TouchEvent, info?: any) => {
+    const endX = 'changedTouches' in e ? e.changedTouches[0].clientX : e.clientX;
+    const diff = (startX.current || 0) - endX;
+
+    if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
       setActive(a => (a + 1) % carouselImages.length);
     }, 4000);
@@ -50,8 +62,8 @@ export default function AboutSection() {
   const prev = () => go((active - 1 + carouselImages.length) % carouselImages.length);
   const next = () => go((active + 1) % carouselImages.length);
 
-  const onTouchStart = (e) => { startX.current = e.touches[0].clientX; };
-  const onTouchEnd = (e) => {
+  const onTouchStart = (e: React.TouchEvent) => { startX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e: React.TouchEvent) => {
     if (startX.current === null) return;
     const dx = e.changedTouches[0].clientX - startX.current;
     if (dx < -40) next();

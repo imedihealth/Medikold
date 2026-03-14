@@ -6,19 +6,19 @@ import Link from "next/link";
 const fadeUp = (delay = 0) => ({
   initial: { y: 28, opacity: 0 },
   animate: { y: 0, opacity: 1 },
-  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
 });
 
 const popIn = (delay = 0) => ({
   initial: { scale: 0.82, opacity: 0 },
   animate: { scale: 1, opacity: 1 },
-  transition: { duration: 0.7, delay, ease: [0.34, 1.56, 0.64, 1] },
+  transition: { duration: 0.7, delay, ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number] },
 });
 
 const slideIn = (x = -60, delay = 0) => ({
   initial: { x, opacity: 0 },
   animate: { x: 0, opacity: 1 },
-  transition: { duration: 0.65, delay, ease: [0.34, 1.56, 0.64, 1] },
+  transition: { duration: 0.65, delay, ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number] },
 });
 
 export default function MedikoldHero() {

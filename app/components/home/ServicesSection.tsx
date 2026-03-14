@@ -294,7 +294,11 @@ export default function ServicesSection() {
                     alt={s.title}
                     onError={e => {
                       e.currentTarget.style.display = "none";
-                      e.currentTarget.parentElement.querySelector(".mks-img-ph").style.display = "flex";
+                      const parent = e.currentTarget.parentElement;
+                      if (parent) {
+                        const ph = parent.querySelector(".mks-img-ph") as HTMLElement | null;
+                        if (ph) ph.style.display = "flex";
+                      }
                     }}
                   />
                   <div className="mks-img-ph" style={{ display: "none" }}>🏥</div>

@@ -330,7 +330,8 @@ export default function WhyChooseSection() {
                       alt={p.name}
                       onError={e => {
                         e.currentTarget.style.display = "none";
-                        e.currentTarget.nextSibling.style.display = "flex";
+                        const sibling = e.currentTarget.nextSibling as HTMLElement | null;
+                        if (sibling) sibling.style.display = "flex";
                       }}
                     />
                     <div className="mkw-partner-ph" style={{ display: "none" }}>{p.name}</div>
@@ -361,7 +362,11 @@ export default function WhyChooseSection() {
                       alt={item.title}
                       onError={e => {
                         e.currentTarget.style.display = "none";
-                        e.currentTarget.parentElement.querySelector(".mkw-card-ph").style.display = "flex";
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                          const ph = parent.querySelector(".mkw-card-ph") as HTMLElement | null;
+                          if (ph) ph.style.display = "flex";
+                        }
                       }}
                     />
                     <div className="mkw-card-ph" style={{ display: "none" }}>🏥</div>

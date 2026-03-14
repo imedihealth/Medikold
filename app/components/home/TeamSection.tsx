@@ -283,7 +283,8 @@ export default function TeamSection() {
                   alt={m.name}
                   onError={e => {
                     e.currentTarget.style.display = "none";
-                    e.currentTarget.nextSibling.style.display = "flex";
+                    const sibling = e.currentTarget.nextSibling as HTMLElement | null;
+                    if (sibling) sibling.style.display = "flex";
                   }}
                 />
                 <div className="mktm-ph" style={{ display: "none" }}>👨‍⚕️</div>

@@ -41,13 +41,13 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [active, setActive] = useState(0);
-  const startX = useRef(null);
+  const startX = useRef<number | null>(null);
 
   const prev = () => setActive(a => (a - 1 + testimonials.length) % testimonials.length);
   const next = () => setActive(a => (a + 1) % testimonials.length);
 
-  const onTouchStart = e => { startX.current = e.touches[0].clientX; };
-  const onTouchEnd = e => {
+  const onTouchStart = (e: React.TouchEvent) => { startX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e: React.TouchEvent) => {
     if (startX.current === null) return;
     const dx = e.changedTouches[0].clientX - startX.current;
     if (dx < -40) next();
@@ -304,7 +304,8 @@ export default function TestimonialsSection() {
                           alt={t.name}
                           onError={e => {
                             e.currentTarget.style.display = "none";
-                            e.currentTarget.nextSibling.style.display = "flex";
+                            const sibling = e.currentTarget.nextSibling as HTMLElement | null;
+                            if (sibling) sibling.style.display = "flex";
                           }}
                         />
                         <div className="mkt-avatar-ph" style={{ display: "none" }}>👤</div>
