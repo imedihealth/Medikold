@@ -1,10 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { useBgImageLoader } from "@/app/hooks/useBgImageLoader";
 
 export default function HeroSection() {
+  const bgStatus = useBgImageLoader("/assets/imgs/hero/hero-1.png");
+  const bgClass =
+    bgStatus === "loaded" ? "hero-bg-loaded" : bgStatus === "error" ? "" : "hero-bg-loading";
+
   return (
-    <section className="relative hero-min-h min-h-[700px] flex items-center overflow-hidden z-10">
+    <section className="relative hero-min-h min-h-[700px] flex items-center overflow-hidden z-10 pt-[72px]">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat z-[-1]"
+        className={`absolute inset-0 bg-cover bg-center bg-no-repeat z-[-1] ${bgClass}`}
         style={{ backgroundImage: "url('/assets/imgs/hero/hero-1.png')" }}
       />
       <div className="hs-container">

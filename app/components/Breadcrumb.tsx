@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useBgImageLoader } from "@/app/hooks/useBgImageLoader";
 
 interface BreadcrumbItem {
     label: string;
@@ -11,10 +14,14 @@ interface BreadcrumbProps {
 }
 
 export default function Breadcrumb({ title, items }: BreadcrumbProps) {
+    const bgStatus = useBgImageLoader("/assets/imgs/bg/breadcrumb-bg.jpg");
+    const bgClass =
+        bgStatus === "loaded" ? "breadcrumb-bg-loaded" : bgStatus === "error" ? "" : "hero-bg-loading";
+
     return (
-        <div className="relative z-10 bg-theme-primary py-24 overflow-hidden">
+        <div className="relative z-10 bg-theme-primary py-64 mt-12 overflow-hidden">
             <div
-                className="absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat opacity-[0.2]"
+                className={`absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat opacity-[0.2] ${bgClass}`}
                 style={{ backgroundImage: "url('/assets/imgs/bg/breadcrumb-bg.jpg')" }}
             ></div>
             <div className="container mx-auto px-4 max-w-[1620px]">

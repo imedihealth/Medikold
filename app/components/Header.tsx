@@ -119,12 +119,12 @@ export default function Header({ variant = "solid" }: HeaderProps) {
           <div className="flex items-center justify-between py-4 lg:py-0">
             <div className="flex-shrink-0">
               <Link href="/" className="inline-flex items-center" aria-label="Meditek Home">
-                <img src="/assets/imgs/logo/logo.svg" alt="Meditek" className="h-10" />
+                <img src="/assets/imgs/logo/logo.svg" alt="Meditek" className="h-8" />
               </Link>
             </div>
 
             <div className="hidden flex-grow lg:block">
-              <nav className="flex h-[100px] items-center justify-center gap-8" aria-label="Main">
+              <nav className="flex h-[72px] items-center justify-center gap-8" aria-label="Main">
                 {desktopMenu.map((item) => {
                   const active = isMenuItemActive(item);
 
@@ -133,11 +133,10 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                       <div key={item.key} className="h-full">
                         <Link
                           href={item.href ?? "/"}
-                          className={`relative inline-flex h-full items-center text-base font-semibold transition-colors ${
-                            active
-                              ? "text-theme-primary"
-                              : "text-common-heading hover:text-theme-secondary"
-                          }`}
+                          className={`relative inline-flex h-full items-center gap-4 font-semibold transition-colors ${active
+                            ? "text-theme-primary"
+                            : "text-common-heading hover:text-theme-secondary"
+                            }`}
                         >
                           {item.label}
                         </Link>
@@ -149,25 +148,23 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                     <div key={item.key} className="group relative flex h-full items-center">
                       <Link
                         href={item.href ?? item.children[0].href}
-                        className={`inline-flex items-center gap-1 text-base font-semibold transition-colors ${
-                          active
-                            ? "text-theme-primary"
-                            : "text-common-heading group-hover:text-theme-secondary"
-                        }`}
+                        className={`inline-flex items-center gap-1 text-base font-semibold transition-colors ${active
+                          ? "text-theme-primary"
+                          : "text-common-heading group-hover:text-theme-secondary"
+                          }`}
                       >
                         {item.label}
                         <i className="fa-regular fa-angle-down text-sm" aria-hidden="true"></i>
                       </Link>
-                      <ul className="invisible absolute left-0 top-[100px] z-50 flex w-[230px] translate-y-3 flex-col border-t-4 border-theme-secondary bg-white py-2 opacity-0 shadow-xl transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                      <ul className="invisible absolute left-0 top-[72px] z-50 flex w-[230px] translate-y-3 flex-col border-t-4 border-theme-secondary bg-white py-2 opacity-0 shadow-xl transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                         {item.children.map((child) => (
                           <li key={child.href}>
                             <Link
                               href={child.href}
-                              className={`block px-6 py-2.5 transition-all ${
-                                startsWithRoute(pathname, child.href)
-                                  ? "translate-x-1 text-theme-primary"
-                                  : "text-text-body hover:translate-x-1 hover:text-theme-secondary"
-                              }`}
+                              className={`block px-6 py-2.5 transition-all ${startsWithRoute(pathname, child.href)
+                                ? "translate-x-1 text-theme-primary"
+                                : "text-text-body hover:translate-x-1 hover:text-theme-secondary"
+                                }`}
                             >
                               {child.label}
                             </Link>
@@ -182,12 +179,12 @@ export default function Header({ variant = "solid" }: HeaderProps) {
 
             <div className="flex items-center gap-5">
               <div className="hidden items-center gap-3 xl:flex">
-                <div className="flex h-[45px] w-[45px] items-center justify-center rounded-full bg-theme-secondary/10 text-theme-secondary">
+                <div className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-theme-secondary/10 text-theme-secondary">
                   <img src="/assets/imgs/svg/phone-call.svg" alt="Phone" className="w-5" />
                 </div>
                 <a
                   href="tel:+380961381876"
-                  className="text-lg font-bold text-common-heading transition-colors hover:text-theme-secondary"
+                  className="text-base font-bold text-common-heading transition-colors hover:text-theme-secondary"
                 >
                   +380961381876
                 </a>
@@ -235,19 +232,16 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                 aria-label="Toggle mobile menu"
               >
                 <span
-                  className={`block h-[2px] w-6 bg-current transition-all ${
-                    isMobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
-                  }`}
+                  className={`block h-[2px] w-6 bg-current transition-all ${isMobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
+                    }`}
                 ></span>
                 <span
-                  className={`block h-[2px] w-6 bg-current transition-all ${
-                    isMobileMenuOpen ? "opacity-0" : ""
-                  }`}
+                  className={`block h-[2px] w-6 bg-current transition-all ${isMobileMenuOpen ? "opacity-0" : ""
+                    }`}
                 ></span>
                 <span
-                  className={`block h-[2px] w-6 bg-current transition-all ${
-                    isMobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
-                  }`}
+                  className={`block h-[2px] w-6 bg-current transition-all ${isMobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
+                    }`}
                 ></span>
               </button>
             </div>
@@ -256,9 +250,8 @@ export default function Header({ variant = "solid" }: HeaderProps) {
 
         <div
           id="mobile-main-menu"
-          className={`w-full overflow-hidden border-t border-gray-100 bg-white transition-all duration-300 lg:hidden ${
-            isMobileMenuOpen ? "max-h-[520px]" : "max-h-0"
-          }`}
+          className={`w-full overflow-hidden border-t border-gray-100 bg-white transition-all duration-300 lg:hidden ${isMobileMenuOpen ? "max-h-[520px]" : "max-h-0"
+            }`}
         >
           <nav className="flex flex-col px-4 py-2" aria-label="Mobile">
             {desktopMenu.map((item) => {
@@ -270,9 +263,8 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                     key={item.key}
                     href={item.href ?? "/"}
                     onClick={closeMobileMenu}
-                    className={`border-b border-gray-100 py-3 font-medium transition-colors ${
-                      active ? "text-theme-primary" : "hover:text-theme-secondary"
-                    }`}
+                    className={`border-b border-gray-100 py-3 font-medium transition-colors ${active ? "text-theme-primary" : "hover:text-theme-secondary"
+                      }`}
                   >
                     {item.label}
                   </Link>
@@ -285,35 +277,31 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                 <div key={item.key} className="flex flex-col">
                   <button
                     type="button"
-                    className={`flex items-center justify-between border-b border-gray-100 py-3 text-left font-medium transition-colors ${
-                      active ? "text-theme-primary" : "hover:text-theme-secondary"
-                    }`}
+                    className={`flex items-center justify-between border-b border-gray-100 py-3 text-left font-medium transition-colors ${active ? "text-theme-primary" : "hover:text-theme-secondary"
+                      }`}
                     onClick={() => setOpenDropdown((prev) => (prev === item.key ? null : item.key))}
                     aria-expanded={isOpen}
                   >
                     <span>{item.label}</span>
                     <i
-                      className={`fa-regular fa-angle-down transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`fa-regular fa-angle-down transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
                       aria-hidden="true"
                     ></i>
                   </button>
                   <div
-                    className={`overflow-hidden bg-gray-50 pl-4 transition-all duration-300 ${
-                      isOpen ? "max-h-48 py-2" : "max-h-0"
-                    }`}
+                    className={`overflow-hidden bg-gray-50 pl-4 transition-all duration-300 ${isOpen ? "max-h-48 py-2" : "max-h-0"
+                      }`}
                   >
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
                         onClick={closeMobileMenu}
-                        className={`block py-2 text-sm transition-colors ${
-                          startsWithRoute(pathname, child.href)
-                            ? "text-theme-primary"
-                            : "hover:text-theme-secondary"
-                        }`}
+                        className={`block py-2 text-sm transition-colors ${startsWithRoute(pathname, child.href)
+                          ? "text-theme-primary"
+                          : "hover:text-theme-secondary"
+                          }`}
                       >
                         {child.label}
                       </Link>
