@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "./Header";
+import { ModernNavbar } from "./ModernNavbar";
 import Footer from "./Footer";
 import RouteTransition from "./RouteTransition";
 
@@ -139,7 +139,7 @@ export default function PageShell({ children, headerVariant = "solid" }: PageShe
             <div className="offcanvas__overlay-white"></div>
             {/* Offcanvas area end */}
 
-            <Header variant={headerVariant} />
+            <ModernNavbar />
 
             <div id="page-content" tabIndex={-1}>
                 <RouteTransition>{children}</RouteTransition>

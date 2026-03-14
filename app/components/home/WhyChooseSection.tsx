@@ -1,130 +1,408 @@
-import Link from "next/link";
-import type { WhyItem } from "./types";
+"use client";
 
-const items: WhyItem[] = [
-  { icon: "icon-01.png", title: "More experience", n: "01", active: true },
-  { icon: "icon-02.png", title: "Innovation with impact", n: "02" },
-  { icon: "icon-03.png", title: "The right answers", n: "03" },
-  { icon: "icon-04.png", title: "You come first", n: "04" },
+import { useState } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
+
+const items = [
+  {
+    img: "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
+    title: "More Experience",
+    desc: "Decades of combined medical expertise delivered right to your doorstep — trusted care when and where you need it.",
+    n: "01",
+    accent: "#4B55FB",
+    tagBg: "#ECEEFF",
+    tagColor: "#4B55FB",
+  },
+  {
+    img: "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg",
+    title: "Innovation with Impact",
+    desc: "From ECG at home to real-time diagnostics, we bring the latest medical technology to every Jodhpur family.",
+    n: "02",
+    accent: "#FF6B54",
+    tagBg: "#FFEBE7",
+    tagColor: "#C94B35",
+  },
+  {
+    img: "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg",
+    title: "The Right Answers",
+    desc: "Clear, honest medical guidance from qualified professionals — so you always know what's best for your health.",
+    n: "03",
+    accent: "#16a34a",
+    tagBg: "#DCFCE7",
+    tagColor: "#16a34a",
+  },
+  {
+    img: "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg",
+    title: "You Come First",
+    desc: "Every care plan is built around you — 24/7 availability, 15-minute response, zero compromise on quality.",
+    n: "04",
+    accent: "#4B55FB",
+    tagBg: "#ECEEFF",
+    tagColor: "#4B55FB",
+  },
+];
+
+const partners = [
+  { name: "BTL", img: "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg" },
+  { name: "InBody", img: "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg" },
+  { name: "Excobio", img: "/WhatsApp Image 2026-03-12 at 21.54.40.jpeg" },
+  { name: "EMA Aesthetics", img: "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg" },
 ];
 
 export default function WhyChooseSection() {
+  const [active, setActive] = useState(0);
+
   return (
-    <section className="hs-section">
-      <div className="hs-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Sticky sidebar */}
-          <div className="lg:col-span-4">
-            <div className="sticky top-32">
-              <span className="hs-label text-theme-primary">why Us</span>
-              <h2 className="text-common-heading text-4xl md:text-5xl font-bold leading-tight mb-6">
-                Why choose Meditek?
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+        .mkw-section {
+          background: #fff;
+          padding: clamp(72px, 10vw, 128px) clamp(20px, 5vw, 60px);
+          font-family: 'DM Sans', sans-serif;
+          position: relative; overflow: hidden;
+        }
+        .mkw-dotgrid {
+          position: absolute; inset: 0;
+          background-image: radial-gradient(circle, #dddbd4 1px, transparent 1px);
+          background-size: 32px 32px;
+          opacity: 0.22; pointer-events: none;
+        }
+        .mkw-inner {
+          max-width: 1100px; margin: 0 auto;
+          position: relative; z-index: 1;
+        }
+
+        /* ── LAYOUT: sidebar + cards ── */
+        .mkw-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: clamp(40px, 6vw, 80px);
+          align-items: start;
+        }
+        @media (min-width: 960px) {
+          .mkw-grid { grid-template-columns: 360px 1fr; }
+        }
+
+        /* ── SIDEBAR ── */
+        .mkw-sidebar { }
+        @media (min-width: 960px) {
+          .mkw-sidebar { position: sticky; top: 120px; }
+        }
+        .mkw-eyebrow {
+          display: inline-flex; align-items: center; gap: 7px;
+          background: #ECEEFF; color: #4B55FB;
+          font-size: 12px; font-weight: 600;
+          letter-spacing: 0.05em; padding: 5px 14px;
+          border-radius: 100px; margin-bottom: 18px;
+          border: 1px solid #D4D8FF;
+        }
+        .mkw-title {
+          font-family: 'DM Serif Display', Georgia, serif;
+          font-size: clamp(32px, 4vw, 52px);
+          color: #111118; line-height: 0.94;
+          letter-spacing: -0.02em; font-weight: 400;
+          margin: 0 0 16px;
+        }
+        .mkw-title em { color: #4B55FB; font-style: italic; }
+        .mkw-desc {
+          font-size: clamp(14px, 1.1vw, 16px);
+          color: #6B6B7B; line-height: 1.75;
+          margin: 0 0 32px; max-width: 340px;
+        }
+        .mkw-cta-row {
+          display: flex; align-items: center;
+          gap: 16px; flex-wrap: wrap;
+          margin-bottom: 40px;
+        }
+        .mkw-btn {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: #4B55FB; color: white;
+          border-radius: 100px; font-weight: 600;
+          font-size: 14px; padding: 13px 28px;
+          box-shadow: 0 8px 24px rgba(75,85,251,0.25);
+          text-decoration: none; white-space: nowrap;
+          transition: transform 0.15s, box-shadow 0.15s;
+          font-family: 'DM Sans', sans-serif;
+        }
+        .mkw-btn:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(75,85,251,0.34); }
+        .mkw-phone {
+          display: flex; align-items: center; gap: 9px;
+        }
+        .mkw-phone-ring {
+          width: 40px; height: 40px; border-radius: 50%;
+          border: 1.5px solid #E2E2E8; background: #F9F9FC;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 16px; flex-shrink: 0;
+        }
+        .mkw-phone a {
+          font-size: 15px; font-weight: 700; color: #111118;
+          text-decoration: none; transition: color 0.15s;
+          font-family: 'DM Sans', sans-serif;
+        }
+        .mkw-phone a:hover { color: #4B55FB; }
+
+        /* ── PARTNERS block in sidebar ── */
+        .mkw-partners-label {
+          font-size: 10px; font-weight: 700;
+          color: #AAAABB; letter-spacing: 0.13em;
+          text-transform: uppercase; margin: 0 0 12px;
+        }
+        .mkw-partners-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .mkw-partner-card {
+          border-radius: 16px; overflow: hidden;
+          border: 1px solid #EEEEF5;
+          aspect-ratio: 3/2;
+          position: relative;
+          cursor: pointer;
+          transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .mkw-partner-card:hover {
+          transform: scale(1.03);
+          box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+        }
+        .mkw-partner-card img {
+          width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .mkw-partner-overlay {
+          position: absolute; inset: 0;
+          background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%);
+          display: flex; align-items: flex-end; padding: 10px;
+        }
+        .mkw-partner-name {
+          font-size: 11px; font-weight: 700;
+          color: white; letter-spacing: 0.04em;
+        }
+        .mkw-partner-ph {
+          width: 100%; height: 100%;
+          background: #F0F1FF;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 11px; font-weight: 700; color: #4B55FB;
+        }
+
+        /* ── RIGHT: 2×2 cards ── */
+        .mkw-cards {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        @media (min-width: 560px) {
+          .mkw-cards { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .mkw-card {
+          border-radius: 22px;
+          border: 1px solid #EEEEF5;
+          overflow: hidden;
+          background: white;
+          cursor: pointer;
+          transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s;
+          display: flex; flex-direction: column;
+        }
+        .mkw-card.active {
+          border-color: #4B55FB;
+          box-shadow: 0 16px 48px rgba(75,85,251,0.14);
+        }
+        .mkw-card:not(.active):hover {
+          transform: translateY(-4px);
+          box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+          border-color: #D4D8FF;
+        }
+
+        .mkw-card-img {
+          aspect-ratio: 16/9;
+          overflow: hidden; position: relative;
+          background: #EEF0FF;
+        }
+        .mkw-card-img img {
+          width: 100%; height: 100%; object-fit: cover; display: block;
+          transition: transform 0.55s ease;
+        }
+        .mkw-card:hover .mkw-card-img img,
+        .mkw-card.active .mkw-card-img img {
+          transform: scale(1.05);
+        }
+        .mkw-card-img-scrim {
+          position: absolute; inset: 0;
+          background: linear-gradient(to bottom, transparent 50%, rgba(17,17,24,0.35) 100%);
+          pointer-events: none;
+        }
+        .mkw-card-num {
+          position: absolute; bottom: 12px; right: 14px;
+          font-family: 'DM Serif Display', Georgia, serif;
+          font-size: 36px; font-weight: 400;
+          color: white; opacity: 0.6; line-height: 1;
+        }
+        .mkw-card-ph {
+          width: 100%; height: 100%;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 28px;
+        }
+
+        .mkw-card-body {
+          padding: 18px 20px;
+          display: flex; flex-direction: column; gap: 8px; flex: 1;
+        }
+        .mkw-card-title {
+          font-family: 'DM Serif Display', Georgia, serif;
+          font-size: clamp(17px, 1.5vw, 20px);
+          color: #111118; font-weight: 400;
+          letter-spacing: -0.01em; margin: 0; line-height: 1.15;
+        }
+        .mkw-card.active .mkw-card-title { color: #4B55FB; }
+        .mkw-card-desc {
+          font-size: clamp(12px, 0.9vw, 13px);
+          color: #7A7A8C; line-height: 1.65; margin: 0; flex: 1;
+        }
+        .mkw-card-footer {
+          display: flex; align-items: center; justify-content: space-between;
+          padding-top: 10px; border-top: 1px solid #F0F0F8;
+        }
+        .mkw-card-link {
+          font-size: 12px; font-weight: 600;
+          text-decoration: none; transition: gap 0.2s;
+          display: inline-flex; align-items: center; gap: 6px;
+        }
+        .mkw-card-link:hover { gap: 10px; }
+        .mkw-card-arrow {
+          width: 28px; height: 28px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 12px;
+          transition: background 0.18s, color 0.18s;
+        }
+      `}</style>
+
+      <section className="mkw-section">
+        <div className="mkw-dotgrid" aria-hidden />
+        <div className="mkw-inner">
+          <div className="mkw-grid">
+
+            {/* ── SIDEBAR ── */}
+            <motion.div
+              className="mkw-sidebar"
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mkw-eyebrow">
+                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4B55FB", display: "inline-block" }} />
+                Why Us
+              </div>
+              <h2 className="mkw-title">
+                Why choose
+                <br /><em>Medikold?</em>
               </h2>
-              <p className="text-lg text-text-body leading-relaxed mb-10">
-                Lorem ipsum dolor sit amet consectetur adipisng elit Ut et massa mi. Aliquam in hendrerit
-                urna. Pellentesque sit amet sapiengilla
+              <p className="mkw-desc">
+                We combine speed, technology, and compassionate care to deliver medical services that feel personal — every single time.
               </p>
-              <div className="flex flex-wrap flex-col sm:flex-row items-start sm:items-center gap-6">
-                <Link href="/appointment" className="fill-btn">
-                  <span className="fill-btn-inner">
-                    <span className="fill-btn-normal">
-                      appointment<i className="fa-regular fa-angle-right ml-2"></i>
-                    </span>
-                    <span className="fill-btn-hover">
-                      appointment<i className="fa-regular fa-angle-right ml-2"></i>
-                    </span>
-                  </span>
+
+              <div className="mkw-cta-row">
+                <Link href="/appointment" className="mkw-btn">
+                  Book Appointment →
                 </Link>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-theme-secondary bg-theme-secondary/10">
-                    <img src="/assets/imgs/svg/phone-call.svg" alt="" className="w-4" />
-                  </div>
-                  <a
-                    href="tel:+380961381876"
-                    className="text-lg font-bold text-common-heading hover:text-theme-primary transition-colors"
-                  >
-                    +380961381876
-                  </a>
+                <div className="mkw-phone">
+                  <div className="mkw-phone-ring">📞</div>
+                  <a href="tel:+911234567890">+91 123 456 7890</a>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Cards grid */}
-          <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {items.map((w, i) => (
-                <div
-                  className={`relative p-8 lg:p-10 rounded-2xl border transition-all duration-300 overflow-hidden group ${
-                    w.active
-                      ? "bg-theme-secondary border-theme-secondary text-white shadow-xl"
-                      : "bg-white border-gray-100 hover:border-theme-secondary hover:shadow-xl"
-                  }`}
-                  key={i}
-                >
-                  {/* Number overlay */}
-                  <div
-                    className={`absolute -right-4 -bottom-10 text-[120px] font-black leading-none opacity-5 transition-transform duration-500 group-hover:scale-110 ${
-                      w.active ? "text-white" : "text-common-heading"
-                    }`}
-                  >
-                    {w.n}
-                  </div>
-
-                  <div
-                    className={`w-20 h-20 rounded-full flex items-center justify-center mb-8 transition-colors duration-300 ${
-                      w.active
-                        ? "bg-white/20 shadow-[0_0_0_10px_rgba(255,255,255,0.1)]"
-                        : "bg-theme-primary/10 shadow-[0_0_0_10px_rgba(7,108,236,0.05)] text-theme-primary group-hover:bg-theme-secondary group-hover:text-white group-hover:shadow-[0_0_0_10px_rgba(28,88,239,0.1)]"
-                    }`}
+              {/* Partners */}
+              <p className="mkw-partners-label">Our key partners</p>
+              <div className="mkw-partners-grid">
+                {partners.map((p, i) => (
+                  <motion.div
+                    key={i}
+                    className="mkw-partner-card"
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}
                   >
                     <img
-                      src={`/assets/imgs/why/${w.icon}`}
-                      alt=""
-                      className={`w-10 ${w.active ? "brightness-0 invert" : "group-hover:brightness-0 group-hover:invert transition-all"}`}
+                      src={p.img}
+                      alt={p.name}
+                      onError={e => {
+                        e.currentTarget.style.display = "none";
+                        e.currentTarget.nextSibling.style.display = "flex";
+                      }}
                     />
+                    <div className="mkw-partner-ph" style={{ display: "none" }}>{p.name}</div>
+                    <div className="mkw-partner-overlay">
+                      <span className="mkw-partner-name">{p.name}</span>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* ── CARDS ── */}
+            <div className="mkw-cards">
+              {items.map((item, i) => (
+                <motion.div
+                  key={i}
+                  className={`mkw-card${active === i ? " active" : ""}`}
+                  onClick={() => setActive(i)}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {/* Image */}
+                  <div className="mkw-card-img">
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      onError={e => {
+                        e.currentTarget.style.display = "none";
+                        e.currentTarget.parentElement.querySelector(".mkw-card-ph").style.display = "flex";
+                      }}
+                    />
+                    <div className="mkw-card-ph" style={{ display: "none" }}>🏥</div>
+                    <div className="mkw-card-img-scrim" />
+                    <span className="mkw-card-num">{item.n}</span>
                   </div>
 
-                  <h4
-                    className={`text-2xl font-bold mb-4 ${
-                      w.active ? "text-white" : "text-common-heading group-hover:text-theme-secondary transition-colors"
-                    }`}
-                  >
-                    {w.title}
-                  </h4>
-                  <p
-                    className={`relative pb-6 mb-6 border-b border-dashed ${
-                      w.active ? "text-white/80 border-white/30" : "text-text-body border-gray-200"
-                    } leading-relaxed`}
-                  >
-                    Medical services required on the spot e.g. for medical treatment, emergency doctor, etc.
-                  </p>
-
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`font-semibold ${
-                        w.active ? "text-white" : "text-theme-primary group-hover:text-theme-secondary transition-colors"
-                      }`}
-                    >
-                      Learn More
-                    </span>
-                    <a
-                      href="#"
-                      className={`w-12 h-12 rounded-full inline-flex items-center justify-center transition-all ${
-                        w.active
-                          ? "bg-white text-theme-secondary hover:bg-black hover:text-white"
-                          : "bg-bg-1 text-common-heading hover:bg-theme-secondary hover:text-white"
-                      }`}
-                    >
-                      <i className="fa-regular fa-arrow-right -rotate-45"></i>
-                    </a>
+                  {/* Body */}
+                  <div className="mkw-card-body">
+                    <h4 className="mkw-card-title">{item.title}</h4>
+                    <p className="mkw-card-desc">{item.desc}</p>
+                    <div className="mkw-card-footer">
+                      <Link
+                        href="/appointment"
+                        className="mkw-card-link"
+                        style={{ color: item.accent }}
+                        onClick={e => e.stopPropagation()}
+                      >
+                        Learn More
+                        <span
+                          className="mkw-card-arrow"
+                          style={{ background: `${item.accent}18`, color: item.accent }}
+                        >→</span>
+                      </Link>
+                      {active === i && (
+                        <span style={{
+                          fontSize: "10px", fontWeight: 700,
+                          color: item.tagColor, background: item.tagBg,
+                          padding: "3px 10px", borderRadius: "100px",
+                          letterSpacing: "0.06em",
+                        }}>SELECTED</span>
+                      )}
+                    </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
+
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

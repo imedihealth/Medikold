@@ -153,6 +153,7 @@ export default function Scripts() {
   return (
     <>
       <Script src="/assets/js/jquery-3.6.0.min.js" strategy="beforeInteractive" />
+      <Script src="/assets/js/meanmenu.min.js" strategy="afterInteractive" />
       <Script src="/assets/js/waypoints.min.js" strategy="afterInteractive" />
       <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />
       <Script src="/assets/js/swiper.min.js" strategy="afterInteractive" />

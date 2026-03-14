@@ -1,89 +1,432 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+const IMAGES = [
+  "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
+  "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg",
+  "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg",
+  "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg",
+  "/WhatsApp Image 2026-03-12 at 21.54.40.jpeg",
+];
+
 export default function AppointmentFormSection() {
+  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({
+    name: "", email: "", phone: "", date: "",
+    service: "", doctor: "", message: "",
+  });
+
+  const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <section className="bg-bg-1 relative overflow-hidden">
-      {/* Left-half image — positioned at section level to avoid z-index stacking issues */}
-      <div className="absolute inset-y-0 left-0 right-1/2 hidden lg:block">
-        <img
-          src="/assets/imgs/appointment/appointment-02.jpg"
-          alt=""
-          className="w-full h-full object-cover"
-        />
-      </div>
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-      <div className="hs-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          {/* Spacer for image column */}
-          <div className="hidden lg:block" />
+        .mka2-section {
+          background: #F5F3EE;
+          font-family: 'DM Sans', sans-serif;
+          position: relative; overflow: hidden;
+        }
+        .mka2-dotgrid {
+          position: absolute; inset: 0;
+          background-image: radial-gradient(circle, #c8c5ba 1px, transparent 1px);
+          background-size: 32px 32px;
+          opacity: 0.28; pointer-events: none; z-index: 0;
+        }
 
-          {/* Form column */}
-          <div className="py-20 lg:py-28 lg:pl-16">
-            <form action="#" className="bg-white p-10 md:p-14 rounded-2xl shadow-xl">
-              <h3 className="text-3xl font-bold mb-8 text-common-heading">Book Appointment</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <input
-                    type="text"
-                    placeholder="Full Name*"
-                    className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    placeholder="Email Address*"
-                    className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1"
-                  />
-                </div>
-                <div>
-                  <input
-                    type="date"
-                    className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 text-text-body"
-                  />
-                </div>
-                <div>
-                  <select className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 text-text-body appearance-none">
-                    <option>Pediatric Clinic</option>
-                    <option>Diagnosis Clinic</option>
-                    <option>Cardiac Clinic</option>
-                  </select>
-                </div>
-                <div>
-                  <select className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 text-text-body appearance-none">
-                    <option>Choose Doctor</option>
-                    <option>Dr. Jalen Kothenbeutel</option>
-                    <option>Dr. Jade Dayal</option>
-                  </select>
-                </div>
-                <div className="md:col-span-2">
-                  <textarea
-                    placeholder="Your Message"
-                    className="w-full h-[140px] p-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 resize-none"
-                  />
-                </div>
-                <div className="md:col-span-2">
-                  <button className="fill-btn w-full !rounded-xl" type="submit">
-                    <span className="fill-btn-inner">
-                      <span className="fill-btn-normal justify-center">
-                        Now Appointment<i className="fa-regular fa-angle-right ml-2"></i>
-                      </span>
-                      <span className="fill-btn-hover justify-center">
-                        Now Appointment<i className="fa-regular fa-angle-right ml-2"></i>
-                      </span>
-                    </span>
-                  </button>
-                </div>
+        /* ── LAYOUT ── */
+        .mka2-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          min-height: 100vh;
+          position: relative; z-index: 1;
+        }
+        @media (min-width: 900px) {
+          .mka2-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* ── LEFT: image collage ── */
+        .mka2-img-col {
+          position: relative;
+          min-height: 380px;
+          overflow: hidden;
+        }
+        @media (min-width: 900px) {
+          .mka2-img-col { min-height: unset; }
+        }
+
+        /* Full-bleed background image */
+        .mka2-bg-img {
+          position: absolute; inset: 0;
+          width: 100%; height: 100%;
+          object-fit: cover; display: block;
+        }
+
+        /* Dark scrim */
+        .mka2-scrim {
+          position: absolute; inset: 0;
+          background: linear-gradient(135deg, rgba(10,10,20,0.55) 0%, rgba(10,10,20,0.2) 100%);
+          pointer-events: none;
+        }
+
+        /* Floating thumbnail grid */
+        .mka2-thumbs {
+          position: absolute;
+          bottom: clamp(20px, 5%, 36px);
+          left: clamp(20px, 5%, 36px);
+          display: grid;
+          grid-template-columns: repeat(2, 80px);
+          gap: 8px;
+        }
+        @media (min-width: 640px) {
+          .mka2-thumbs {
+            grid-template-columns: repeat(2, 96px);
+          }
+        }
+        .mka2-thumb {
+          width: 80px; height: 80px;
+          border-radius: 14px; overflow: hidden;
+          border: 3px solid white;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+          cursor: pointer;
+          transition: transform 0.2s, box-shadow 0.2s;
+        }
+        @media (min-width: 640px) {
+          .mka2-thumb { width: 96px; height: 96px; }
+        }
+        .mka2-thumb:hover { transform: scale(1.06); box-shadow: 0 12px 32px rgba(0,0,0,0.24); }
+        .mka2-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* Floating info badge */
+        .mka2-badge {
+          position: absolute;
+          top: clamp(20px, 5%, 36px);
+          left: clamp(20px, 5%, 36px);
+          background: white;
+          border-radius: 16px;
+          padding: 12px 18px;
+          box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+          display: flex; align-items: center; gap: 10px;
+        }
+        .mka2-badge-icon {
+          width: 36px; height: 36px; border-radius: 10px;
+          background: #ECEEFF;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 16px; flex-shrink: 0;
+        }
+
+        /* ── RIGHT: form ── */
+        .mka2-form-col {
+          padding: clamp(40px, 7vw, 80px) clamp(20px, 5vw, 60px);
+          display: flex; align-items: center; justify-content: center;
+        }
+        .mka2-form-wrap {
+          width: 100%;
+          max-width: 520px;
+        }
+
+        .mka2-eyebrow {
+          display: inline-flex; align-items: center; gap: 7px;
+          background: #ECEEFF; color: #4B55FB;
+          font-size: 12px; font-weight: 600;
+          letter-spacing: 0.05em; padding: 5px 14px;
+          border-radius: 100px; margin-bottom: 16px;
+          border: 1px solid #D4D8FF;
+        }
+        .mka2-title {
+          font-family: 'DM Serif Display', Georgia, serif;
+          font-size: clamp(30px, 4vw, 48px);
+          color: #111118; line-height: 0.94;
+          letter-spacing: -0.02em; font-weight: 400;
+          margin: 0 0 8px;
+        }
+        .mka2-title em { color: #4B55FB; font-style: italic; }
+        .mka2-subtitle {
+          font-size: clamp(13px, 1vw, 15px);
+          color: #6B6B7B; margin: 0 0 28px; line-height: 1.65;
+        }
+
+        /* Form card */
+        .mka2-card {
+          background: white;
+          border-radius: 24px;
+          padding: clamp(24px, 3vw, 36px);
+          border: 1px solid #EEEEF5;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+        }
+
+        /* Input / select / textarea */
+        .mka2-field {
+          width: 100%;
+          height: 52px;
+          padding: 0 16px;
+          border-radius: 12px;
+          border: 1.5px solid #EAEAF0;
+          background: #F9F9FC;
+          font-size: 14px;
+          color: #111118;
+          font-family: 'DM Sans', sans-serif;
+          outline: none;
+          transition: border-color 0.18s, box-shadow 0.18s;
+          box-sizing: border-box;
+          appearance: none;
+        }
+        .mka2-field:focus {
+          border-color: #4B55FB;
+          box-shadow: 0 0 0 3px rgba(75,85,251,0.10);
+          background: white;
+        }
+        .mka2-field::placeholder { color: #AAAABB; }
+        textarea.mka2-field {
+          height: 110px;
+          padding: 14px 16px;
+          resize: none;
+        }
+
+        /* Select wrapper for custom arrow */
+        .mka2-select-wrap {
+          position: relative;
+        }
+        .mka2-select-wrap::after {
+          content: "▾";
+          position: absolute; right: 14px; top: 50%;
+          transform: translateY(-50%);
+          pointer-events: none; font-size: 12px; color: #AAAABB;
+        }
+
+        /* Grid */
+        .mka2-form-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        @media (min-width: 480px) {
+          .mka2-form-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .mka2-full { grid-column: 1 / -1; }
+
+        /* Submit */
+        .mka2-submit {
+          width: 100%; height: 52px;
+          background: #4B55FB; color: white;
+          border-radius: 100px; border: none;
+          font-weight: 700; font-size: 15px;
+          font-family: 'DM Sans', sans-serif;
+          cursor: pointer;
+          box-shadow: 0 8px 24px rgba(75,85,251,0.28);
+          transition: transform 0.15s, box-shadow 0.15s;
+          letter-spacing: 0.01em;
+        }
+        .mka2-submit:hover {
+          transform: scale(1.02);
+          box-shadow: 0 12px 32px rgba(75,85,251,0.36);
+        }
+
+        /* Success */
+        .mka2-success {
+          text-align: center;
+          padding: 40px 20px;
+        }
+        .mka2-success-icon {
+          width: 64px; height: 64px; border-radius: 50%;
+          background: #DCFCE7; margin: 0 auto 16px;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 28px;
+        }
+      `}</style>
+
+      <section className="mka2-section">
+        <div className="mka2-dotgrid" aria-hidden />
+        <div className="mka2-grid">
+
+          {/* ── LEFT: image collage ── */}
+          <div className="mka2-img-col">
+            {/* BG image */}
+            <img
+              className="mka2-bg-img"
+              src={IMAGES[0]}
+              alt="Medikold care"
+              onError={e => { e.currentTarget.style.background = "#4B55FB22"; }}
+            />
+            <div className="mka2-scrim" />
+
+            {/* Info badge */}
+            <div className="mka2-badge">
+              <div className="mka2-badge-icon">🩺</div>
+              <div>
+                <p style={{ margin: 0, fontWeight: 700, fontSize: "13px", color: "#111118", lineHeight: 1 }}>Book in 60 sec</p>
+                <p style={{ margin: "2px 0 0", fontSize: "11px", color: "#9090A8" }}>Doctor at door in 15 min</p>
               </div>
-            </form>
+            </div>
+
+            {/* Thumbnail grid — bottom left */}
+            <div className="mka2-thumbs">
+              {IMAGES.slice(1).map((src, i) => (
+                <motion.div
+                  key={i}
+                  className="mka2-thumb"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
+                >
+                  <img src={src} alt={`Medikold ${i + 2}`} />
+                </motion.div>
+              ))}
+            </div>
           </div>
+
+          {/* ── RIGHT: form ── */}
+          <div className="mka2-form-col">
+            <motion.div
+              className="mka2-form-wrap"
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mka2-eyebrow">
+                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4B55FB", display: "inline-block" }} />
+                Book Appointment
+              </div>
+              <h2 className="mka2-title">
+                Get care,<br /><em>right now</em>
+              </h2>
+              <p className="mka2-subtitle">
+                Fill in the form and a Medikold specialist will be at your door — usually within 15 minutes.
+              </p>
+
+              <div className="mka2-card">
+                {submitted ? (
+                  <div className="mka2-success">
+                    <div className="mka2-success-icon">✓</div>
+                    <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "24px", color: "#111118", margin: "0 0 8px", fontWeight: 400 }}>
+                      Appointment Booked!
+                    </h3>
+                    <p style={{ fontSize: "14px", color: "#6B6B7B", margin: "0 0 20px" }}>
+                      We'll confirm your appointment shortly. Expect a call within 5 minutes.
+                    </p>
+                    <button
+                      className="mka2-submit"
+                      style={{ maxWidth: "200px" }}
+                      onClick={() => setSubmitted(false)}
+                    >
+                      Book Another
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit}>
+                    <div className="mka2-form-grid">
+                      <div>
+                        <input
+                          className="mka2-field"
+                          type="text"
+                          placeholder="Full Name *"
+                          value={form.name}
+                          onChange={set("name")}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <input
+                          className="mka2-field"
+                          type="email"
+                          placeholder="Email Address *"
+                          value={form.email}
+                          onChange={set("email")}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <input
+                          className="mka2-field"
+                          type="tel"
+                          placeholder="Phone Number"
+                          value={form.phone}
+                          onChange={set("phone")}
+                        />
+                      </div>
+                      <div>
+                        <input
+                          className="mka2-field"
+                          type="date"
+                          value={form.date}
+                          onChange={set("date")}
+                        />
+                      </div>
+                      <div className="mka2-select-wrap">
+                        <select
+                          className="mka2-field"
+                          value={form.service}
+                          onChange={set("service")}
+                        >
+                          <option value="">Select Service</option>
+                          <option>Nursing Home Care</option>
+                          <option>Doctor Home Visit</option>
+                          <option>ECG at Home</option>
+                          <option>Pediatric Services</option>
+                          <option>Pharmacy</option>
+                        </select>
+                      </div>
+                      <div className="mka2-select-wrap">
+                        <select
+                          className="mka2-field"
+                          value={form.doctor}
+                          onChange={set("doctor")}
+                        >
+                          <option value="">Choose Doctor</option>
+                          <option>Dr. Keith Griffin</option>
+                          <option>Dr. Marie Martinez</option>
+                          <option>Dr. Arjun Mehta</option>
+                        </select>
+                      </div>
+                      <div className="mka2-full">
+                        <textarea
+                          className="mka2-field"
+                          placeholder="Your message (optional)"
+                          value={form.message}
+                          onChange={set("message")}
+                        />
+                      </div>
+                      <div className="mka2-full">
+                        <button className="mka2-submit" type="submit">
+                          Book Appointment →
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                )}
+              </div>
+
+              {/* Trust strip */}
+              <div style={{
+                display: "flex", alignItems: "center", gap: "16px",
+                marginTop: "16px", flexWrap: "wrap", justifyContent: "center",
+              }}>
+                {[
+                  { icon: "⚡", text: "15 min response" },
+                  { icon: "🔒", text: "Private & secure" },
+                  { icon: "✓", text: "Free consultation" },
+                ].map(({ icon, text }) => (
+                  <div key={text} style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                    <span style={{ fontSize: "13px" }}>{icon}</span>
+                    <span style={{ fontSize: "11px", color: "#9090A8", fontWeight: 500 }}>{text}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -1,131 +1,415 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/service" },
+  { label: "Our Team", href: "/doctor" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+
+const supportLinks = [
+  { label: "Careers", href: "/doctor" },
+  { label: "How It Works", href: "/about" },
+  { label: "Feedback", href: "/contact" },
+  { label: "Technology", href: "/service" },
+  { label: "Privacy Policy", href: "/contact" },
+  { label: "Terms of Use", href: "/contact" },
+];
+
+const socials = [
+  { label: "Facebook", href: "https://www.facebook.com", icon: "f" },
+  { label: "Twitter / X", href: "https://www.x.com", icon: "𝕏" },
+  { label: "LinkedIn", href: "https://www.linkedin.com", icon: "in" },
+  { label: "Instagram", href: "https://www.instagram.com", icon: "IG" },
+];
 
 export default function Footer() {
-    return (
-        <footer>
-            <div className="bg-bg-2 py-20 text-text-4">
-                <div className="container mx-auto px-4 max-w-[1620px]">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 gap-y-16 lg:gap-8">
-                        
-                        {/* Column 1 */}
-                        <div className="lg:col-span-4">
-                            <div className="mb-10 lg:mb-0">
-                                <div className="mb-8">
-                                    <Link href="/">
-                                        <img src="/assets/imgs/logo/logo-white.svg" alt="logo" className="h-10" />
-                                    </Link>
-                                </div>
-                                <p className="text-text-3 font-medium mb-8 pr-4">
-                                    It helps designers plan out where the content will sit, the content to be written and approved.
-                                </p>
-                                
-                                <div className="flex items-start gap-4">
-                                    <div className="text-theme-secondary flex-shrink-0">
-                                        <svg width="36" height="33" viewBox="0 0 36 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M33.3525 8.27969L28.1441 29.1907C27.7732 30.7516 26.3823 31.8335 24.7749 31.8335H4.4667C2.13296 31.8335 0.463822 29.546 1.1593 27.305L7.66595 6.40966C8.11415 4.95687 9.45877 3.95215 10.9734 3.95215H29.9833C31.4516 3.95215 32.6725 4.84856 33.1826 6.08498C33.4762 6.74955 33.538 7.50692 33.3525 8.27969Z" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" />
-                                            <path d="M24.1895 31.8329H31.5771C33.5708 31.8329 35.1318 30.1482 34.9927 28.1545L33.4626 7.10449" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
-                                            <path d="M14.4199 7.69318L16.0273 1.0166" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
-                                            <path d="M24.7734 7.70752L26.2262 1" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
-                                            <path d="M11.3594 16.3779H23.7236" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
-                                            <path d="M9.81445 22.5596H22.1787" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h4 className="text-white text-xl font-bold mb-2">Opening Hours</h4>
-                                        <p className="text-text-3 font-medium m-0">Mon – Sat 8:00 – 17:30<br/>Sunday – CLOSED</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-                        {/* Column 2 */}
-                        <div className="lg:col-span-2">
-                            <div>
-                                <h4 className="text-white text-2xl font-bold mb-8 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-[2px] after:bg-theme-secondary">Quick Link</h4>
-                                <ul className="flex flex-col gap-3">
-                                    <li><Link href="/" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Home</Link></li>
-                                    <li><Link href="/about" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">About</Link></li>
-                                    <li><Link href="/service" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Service</Link></li>
-                                    <li><Link href="/project" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Portfolio</Link></li>
-                                    <li><Link href="/blog" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">News</Link></li>
-                                    <li><Link href="/contact" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Contact</Link></li>
-                                </ul>
-                            </div>
-                        </div>
+        .mkf-footer {
+          font-family: 'DM Sans', sans-serif;
+        }
 
-                        {/* Column 3 */}
-                        <div className="lg:col-span-3">
-                            <div>
-                                <h4 className="text-white text-2xl font-bold mb-8 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-[2px] after:bg-theme-secondary">Support Desk</h4>
-                                <ul className="flex flex-col gap-3">
-                                    <li><Link href="/doctor" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Teams</Link></li>
-                                    <li><Link href="/doctor" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Careers</Link></li>
-                                    <li><Link href="/about" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">How its work</Link></li>
-                                    <li><Link href="/contact" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Feedback</Link></li>
-                                    <li><Link href="/service" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Technology</Link></li>
-                                    <li><Link href="/contact" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">Privacy policy</Link></li>
-                                </ul>
-                            </div>
-                        </div>
+        /* ── MAIN FOOTER ── */
+        .mkf-main {
+          background: #111118;
+          padding: clamp(56px, 8vw, 100px) clamp(20px, 5vw, 60px);
+          position: relative; overflow: hidden;
+        }
+        /* subtle dot grid on dark */
+        .mkf-dotgrid {
+          position: absolute; inset: 0;
+          background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+          background-size: 32px 32px;
+          pointer-events: none;
+        }
+        .mkf-inner {
+          max-width: 1100px; margin: 0 auto;
+          position: relative; z-index: 1;
+        }
 
-                        {/* Column 4 */}
-                        <div className="lg:col-span-3">
-                            <div>
-                                <h4 className="text-white text-2xl font-bold mb-8 relative pb-4 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-12 after:h-[2px] after:bg-theme-secondary">Contact Info</h4>
-                                <div className="flex flex-col gap-5 mb-8">
-                                    <div className="flex items-start gap-4">
-                                        <div className="text-theme-secondary mt-1">
-                                            <i className="fa-solid fa-location-dot"></i>
-                                        </div>
-                                        <div>
-                                            <a target="_blank" href="https://www.google.com/maps" rel="noreferrer" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">
-                                                711-2880 Nulla St.
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-4">
-                                        <div className="text-theme-secondary mt-1">
-                                            <i className="fa-solid fa-envelope"></i>
-                                        </div>
-                                        <div>
-                                            <a href="mailto:example@gmail.com" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">
-                                                example@gmail.com
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-4">
-                                        <div className="text-theme-secondary mt-1">
-                                            <i className="fa-solid fa-phone"></i>
-                                        </div>
-                                        <div>
-                                            <a href="tel:+96474244763" className="text-text-3 hover:text-theme-secondary transition-colors font-medium">
-                                                +964 742 44 763
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="flex gap-3">
-                                    <a href="https://www.facebook.com" target="_blank" rel="noreferrer" className="flex items-center justify-center w-[45px] h-[45px] rounded-full bg-white/5 text-white hover:bg-theme-secondary hover:text-white transition-all"><i className="fa-brands fa-facebook-f"></i></a>
-                                    <a href="https://www.x.com" target="_blank" rel="noreferrer" className="flex items-center justify-center w-[45px] h-[45px] rounded-full bg-white/5 text-white hover:bg-theme-secondary hover:text-white transition-all"><i className="fa-brands fa-twitter"></i></a>
-                                    <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="flex items-center justify-center w-[45px] h-[45px] rounded-full bg-white/5 text-white hover:bg-theme-secondary hover:text-white transition-all"><i className="fa-brands fa-linkedin-in"></i></a>
-                                    <a href="https://www.instagram.com" target="_blank" rel="noreferrer" className="flex items-center justify-center w-[45px] h-[45px] rounded-full bg-white/5 text-white hover:bg-theme-secondary hover:text-white transition-all"><i className="fa-brands fa-instagram"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        /* Grid */
+        .mkf-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: clamp(32px, 5vw, 56px);
+        }
+        @media (min-width: 640px) {
+          .mkf-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1024px) {
+          .mkf-grid { grid-template-columns: 2fr 1fr 1fr 1.5fr; }
+        }
+
+        /* ── COL 1: brand ── */
+        .mkf-brand-logo {
+          display: inline-flex; align-items: center; gap: 10px;
+          text-decoration: none; margin-bottom: 20px;
+        }
+        .mkf-logo-mark {
+          width: 40px; height: 40px; border-radius: 12px;
+          background: #4B55FB;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 18px; font-weight: 900; color: white;
+          font-family: 'DM Sans', sans-serif;
+          flex-shrink: 0;
+        }
+        .mkf-logo-text {
+          font-family: 'DM Serif Display', Georgia, serif;
+          font-size: 22px; color: white; font-weight: 400;
+          letter-spacing: -0.01em;
+        }
+        .mkf-brand-desc {
+          font-size: 14px; color: rgba(255,255,255,0.45);
+          line-height: 1.75; margin: 0 0 24px;
+          max-width: 280px;
+        }
+
+        /* Opening hours */
+        .mkf-hours {
+          background: rgba(255,255,255,0.05);
+          border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 16px; padding: 16px 18px;
+          display: flex; align-items: center; gap: 12px;
+          margin-bottom: 24px;
+        }
+        .mkf-hours-icon {
+          width: 36px; height: 36px; border-radius: 10px;
+          background: rgba(75,85,251,0.2);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 15px; flex-shrink: 0;
+        }
+        .mkf-hours-title {
+          font-size: 13px; font-weight: 700; color: white;
+          margin: 0 0 2px;
+        }
+        .mkf-hours-text {
+          font-size: 12px; color: rgba(255,255,255,0.45);
+          margin: 0; line-height: 1.5;
+        }
+
+        /* Image strip */
+        .mkf-img-strip {
+          display: flex; gap: 8px;
+        }
+        .mkf-img-strip-item {
+          width: 52px; height: 52px; border-radius: 12px;
+          overflow: hidden; flex-shrink: 0;
+          border: 2px solid rgba(255,255,255,0.08);
+          transition: transform 0.2s, border-color 0.2s;
+          cursor: pointer;
+        }
+        .mkf-img-strip-item:hover {
+          transform: scale(1.08);
+          border-color: #4B55FB;
+        }
+        .mkf-img-strip-item img {
+          width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+
+        /* ── COL 2 & 3: nav links ── */
+        .mkf-col-title {
+          font-family: 'DM Serif Display', Georgia, serif;
+          font-size: 18px; color: white; font-weight: 400;
+          margin: 0 0 20px; letter-spacing: -0.01em;
+          position: relative; padding-bottom: 14px;
+        }
+        .mkf-col-title::after {
+          content: '';
+          position: absolute; bottom: 0; left: 0;
+          width: 28px; height: 2px;
+          background: #4B55FB; border-radius: 2px;
+        }
+        .mkf-links {
+          list-style: none; margin: 0; padding: 0;
+          display: flex; flex-direction: column; gap: 10px;
+        }
+        .mkf-links li a {
+          font-size: 14px; font-weight: 500;
+          color: rgba(255,255,255,0.45);
+          text-decoration: none;
+          transition: color 0.18s, padding-left 0.18s;
+          display: inline-flex; align-items: center; gap: 6px;
+        }
+        .mkf-links li a:hover {
+          color: white;
+          padding-left: 4px;
+        }
+        .mkf-link-dot {
+          width: 4px; height: 4px; border-radius: 50%;
+          background: #4B55FB; flex-shrink: 0;
+          opacity: 0;
+          transition: opacity 0.18s;
+        }
+        .mkf-links li a:hover .mkf-link-dot { opacity: 1; }
+
+        /* ── COL 4: contact ── */
+        .mkf-contact-items {
+          display: flex; flex-direction: column; gap: 14px;
+          margin-bottom: 24px;
+        }
+        .mkf-contact-row {
+          display: flex; align-items: flex-start; gap: 12px;
+        }
+        .mkf-contact-icon {
+          width: 34px; height: 34px; border-radius: 10px;
+          background: rgba(75,85,251,0.15);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 13px; flex-shrink: 0; margin-top: 1px;
+        }
+        .mkf-contact-link {
+          font-size: 13px; font-weight: 500;
+          color: rgba(255,255,255,0.5);
+          text-decoration: none;
+          transition: color 0.18s; line-height: 1.5;
+        }
+        .mkf-contact-link:hover { color: white; }
+
+        /* Socials */
+        .mkf-socials {
+          display: flex; gap: 8px; flex-wrap: wrap;
+        }
+        .mkf-social {
+          width: 38px; height: 38px; border-radius: 50%;
+          background: rgba(255,255,255,0.06);
+          border: 1px solid rgba(255,255,255,0.1);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.6);
+          text-decoration: none;
+          transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+        }
+        .mkf-social:hover {
+          background: #4B55FB; color: white;
+          border-color: #4B55FB; transform: scale(1.1);
+        }
+
+        /* ── DIVIDER ── */
+        .mkf-divider {
+          height: 1px;
+          background: rgba(255,255,255,0.07);
+          margin: clamp(36px, 5vw, 56px) 0 clamp(20px, 3vw, 32px);
+        }
+
+        /* Bottom row */
+        .mkf-bottom {
+          display: flex; align-items: center; justify-content: space-between;
+          flex-wrap: wrap; gap: 12px;
+        }
+        .mkf-copyright {
+          font-size: 13px; color: rgba(255,255,255,0.35);
+          font-weight: 500; margin: 0;
+        }
+        .mkf-copyright a {
+          color: #818cf8; text-decoration: none;
+          transition: color 0.18s;
+        }
+        .mkf-copyright a:hover { color: white; }
+
+        /* Bottom links */
+        .mkf-bottom-links {
+          display: flex; gap: 20px;
+        }
+        .mkf-bottom-links a {
+          font-size: 12px; color: rgba(255,255,255,0.3);
+          text-decoration: none; font-weight: 500;
+          transition: color 0.18s;
+        }
+        .mkf-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+        /* Accent bar at very top of footer */
+        .mkf-accent-bar {
+          height: 3px;
+          background: linear-gradient(90deg, #4B55FB 0%, #FF6B54 50%, #16a34a 100%);
+        }
+      `}</style>
+
+      <footer className="mkf-footer">
+        {/* Accent bar */}
+        <div className="mkf-accent-bar" />
+
+        <div className="mkf-main">
+          <div className="mkf-dotgrid" aria-hidden />
+          <div className="mkf-inner">
+            <div className="mkf-grid">
+
+              {/* ── COL 1: Brand ── */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <Link href="/" className="mkf-brand-logo">
+                  <div className="mkf-logo-mark">M</div>
+                  <span className="mkf-logo-text">Medikold</span>
+                </Link>
+                <p className="mkf-brand-desc">
+                  Jodhpur's trusted home healthcare platform — nursing, diagnostics, and doctor visits delivered to your door in minutes.
+                </p>
+
+                {/* Hours */}
+                <div className="mkf-hours">
+                  <div className="mkf-hours-icon">🕐</div>
+                  <div>
+                    <p className="mkf-hours-title">Available Hours</p>
+                    <p className="mkf-hours-text">Mon – Sat: 8:00 AM – 9:00 PM<br />Sunday: 9:00 AM – 5:00 PM</p>
+                  </div>
                 </div>
-            </div>
-            
-            {/* Copyright Bottom */}
-            <div className="bg-theme-primary py-6">
-                <div className="container mx-auto px-4 max-w-[1620px]">
-                    <div className="text-center">
-                        <p className="text-white font-medium m-0">
-                            © All Copyright {new Date().getFullYear()} by <Link href="/" className="font-bold hover:text-theme-secondary transition-colors">Meditek</Link>
-                        </p>
+
+                {/* Image strip */}
+                <div className="mkf-img-strip">
+                  {[
+                    "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
+                    "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg",
+                    "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg",
+                    "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg",
+                    "/WhatsApp Image 2026-03-12 at 21.54.40.jpeg",
+                  ].map((src, i) => (
+                    <div key={i} className="mkf-img-strip-item">
+                      <img src={src} alt={`Gallery ${i + 1}`} />
                     </div>
+                  ))}
                 </div>
+              </motion.div>
+
+              {/* ── COL 2: Quick Links ── */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <h4 className="mkf-col-title">Quick Links</h4>
+                <ul className="mkf-links">
+                  {quickLinks.map(({ label, href }) => (
+                    <li key={label}>
+                      <Link href={href}>
+                        <span className="mkf-link-dot" />
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              {/* ── COL 3: Support ── */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+              >
+                <h4 className="mkf-col-title">Support</h4>
+                <ul className="mkf-links">
+                  {supportLinks.map(({ label, href }) => (
+                    <li key={label}>
+                      <Link href={href}>
+                        <span className="mkf-link-dot" />
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
+              {/* ── COL 4: Contact ── */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+              >
+                <h4 className="mkf-col-title">Contact Info</h4>
+                <div className="mkf-contact-items">
+                  <div className="mkf-contact-row">
+                    <div className="mkf-contact-icon">📍</div>
+                    <a
+                      href="https://www.google.com/maps"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mkf-contact-link"
+                    >
+                      Sector 5, Jodhpur,<br />Rajasthan, India
+                    </a>
+                  </div>
+                  <div className="mkf-contact-row">
+                    <div className="mkf-contact-icon">✉️</div>
+                    <a href="mailto:hello@medikold.com" className="mkf-contact-link">
+                      hello@medikold.com
+                    </a>
+                  </div>
+                  <div className="mkf-contact-row">
+                    <div className="mkf-contact-icon">📞</div>
+                    <a href="tel:+911234567890" className="mkf-contact-link">
+                      +91 123 456 7890
+                    </a>
+                  </div>
+                </div>
+
+                <div className="mkf-socials">
+                  {socials.map(({ label, href, icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mkf-social"
+                      aria-label={label}
+                    >
+                      {icon}
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+
             </div>
-        </footer>
-    );
+
+            {/* Divider */}
+            <div className="mkf-divider" />
+
+            {/* Bottom row */}
+            <div className="mkf-bottom">
+              <p className="mkf-copyright">
+                © {new Date().getFullYear()} <Link href="/">Medikold</Link>. All rights reserved.
+              </p>
+              <div className="mkf-bottom-links">
+                <Link href="/contact">Privacy Policy</Link>
+                <Link href="/contact">Terms of Use</Link>
+                <Link href="/contact">Sitemap</Link>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </footer>
+    </>
+  );
 }

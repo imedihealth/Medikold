@@ -1,5 +1,5 @@
 import PageShell from "./components/PageShell";
-import HeroSection from "./components/home/HeroSection";
+import BentoHero from "./components/home/BentoHero";
 import FeaturesSection from "./components/home/FeaturesSection";
 import AboutSection from "./components/home/AboutSection";
 import ServicesSection from "./components/home/ServicesSection";
@@ -16,21 +16,17 @@ export default function Home() {
   return (
     <PageShell headerVariant="transparent">
       <main>
-        <HeroSection />
-        <FeaturesSection />
+        <BentoHero />
+        {/* <FeaturesSection /> */}
         <AboutSection />
         <ServicesSection />
-        <AppointmentCTASection />
+       
         <WhyChooseSection />
         <BrandsSection />
         <TestimonialsSection />
-        <SkillSection />
-        <div className="hs-container">
-          <hr className="border-gray-200" />
-        </div>
+       
         <TeamSection />
         <AppointmentFormSection />
-        <BlogSection />
       </main>
     </PageShell>
   );
