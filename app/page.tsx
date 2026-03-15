@@ -17,15 +17,16 @@ export default function Home() {
     <PageShell headerVariant="transparent">
       <main>
         <BentoHero />
+         <ServicesSection />
         {/* <FeaturesSection /> */}
         <AboutSection />
-        <ServicesSection />
+       
        
         <WhyChooseSection />
         <BrandsSection />
         <TestimonialsSection />
        
-        <TeamSection />
+        
         <AppointmentFormSection />
       </main>
     </PageShell>

@@ -140,7 +140,7 @@ export default function MedikoldHero() {
             boxShadow: "0 32px 80px rgba(0,0,0,0.13)",
             zIndex: 10, border: "clamp(8px, 0.8vw, 14px) solid white",
           }}>
-            <img src="https://images.unsplash.com/photo-1559839734-2b71f1e3c77e?auto=format&fit=crop&q=80&w=1200" style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="Nursing home care" />
+            <img src="https://etimg.etb2bimg.com/photo/90258363.cms" style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="Nursing home care" />
           </motion.div>
 
           {/* Top Right Photo */}
@@ -198,7 +198,7 @@ export default function MedikoldHero() {
           {/* ── MOBILE PHOTO PAIR ── */}
           <motion.div {...fadeUp(0)} className="mk-mobile-photos">
             <div className="mk-mobile-photo">
-              <img src="https://images.unsplash.com/photo-1559839734-2b71f1e3c77e?auto=format&fit=crop&q=80&w=600" alt="Nursing care" />
+              <img src="https://etimg.etb2bimg.com/photo/90258363.cms" alt="Nursing care" />
             </div>
             <div className="mk-mobile-photo">
               <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=600" alt="Doctor visit" />
@@ -299,38 +299,55 @@ export default function MedikoldHero() {
           </div>
         </section>
 
-      
-
-        {/* ── PARTNERS ── */}
-        <section style={{ background: "white", paddingBottom: "clamp(48px, 8vw, 100px)" }}>
-          <div style={{ maxWidth: "960px", margin: "0 auto", padding: "0 clamp(20px, 5vw, 60px)" }}>
-            <div style={{ textAlign: "center", marginBottom: "clamp(24px, 3vw, 44px)" }}>
-              <p style={{ margin: "0 0 12px", fontSize: "clamp(11px, 0.85vw, 12px)", fontWeight: 700, color: "#AAAABB", letterSpacing: "0.14em", textTransform: "uppercase" }}>
-                Our Partners
-              </p>
-              <div style={{ width: "40px", height: "3px", background: "#4B55FB", borderRadius: "2px", margin: "0 auto" }} />
-            </div>
-            <motion.div
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-              viewport={{ once: true }} transition={{ duration: 0.6 }}
-              className="mk-partners-row"
-            >
-              {[
-                { label: "BTL", style: { fontWeight: 900, letterSpacing: "-0.04em", fontSize: "clamp(20px, 2.2vw, 34px)" } },
-                { label: "INBODY", style: { fontWeight: 700, letterSpacing: "0.16em", fontSize: "clamp(15px, 1.6vw, 24px)" } },
-                { label: "EXCOBIO", style: { fontWeight: 900, fontSize: "clamp(15px, 1.6vw, 24px)" } },
-                { label: "EMA AESTHETICS", style: { fontWeight: 700, letterSpacing: "0.02em", fontSize: "clamp(12px, 1.2vw, 19px)" } },
-              ].map(({ label, style }) => (
-                <span key={label} style={{ ...style, color: "#C0C0D0", transition: "color 0.25s", cursor: "default", userSelect: "none" }}
-                  onMouseEnter={e => { e.currentTarget.style.color = "#4B55FB"; }}
-                  onMouseLeave={e => { e.currentTarget.style.color = "#C0C0D0"; }}>
-                  {label}
-                </span>
-              ))}
-            </motion.div>
-          </div>
-        </section>
+        <Partners />
       </div>
     </>
   );
 }
+
+const Partners = () => {
+  const partners = [
+    { name: "BTL", src: "https://www.btlnet.com/btl-logo.png" },
+    { name: "InBody", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+    { name: "Excobio", src: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+    { name: "Lumenis", src: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Lumenis_Logo.png" },
+    { name: "EMA", src: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
+  ];
+
+  return (
+    <section className="bg-white py-20 lg:py-32">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Header */}
+        <div className="flex flex-col items-center mb-16">
+          <span className="text-[11px] font-bold tracking-[0.2em] text-slate-400 uppercase mb-4">
+            Trusted Partners
+          </span>
+          <div className="h-px w-12 bg-indigo-500" />
+        </div>
+
+        {/* Logo Grid */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1 }}
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12 lg:gap-16 items-center"
+        >
+          {partners.map((logo) => (
+            <motion.div
+              key={logo.name}
+              whileHover={{ y: -5 }}
+              className="group flex items-center justify-center transition-all duration-500"
+            >
+              <img
+                src={logo.src}
+                alt={logo.name}
+                className="h-10 md:h-12 w-auto object-contain grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-in-out cursor-pointer"
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};

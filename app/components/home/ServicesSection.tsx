@@ -2,354 +2,558 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 const services = [
   {
-    img: "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
-    title: "Immediate Care",
-    desc: "Round-the-clock emergency care at your doorstep — rapid response, no waiting rooms.",
-    tag: "24/7",
-    accent: "#4B55FB",
-    tagBg: "#ECEEFF",
-    tagColor: "#4B55FB",
+    img: "https://cdn.who.int/media/images/default-source/topics/medicines-medical-devices-and-medical-care/medicines/medicines-in-kasur.jpg?sfvrsn=5d6340d6_17",
+    title: "Pharmacy",
+    subtitle: "Medicine Delivery",
+    desc: "Prescriptions and over-the-counter medicines delivered within the hour — verified, sealed and handled by licensed pharmacists.",
+    tag: "Fast Delivery",
+    accent: "#1a1a2e",
+    pill: "#e8e8f4",
+    pillText: "#1a1a2e",
+    num: "01",
+    href: "/pharmacy",
   },
   {
-    img: "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg",
-    title: "Diagnostic Center",
-    desc: "Clinic-grade ECG, blood tests and full diagnostics done at home. Reports shared digitally.",
-    tag: "At Home",
-    accent: "#FF6B54",
-    tagBg: "#FFEBE7",
-    tagColor: "#C94B35",
+    img: "https://5.imimg.com/data5/SELLER/Default/2023/12/371236194/HQ/RB/UX/196087558/hospital-equipment-rental-services.jpg",
+    title: "Healthcare Equipment",
+    subtitle: "Rent & Purchase",
+    desc: "Clinic-grade wheelchairs, oxygen concentrators, hospital beds and vital monitors — available to rent or buy with same-day setup.",
+    tag: "Same Day",
+    accent: "#b5440f",
+    pill: "#fceee8",
+    pillText: "#b5440f",
+    num: "02",
+    href: "/medical-equipment",
   },
   {
-    img: "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg",
-    title: "Pediatric Services",
-    desc: "Specialist child care brought to your home — gentle, expert and stress-free for your little ones.",
-    tag: "Specialist",
-    accent: "#16a34a",
-    tagBg: "#DCFCE7",
-    tagColor: "#16a34a",
-  },
-  {
-    img: "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg",
-    title: "Nursing Home Care",
-    desc: "Professional nurses available around the clock to support recovery and daily health needs.",
-    tag: "Nursing",
-    accent: "#4B55FB",
-    tagBg: "#ECEEFF",
-    tagColor: "#4B55FB",
-  },
-  {
-    img: "/WhatsApp Image 2026-03-12 at 21.54.40.jpeg",
-    title: "Doctor Home Visits",
-    desc: "Qualified doctors at your door within 15 minutes — full consultation and follow-up included.",
-    tag: "15 min",
-    accent: "#FF6B54",
-    tagBg: "#FFEBE7",
-    tagColor: "#C94B35",
+    img: "https://acharyahealth.com/wp-content/uploads/2025/02/lucknow-kanpur-meta.webp",
+    title: "Nursing & Home Care",
+    subtitle: "Round-the-Clock",
+    desc: "Qualified nurses and trained caregivers for post-surgery recovery, elder care and chronic illness management — at home, 24/7.",
+    tag: "24 / 7",
+    accent: "#0f5e3a",
+    pill: "#e6f5ed",
+    pillText: "#0f5e3a",
+    num: "03",
+    href: "/homecare",
   },
 ];
 
 export default function ServicesSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scrollToCard = (index: number) => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const card = container.children[index] as HTMLElement;
+    if (card) {
+      container.scrollTo({ left: card.offsetLeft - 24, behavior: "smooth" });
+      setActiveIndex(index);
+    }
+  };
+
+  const handleScroll = () => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const cardWidth = (container.children[0] as HTMLElement)?.offsetWidth + 16;
+    const index = Math.round(container.scrollLeft / cardWidth);
+    setActiveIndex(Math.min(index, services.length - 1));
+  };
+
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
 
-        .mks-section {
-          background: #F5F3EE;
-          padding: clamp(72px, 10vw, 128px) clamp(20px, 5vw, 60px);
-          font-family: 'DM Sans', sans-serif;
+        :root {
+          --ink: #111115;
+          --ink-muted: #6b6b78;
+          --ink-faint: #a8a8b4;
+          --surface: #F7F5F0;
+          --card: #ffffff;
+          --border: #e8e6e1;
+          --blue: #2d35c9;
+        }
+
+        .sv-root {
+          background: var(--surface);
+          font-family: 'Outfit', sans-serif;
           position: relative;
+          padding: clamp(80px, 10vw, 140px) clamp(24px, 6vw, 80px);
           overflow: hidden;
         }
-        .mks-dotgrid {
-          position: absolute; inset: 0;
-          background-image: radial-gradient(circle, #c8c5ba 1px, transparent 1px);
-          background-size: 32px 32px;
-          opacity: 0.28; pointer-events: none;
+
+        /* Subtle grain overlay */
+        .sv-root::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+          opacity: 0.022;
+          pointer-events: none;
+          z-index: 0;
         }
-        .mks-inner {
-          max-width: 1100px;
+
+        /* Thin horizontal rule top */
+        .sv-rule {
+          width: 100%; height: 1px;
+          background: var(--border);
+          margin-bottom: clamp(48px, 6vw, 80px);
+          position: relative; z-index: 1;
+        }
+
+        .sv-inner {
+          max-width: 1160px;
           margin: 0 auto;
           position: relative; z-index: 1;
         }
 
         /* ── HEADER ── */
-        .mks-header {
-          text-align: center;
-          margin-bottom: clamp(40px, 6vw, 72px);
+        .sv-header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          align-items: end;
+          gap: 24px;
+          margin-bottom: clamp(48px, 7vw, 88px);
         }
-        .mks-eyebrow {
-          display: inline-flex; align-items: center; gap: 7px;
-          background: #ECEEFF; color: #4B55FB;
-          font-size: 12px; font-weight: 600;
-          letter-spacing: 0.05em; padding: 5px 14px;
-          border-radius: 100px; margin-bottom: 18px;
-          border: 1px solid #D4D8FF;
+        @media (max-width: 600px) {
+          .sv-header {
+            grid-template-columns: 1fr;
+          }
+          .sv-header-right { display: none; }
         }
-        .mks-title {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: clamp(34px, 5vw, 62px);
-          color: #111118; line-height: 0.94;
-          letter-spacing: -0.02em; font-weight: 400;
-          margin: 0 0 14px;
+        .sv-label {
+          display: inline-flex; align-items: center; gap: 10px;
+          font-size: 10px; font-weight: 500;
+          letter-spacing: 0.18em; text-transform: uppercase;
+          color: var(--ink-muted);
+          margin-bottom: 20px;
         }
-        .mks-title em { color: #4B55FB; font-style: italic; }
-        .mks-subtitle {
-          font-size: clamp(14px, 1.2vw, 16px);
-          color: #6B6B7B; max-width: 400px;
-          margin: 0 auto; line-height: 1.7;
+        .sv-label-line {
+          width: 32px; height: 1px;
+          background: var(--ink-faint);
+        }
+        .sv-heading {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: clamp(42px, 5.5vw, 78px);
+          font-weight: 300;
+          color: var(--ink);
+          line-height: 0.93;
+          letter-spacing: -0.02em;
+          margin: 0;
+        }
+        .sv-heading em {
+          font-style: italic;
+          font-weight: 400;
+          color: var(--blue);
+        }
+        .sv-sub {
+          font-size: 14px;
+          color: var(--ink-muted);
+          line-height: 1.75;
+          max-width: 220px;
+          text-align: right;
+          font-weight: 300;
         }
 
-        /* ── BENTO GRID ── */
-        /* 
-          Row 1: 3 equal cards
-          Row 2: 2 wide cards (each 50%)
-          On mobile: all single column
-        */
-        .mks-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 16px;
+        /* ── DESKTOP GRID ── */
+        .sv-grid {
+          display: none;
         }
         @media (min-width: 640px) {
-          .mks-grid {
-            grid-template-columns: repeat(6, 1fr);
+          .sv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
           }
-          /* First 3 cards: 2 cols each = 3 equal */
-          .mks-card:nth-child(1),
-          .mks-card:nth-child(2),
-          .mks-card:nth-child(3) {
-            grid-column: span 2;
-          }
-          /* Last 2 cards: 3 cols each = 2 equal wide */
-          .mks-card:nth-child(4),
-          .mks-card:nth-child(5) {
-            grid-column: span 3;
-          }
+        }
+
+        /* ── MOBILE CAROUSEL ── */
+        .sv-carousel-outer {
+          display: block;
+        }
+        @media (min-width: 640px) {
+          .sv-carousel-outer { display: none; }
+        }
+        .sv-carousel {
+          display: flex;
+          gap: 14px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding: 0 24px 4px;
+          margin: 0 -24px;
+        }
+        .sv-carousel::-webkit-scrollbar { display: none; }
+        .sv-carousel .sv-card {
+          flex: 0 0 78vw;
+          max-width: 300px;
+          scroll-snap-align: start;
+          border-radius: 16px;
+          border: 1px solid var(--border);
+        }
+
+        /* Dot indicators */
+        .sv-dots {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          margin-top: 24px;
+        }
+        .sv-dot {
+          height: 2px;
+          border-radius: 2px;
+          background: var(--ink-faint);
+          border: none; padding: 0; cursor: pointer;
+          transition: background 0.25s, width 0.3s cubic-bezier(0.34,1.56,0.64,1);
+          width: 18px;
+        }
+        .sv-dot.active {
+          background: var(--ink);
+          width: 40px;
         }
 
         /* ── CARD ── */
-        .mks-card {
-          background: white;
-          border-radius: 24px;
+        .sv-card {
+          background: var(--card);
+          display: flex;
+          flex-direction: column;
+          transition: background 0.3s;
+          position: relative;
           overflow: hidden;
-          border: 1px solid #EEEEF5;
-          transition: transform 0.28s ease, box-shadow 0.28s ease;
-          display: flex; flex-direction: column;
         }
-        .mks-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 24px 60px rgba(0,0,0,0.09);
+        .sv-card:hover {
+          background: #fafafa;
         }
 
         /* Image */
-        .mks-img-wrap {
+        .sv-img {
           position: relative;
-          aspect-ratio: 16 / 10;
+          aspect-ratio: 3 / 2;
           overflow: hidden;
-          background: #EEF0FF;
+          background: #e4e2dd;
         }
-        /* wider cards (row 2) get a taller image */
-        .mks-card:nth-child(4) .mks-img-wrap,
-        .mks-card:nth-child(5) .mks-img-wrap {
-          aspect-ratio: 16 / 8;
-        }
-        .mks-img-wrap img {
+        .sv-img img {
           width: 100%; height: 100%;
-          object-fit: cover; display: block;
-          transition: transform 0.55s ease;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s;
+          filter: saturate(0.85);
         }
-        .mks-card:hover .mks-img-wrap img {
-          transform: scale(1.05);
+        .sv-card:hover .sv-img img {
+          transform: scale(1.04);
+          filter: saturate(1);
         }
-        .mks-img-tag {
-          position: absolute; top: 14px; left: 14px;
-          font-size: 10px; font-weight: 700;
-          letter-spacing: 0.08em; text-transform: uppercase;
-          padding: 4px 10px; border-radius: 100px;
-        }
-        .mks-img-ph {
+
+        /* Placeholder — no emoji, just a geometric shape */
+        .sv-img-ph {
           width: 100%; height: 100%;
-          display: flex; align-items: center; justify-content: center;
-          font-size: 36px;
+          display: none;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(135deg, #e8e6e1 0%, #d8d5ce 100%);
+        }
+        .sv-img-ph-cross {
+          width: 40px; height: 40px;
+          position: relative;
+          opacity: 0.3;
+        }
+        .sv-img-ph-cross::before,
+        .sv-img-ph-cross::after {
+          content: '';
+          position: absolute;
+          background: var(--ink);
+          border-radius: 2px;
+        }
+        .sv-img-ph-cross::before {
+          width: 2px; height: 100%;
+          left: 50%; top: 0;
+          transform: translateX(-50%);
+        }
+        .sv-img-ph-cross::after {
+          height: 2px; width: 100%;
+          top: 50%; left: 0;
+          transform: translateY(-50%);
+        }
+
+        /* Number badge */
+        .sv-num {
+          position: absolute;
+          top: 16px; right: 16px;
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.06em;
+          color: rgba(255,255,255,0.9);
+          background: rgba(0,0,0,0.28);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border: 1px solid rgba(255,255,255,0.15);
+          padding: 4px 9px;
+          border-radius: 100px;
+        }
+
+        /* Tag pill */
+        .sv-pill {
+          position: absolute;
+          bottom: 14px; left: 14px;
+          font-size: 9.5px;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          padding: 5px 11px;
+          border-radius: 100px;
         }
 
         /* Body */
-        .mks-body {
-          padding: clamp(18px, 2vw, 26px);
-          display: flex; flex-direction: column;
-          gap: 8px; flex: 1;
+        .sv-body {
+          padding: 28px 28px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          flex: 1;
         }
-        /* wider cards: horizontal layout */
-        @media (min-width: 640px) {
-          .mks-card:nth-child(4) .mks-body,
-          .mks-card:nth-child(5) .mks-body {
-            flex-direction: row;
-            align-items: center;
-            gap: 20px;
-          }
-          .mks-card:nth-child(4) .mks-body-text,
-          .mks-card:nth-child(5) .mks-body-text {
-            flex: 1;
-          }
+        .sv-subtitle {
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--ink-faint);
+          margin: 0 0 10px;
+        }
+        .sv-card-title {
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: clamp(22px, 2vw, 26px);
+          font-weight: 400;
+          color: var(--ink);
+          line-height: 1.05;
+          letter-spacing: -0.01em;
+          margin: 0 0 14px;
+          text-decoration: none;
+          display: block;
+          transition: color 0.2s;
+        }
+        .sv-card-title:hover { color: var(--blue); }
+        .sv-desc {
+          font-size: 13px;
+          color: var(--ink-muted);
+          line-height: 1.75;
+          font-weight: 300;
+          margin: 0 0 22px;
+          flex: 1;
         }
 
-        .mks-card-title {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-size: clamp(18px, 1.6vw, 22px);
-          color: #111118; font-weight: 400;
-          letter-spacing: -0.01em; line-height: 1.1;
-          margin: 0; text-decoration: none;
-          transition: color 0.18s;
-          display: block;
+        /* Bottom row */
+        .sv-card-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-top: 18px;
+          border-top: 1px solid var(--border);
         }
-        .mks-card-title:hover { color: #4B55FB; }
-        .mks-card-desc {
-          font-size: clamp(12px, 0.9vw, 14px);
-          color: #7A7A8C; line-height: 1.65; margin: 0;
-        }
-        .mks-divider {
-          height: 1px; background: #F0F0F8; margin: 2px 0;
-        }
-        .mks-read-more {
-          display: inline-flex; align-items: center; gap: 6px;
-          font-size: 12px; font-weight: 600;
+        .sv-link {
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
           text-decoration: none;
-          transition: gap 0.2s;
-          white-space: nowrap;
-          flex-shrink: 0;
+          color: var(--ink);
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: gap 0.22s, color 0.2s;
         }
-        .mks-read-more:hover { gap: 10px; }
-        .mks-read-more-arrow {
-          width: 20px; height: 20px; border-radius: 50%;
-          display: flex; align-items: center; justify-content: center;
-          font-size: 10px; flex-shrink: 0;
+        .sv-link:hover {
+          gap: 14px;
+          color: var(--blue);
+        }
+        .sv-link svg {
+          transition: transform 0.2s;
+        }
+        .sv-link:hover svg {
+          transform: translateX(2px);
         }
 
         /* Footer */
-        .mks-footer {
-          text-align: center;
-          margin-top: clamp(36px, 5vw, 56px);
+        .sv-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: clamp(40px, 5vw, 64px);
+          padding-top: clamp(24px, 3vw, 36px);
+          border-top: 1px solid var(--border);
         }
-        .mks-btn {
-          display: inline-flex; align-items: center; gap: 8px;
-          background: #4B55FB; color: white;
-          border-radius: 100px; font-weight: 600;
-          font-size: clamp(14px, 1vw, 15px);
-          padding: 15px clamp(28px, 3vw, 44px);
+        .sv-footer-note {
+          font-size: 12px;
+          color: var(--ink-faint);
+          letter-spacing: 0.04em;
+          font-weight: 300;
+        }
+        .sv-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          background: var(--ink);
+          color: #fff;
+          border-radius: 100px;
+          font-family: 'Outfit', sans-serif;
+          font-weight: 500;
+          font-size: 12px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 14px 30px;
           text-decoration: none;
-          box-shadow: 0 8px 24px rgba(75,85,251,0.25);
-          transition: transform 0.15s, box-shadow 0.15s;
-          font-family: 'DM Sans', sans-serif;
+          transition: background 0.2s, transform 0.15s;
         }
-        .mks-btn:hover {
-          transform: scale(1.04);
-          box-shadow: 0 12px 32px rgba(75,85,251,0.34);
+        .sv-btn:hover {
+          background: var(--blue);
+          transform: scale(1.02);
+        }
+        .sv-btn svg {
+          transition: transform 0.2s;
+        }
+        .sv-btn:hover svg {
+          transform: translateX(3px);
         }
       `}</style>
 
-      <section className="mks-section">
-        <div className="mks-dotgrid" aria-hidden />
-        <div className="mks-inner">
+      <section className="sv-root">
+        <div className="sv-inner">
+          <div className="sv-rule" />
 
           {/* Header */}
           <motion.div
-            className="mks-header"
-            initial={{ opacity: 0, y: 24 }}
+            className="sv-header"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="mks-eyebrow">
-              <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4B55FB", display: "inline-block" }} />
-              Our Services
+            <div>
+              <div className="sv-label">
+                <span className="sv-label-line" />
+                Our Services
+              </div>
+              <h2 className="sv-heading">
+                Medical care,<br />
+                <em>at your door</em>
+              </h2>
             </div>
-            <h2 className="mks-title">
-              Best <em>medical</em>
-              <br />services at home
-            </h2>
-            <p className="mks-subtitle">
-              Everything you need, delivered with care — right at your doorstep in Jodhpur.
+            <p className="sv-sub">
+              Everything you need, delivered with care — right in Jodhpur.
             </p>
           </motion.div>
 
-          {/* Bento grid */}
-          <div className="mks-grid">
+          {/* ── DESKTOP GRID ── */}
+          <div className="sv-grid">
             {services.map((s, i) => (
               <motion.div
                 key={i}
-                className="mks-card"
-                initial={{ opacity: 0, y: 28 }}
+                className="sv-card"
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
-                {/* Image */}
-                <div className="mks-img-wrap">
-                  <img
-                    src={s.img}
-                    alt={s.title}
-                    onError={e => {
-                      e.currentTarget.style.display = "none";
-                      const parent = e.currentTarget.parentElement;
-                      if (parent) {
-                        const ph = parent.querySelector(".mks-img-ph") as HTMLElement | null;
-                        if (ph) ph.style.display = "flex";
-                      }
-                    }}
-                  />
-                  <div className="mks-img-ph" style={{ display: "none" }}>🏥</div>
-                  <div
-                    className="mks-img-tag"
-                    style={{ background: s.tagBg, color: s.tagColor }}
-                  >
-                    {s.tag}
-                  </div>
-                </div>
-
-                {/* Body */}
-                <div className="mks-body">
-                  <div className="mks-body-text">
-                    <Link href="/service-details" className="mks-card-title">
-                      {s.title}
-                    </Link>
-                    <p className="mks-card-desc">{s.desc}</p>
-                  </div>
-                  <div className="mks-divider" />
-                  <Link
-                    href="/service-details"
-                    className="mks-read-more"
-                    style={{ color: s.accent }}
-                  >
-                    Read More
-                    <span
-                      className="mks-read-more-arrow"
-                      style={{ background: `${s.accent}18`, color: s.accent }}
-                    >→</span>
-                  </Link>
-                </div>
+                <CardInner s={s} />
               </motion.div>
             ))}
           </div>
 
-          {/* Footer CTA */}
+          {/* ── MOBILE CAROUSEL ── */}
+          <div className="sv-carousel-outer">
+            <div
+              className="sv-carousel"
+              ref={scrollRef}
+              onScroll={handleScroll}
+            >
+              {services.map((s, i) => (
+                <div key={i} className="sv-card">
+                  <CardInner s={s} />
+                </div>
+              ))}
+            </div>
+            <div className="sv-dots">
+              {services.map((_, i) => (
+                <button
+                  key={i}
+                  className={`sv-dot${activeIndex === i ? " active" : ""}`}
+                  onClick={() => scrollToCard(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Footer */}
           <motion.div
-            className="mks-footer"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="sv-footer"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.35 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <Link href="/service" className="mks-btn">
-              View All Services →
+            <span className="sv-footer-note">Serving Jodhpur & surrounding areas</span>
+            <Link href="/service" className="sv-btn">
+              All Services
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </Link>
           </motion.div>
 
         </div>
       </section>
+    </>
+  );
+}
+
+function CardInner({ s }: { s: typeof services[0] }) {
+  return (
+    <>
+      <div className="sv-img">
+        <img
+          src={s.img}
+          alt={s.title}
+          onError={e => {
+            e.currentTarget.style.display = "none";
+            const ph = e.currentTarget.parentElement?.querySelector(".sv-img-ph") as HTMLElement | null;
+            if (ph) ph.style.display = "flex";
+          }}
+        />
+        <div className="sv-img-ph">
+          <div className="sv-img-ph-cross" />
+        </div>
+        <span className="sv-num">{s.num}</span>
+        <span className="sv-pill" style={{ background: s.pill, color: s.pillText }}>
+          {s.tag}
+        </span>
+      </div>
+
+      <div className="sv-body">
+        <p className="sv-subtitle">{s.subtitle}</p>
+        <Link href={s.href} className="sv-card-title">{s.title}</Link>
+        <p className="sv-desc">{s.desc}</p>
+        <div className="sv-card-foot">
+          <Link href={s.href} className="sv-link">
+            Learn more
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </Link>
+        </div>
+      </div>
     </>
   );
 }
