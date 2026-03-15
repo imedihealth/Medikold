@@ -139,7 +139,7 @@ export default function AboutPage() {
                             </div>
                             <div className="lg:col-span-4 hidden lg:block">
                                 <div className="relative rounded-2xl overflow-hidden aspect-[3/4]">
-                                    <img src="https://images.unsplash.com/photo-1551076805-e1869043e560?q=80&w=800&auto=format&fit=crop" alt="Hospital interior" className="w-full h-full object-cover" />
+                                    <img src="https://images.unsplash.com/photo-1762647460856-6b610c50b575?q=80&w=800&auto=format&fit=crop" alt="Hospital interior" className="w-full h-full object-cover" />
                                 </div>
                             </div>
                         </div>

@@ -1,6 +1,8 @@
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import Link from "next/link";
+import FaqAccordion from "../components/FaqAccordion";
 
 export default function ServiceDetailsPage() {
     return (
@@ -26,17 +28,17 @@ export default function ServiceDetailsPage() {
                                 </div>
                             </div>
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
-                                <p>Morbi quam velit, euismod in imperdiet vitae, elementum et elit. Nunc finibus, felis sit amet sollicitudin sollicitudin, nisi magna feugiat enim, in maximus urna enim ac tortor. Nunc in volutpat ipsum, molestie commodo odio. Quisque auctor nisi mi. Aenean venenatis sapien et interdum interdum.</p>
+                                <p>Our diagnostic unit provides digital X-ray imaging with strict radiation safety protocols and same-day reporting for most routine scans. Every study is reviewed by qualified radiology professionals to ensure accurate, dependable results for your treating doctor.</p>
                                 <p>Our dedicated medical professionals bring the highest quality of clinical care directly to your location, equipped with advanced diagnostic tools and extensive experience. We ensure every patient receives personalized attention and comprehensive treatment plans tailored to their specific needs.</p>
                             </div>
                         </div>
-                        <div className="row">
+                        {/* <div className="row">
                             <div className="col-12">
                                 <div className="service-details-thumb mt-80 mb-80">
-                                    <img src="/assets/imgs/service/service-big-01.jpg" alt="" />
+                                    <img src="https://images.unsplash.com/photo-1666214276372-24e331683e78?q=80&w=1400&auto=format&fit=crop" alt="Radiology imaging room" />
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
                         <div className="row">
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
                                 <div className="section-title-wrapper-2">
@@ -44,7 +46,7 @@ export default function ServiceDetailsPage() {
                                 </div>
                             </div>
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
-                                <p>Morbi quam velit, euismod in imperdiet vitae, elementum et elit. Nunc finibus, felis sit amet sollicitudin sollicitudin, nisi magna feugiat enim, in maximus urna enim ac tortor.</p>
+                                <p>To get started, bring your doctor referral (if available), previous scan reports, and a valid ID. Our team will guide you through registration, scan preparation, and post-scan instructions so the process stays simple and stress-free.</p>
                                 <p>We recognize that timely medical intervention is critical for successful recovery. Our streamlined protocols allow us to assess, diagnose, and treat conditions efficiently, minimizing unnecessary hospital visits while optimizing patient outcomes.</p>
                             </div>
                         </div>
@@ -70,7 +72,7 @@ export default function ServiceDetailsPage() {
                                         </div>
                                         <div className="benefit-content">
                                             <h3>{b.label}</h3>
-                                            <p>Pellentesque commodo lacus at sodales sodales.</p>
+                                            <p>Quality-assured diagnostics and compassionate care for every patient.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -91,49 +93,41 @@ export default function ServiceDetailsPage() {
                                         <h2 className="section-title">There are many common questions here!</h2>
                                     </div>
                                     <p className="mb-40">Choosing our service means partnering with a healthcare provider that values your well-being, prioritizes transparent communication, and consistently delivers evidence-based clinical excellence.</p>
-                                    <a href="/contact" className="fill-btn">
+                                    <Link href="/contact" className="fill-btn">
                                         <span className="fill-btn-inner">
                                             <span className="fill-btn-normal">Contact Now<i className="fa-regular fa-angle-right"></i></span>
                                             <span className="fill-btn-hover">Contact Now<i className="fa-regular fa-angle-right"></i></span>
                                         </span>
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                             <div className="col-xxl-7 col-xl-7 col-lg-6">
                                 <div className="bd__faq">
-                                    <div className="accordion" id="accordionExample">
-                                        {[
-                                            { id: "One", q: "What are the required in a portfolio?" },
-                                            { id: "Two", q: "What is the research-based assessment?" },
-                                            { id: "Three", q: "What are the required in a portfolio?" },
-                                            { id: "Four", q: "How to send money online?" },
-                                        ].map((item, i) => (
-                                            <div className="accordion-item" key={item.id}>
-                                                <h2 className="accordion-header" id={`sd-heading${item.id}`}>
-                                                    <button
-                                                        className={`accordion-button${i === 0 ? "" : " collapsed"}`}
-                                                        type="button"
-                                                        data-bs-toggle="collapse"
-                                                        data-bs-target={`#sd-collapse${item.id}`}
-                                                        aria-expanded={i === 0 ? "true" : "false"}
-                                                        aria-controls={`sd-collapse${item.id}`}
-                                                    >
-                                                        {item.q}
-                                                    </button>
-                                                </h2>
-                                                <div
-                                                    id={`sd-collapse${item.id}`}
-                                                    className={`accordion-collapse collapse${i === 0 ? " show" : ""}`}
-                                                    aria-labelledby={`sd-heading${item.id}`}
-                                                    data-bs-parent="#accordionExample"
-                                                >
-                                                    <div className="accordion-body">
-                                                        <p>Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat. placerat. In iaculis arcu eros, eget tempus orci facilisis id.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
+                                    <FaqAccordion
+                                        initialOpenId="One"
+                                        items={[
+                                            {
+                                                id: "One",
+                                                q: "Do I need a doctor referral for an X-ray?",
+                                                a: "For most diagnostic scans, a referral helps us perform the correct study quickly. If you do not have one, our front desk can guide you on the required steps based on your symptoms.",
+                                            },
+                                            {
+                                                id: "Two",
+                                                q: "How long does the scan and report take?",
+                                                a: "Routine X-ray scans usually take 10 to 20 minutes. Preliminary updates are often available the same day, while finalized reports are shared after radiologist review.",
+                                            },
+                                            {
+                                                id: "Three",
+                                                q: "Is X-ray imaging safe?",
+                                                a: "Yes. We use modern low-dose digital equipment and follow strict safety standards. Our technicians minimize exposure while maintaining image quality for accurate diagnosis.",
+                                            },
+                                            {
+                                                id: "Four",
+                                                q: "Can I collect reports online?",
+                                                a: "Yes. Depending on your selected service package, reports can be shared digitally via secure channels, and physical copies remain available at the center if needed.",
+                                            },
+                                        ]}
+                                    />
                                 </div>
                             </div>
                         </div>

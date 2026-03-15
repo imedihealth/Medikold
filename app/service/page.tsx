@@ -10,16 +10,16 @@ export default function ServicePage() {
         { img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=800&auto=format&fit=crop", icon: "service-icon-1.svg", name: "immediate care" },
         { img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop", icon: "service-icon-2.svg", name: "diagnostic center" },
         { img: "https://images.unsplash.com/photo-1583324113626-70df0f4deaab?q=80&w=800&auto=format&fit=crop", icon: "service-icon-3.svg", name: "pediatric services" },
-        { img: "https://images.unsplash.com/photo-1504439468489-2b93301fb4a3?q=80&w=800&auto=format&fit=crop", icon: "service-icon-4.svg", name: "general health" },
+        { img: "https://images.unsplash.com/photo-1758691461957-474a7686e388?q=80&w=800&auto=format&fit=crop", icon: "service-icon-4.svg", name: "general health" },
         { img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop", icon: "service-icon-5.svg", name: "nursing care" },
-        { img: "https://images.unsplash.com/photo-1584982751601-97d8cb0f6662?q=80&w=800&auto=format&fit=crop", icon: "service-icon-6.svg", name: "specialist visits" },
+        { img: "https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?q=80&w=800&auto=format&fit=crop", icon: "service-icon-6.svg", name: "specialist visits" },
     ];
 
     const faqs = [
-        { id: "One", q: "What are the required in a portfolio?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
-        { id: "Two", q: "What is the research-based assessment?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
-        { id: "Three", q: "What are the required in a portfolio?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
-        { id: "Four", q: "How to send money online?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
+        { id: "One", q: "How do I book an appointment?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
+        { id: "Two", q: "Do you accept walk-in patients?", a: "Yes, walk-ins are supported for many services. For specialist consultations and diagnostics, pre-booking is recommended to reduce waiting time." },
+        { id: "Three", q: "What should I bring for my first visit?", a: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
+        { id: "Four", q: "Can I consult a specialist online?", a: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
     ];
 
     const [openFaq, setOpenFaq] = useState("One");
@@ -64,19 +64,19 @@ export default function ServicePage() {
                                                 <img src={`/assets/imgs/service/${s.icon}`} alt="" className="w-10 invert" />
                                             </div>
                                         </div>
-                                        <h4 className="text-xl font-bold mb-3 capitalize pr-16">
+                                        <h4 className="text-2xl font-bold mb-4 capitalize pr-16">
                                             <Link href="/service-details" className="hover:text-theme-primary transition-colors duration-200">
                                                 {s.name}
                                             </Link>
                                         </h4>
-                                        <p className="text-text-body text-sm leading-relaxed mb-5 pb-5 border-b border-gray-100">
+                                        <p className="text-text-body text-base leading-relaxed mb-6 pb-6 border-b border-gray-100">
                                             Medical services required on the spot e.g. for medical
                                         </p>
                                         <Link
                                             href="/service-details"
-                                            className="inline-flex items-center gap-1.5 text-theme-primary font-semibold text-sm hover:text-theme-secondary hover:gap-2.5 transition-all duration-200"
+                                            className="inline-flex items-center gap-1.5 text-theme-primary font-bold text-base hover:text-theme-secondary hover:gap-2.5 transition-all duration-200"
                                         >
-                                            Read More <i className="fa-regular fa-angle-right"></i>
+                                            Read More <i className="fa-regular fa-angle-right ml-1"></i>
                                         </Link>
                                     </div>
                                 </div>
@@ -128,19 +128,19 @@ export default function ServicePage() {
 
                             {/* Sticky sidebar */}
                             <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-32">
-                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-primary/10 text-theme-primary font-semibold text-xs tracking-widest uppercase mb-5">
+                                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-primary/10 text-theme-primary font-semibold text-sm tracking-widest uppercase mb-5">
                                     <i className="fa-solid fa-circle-question text-xs"></i>
                                     <span>FAQs</span>
                                 </div>
-                                <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight mb-5">
+                                <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
                                     Common Questions &amp; Answers
                                 </h2>
-                                <p className="text-base text-gray-500 mb-8 leading-relaxed">
+                                <p className="text-lg text-gray-500 mb-8 leading-relaxed">
                                     Find answers to frequently asked questions about our medical services, appointments, and billing.
                                 </p>
                                 <Link
                                     href="/contact"
-                                    className="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-theme-primary text-white text-sm font-semibold hover:bg-theme-secondary transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                                    className="inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-theme-primary text-white text-base font-semibold hover:bg-theme-secondary transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
                                 >
                                     Contact Support
                                     <i className="fa-regular fa-arrow-right text-xs"></i>
@@ -165,7 +165,7 @@ export default function ServicePage() {
                                                     onClick={() => toggleFaq(item.id)}
                                                     className="w-full text-left px-6 py-5 md:px-8 md:py-6 flex justify-between items-center gap-4 group"
                                                 >
-                                                    <span className={`text-lg font-bold transition-colors duration-200 ${isOpen ? "text-theme-primary" : "text-gray-900 group-hover:text-theme-primary"}`}>
+                                                    <span className={`text-xl font-bold transition-colors duration-200 ${isOpen ? "text-theme-primary" : "text-gray-900 group-hover:text-theme-primary"}`}>
                                                         {index + 1}. {item.q}
                                                     </span>
                                                     <span className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${isOpen ? "bg-theme-primary text-white" : "bg-gray-100 text-gray-400 group-hover:bg-theme-primary/10 group-hover:text-theme-primary"}`}>
@@ -174,7 +174,7 @@ export default function ServicePage() {
                                                 </button>
 
                                                 <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}>
-                                                    <p className="px-6 pb-6 md:px-8 md:pb-7 text-gray-500 leading-relaxed text-base">
+                                                    <p className="px-6 pb-6 md:px-8 md:pb-7 text-gray-500 leading-relaxed text-lg">
                                                         {item.a}
                                                     </p>
                                                 </div>

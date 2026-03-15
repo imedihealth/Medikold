@@ -2,6 +2,7 @@ import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 import Link from "next/link";
+import FaqAccordion from "../components/FaqAccordion";
 
 export default function HomecarePage() {
     return (
@@ -28,7 +29,7 @@ export default function HomecarePage() {
                                 </div>
                             </div>
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
-                                <p>Recovering from surgery, managing a chronic illness, or needing assistance for elderly family members is easier when you're in a familiar environment. We provide qualified nurses and trained caregivers who deliver compassionate care directly to your home.</p>
+                                <p>Recovering from surgery, managing a chronic illness, or needing assistance for elderly family members is easier when you are in a familiar environment. We provide qualified nurses and trained caregivers who deliver compassionate care directly to your home.</p>
                                 <p>Our 24/7 nursing services ensure that professional medical assistance is always available, reducing stress for both the patient and their loved ones.</p>
                             </div>
                         </div>
@@ -82,39 +83,31 @@ export default function HomecarePage() {
                             </div>
                             <div className="col-xxl-7 col-xl-7 col-lg-6">
                                 <div className="bd__faq">
-                                    <div className="accordion" id="accordionExample">
-                                        {[
-                                            { id: "One", q: "Are the nurses qualified and registered?", a: "Yes, all our nursing staff are fully qualified, registered professionals who undergo rigorous background checks and continuous training." },
-                                            { id: "Two", q: "Can I get a nurse for just a few hours a day?", a: "Absolutely. We offer flexible care plans ranging from 2-hour daily visits to full 24/7 live-in support, depending on your specific requirements." },
-                                            { id: "Three", q: "How quickly can care start?", a: "In most cases, we can arrange an initial assessment and commence care services within 24 to 48 hours of your request." },
-                                            { id: "Four", q: "Do you handle specialized medical equipment at home?", a: "Yes, our nurses are trained to handle a wide variety of medical equipment including ventilators, oxygen concentrators, and feeding tubes." },
-                                        ].map((item, i) => (
-                                            <div className="accordion-item" key={item.id}>
-                                                <h2 className="accordion-header" id={`sd-heading${item.id}`}>
-                                                    <button
-                                                        className={`accordion-button${i === 0 ? "" : " collapsed"}`}
-                                                        type="button"
-                                                        data-bs-toggle="collapse"
-                                                        data-bs-target={`#sd-collapse${item.id}`}
-                                                        aria-expanded={i === 0 ? "true" : "false"}
-                                                        aria-controls={`sd-collapse${item.id}`}
-                                                    >
-                                                        {item.q}
-                                                    </button>
-                                                </h2>
-                                                <div
-                                                    id={`sd-collapse${item.id}`}
-                                                    className={`accordion-collapse collapse${i === 0 ? " show" : ""}`}
-                                                    aria-labelledby={`sd-heading${item.id}`}
-                                                    data-bs-parent="#accordionExample"
-                                                >
-                                                    <div className="accordion-body">
-                                                        <p>{item.a}</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
+                                    <FaqAccordion
+                                        initialOpenId="One"
+                                        items={[
+                                            {
+                                                id: "One",
+                                                q: "Are the nurses qualified and registered?",
+                                                a: "Yes, all our nursing staff are fully qualified, registered professionals who undergo rigorous background checks and continuous training.",
+                                            },
+                                            {
+                                                id: "Two",
+                                                q: "Can I get a nurse for just a few hours a day?",
+                                                a: "Absolutely. We offer flexible care plans ranging from 2-hour daily visits to full 24/7 live-in support, depending on your specific requirements.",
+                                            },
+                                            {
+                                                id: "Three",
+                                                q: "How quickly can care start?",
+                                                a: "In most cases, we can arrange an initial assessment and commence care services within 24 to 48 hours of your request.",
+                                            },
+                                            {
+                                                id: "Four",
+                                                q: "Do you handle specialized medical equipment at home?",
+                                                a: "Yes, our nurses are trained to handle a wide variety of medical equipment including ventilators, oxygen concentrators, and feeding tubes.",
+                                            },
+                                        ]}
+                                    />
                                 </div>
                             </div>
                         </div>

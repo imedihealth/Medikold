@@ -129,6 +129,52 @@
     @apply font-bold uppercase tracking-[1px] text-sm mb-3 block;
   }
 
+  /* Align legacy template typography with homepage heading/label style */
+  .section-title,
+  .section-title-2,
+  .section-title-3,
+  .section-title-4 {
+    color: var(--clr-common-heading);
+    font-family: var(--bd-ff-body), sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title,
+  .section-title-2 {
+    font-size: clamp(2rem, 1.25rem + 2.2vw, 3.5rem);
+  }
+
+  .section-title-3,
+  .section-title-4 {
+    font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem);
+  }
+
+  .section-subtitle-2,
+  .section-subtitle-3,
+  .section-subtitle-4 {
+    font-family: var(--bd-ff-body), sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-title-wrapper-2 p,
+  .section-title-wrapper-3 p,
+  .section-title-wrapper-4 p {
+    color: var(--clr-text-body);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .bd__faq .accordion-button {
+    font-family: var(--bd-ff-body), sans-serif;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
   .hero-bg-loading {
     background-image: linear-gradient(
       90deg,
