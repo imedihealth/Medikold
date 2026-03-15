@@ -137,7 +137,7 @@ export function ModernNavbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.97 }}
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[500px] rounded-2xl p-4 z-[10]"
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[500px] rounded-2xl p-4 z-[110]"
                       style={{
                         background: "white",
                         border: "1px solid #F1F5F9",
