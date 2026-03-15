@@ -26,11 +26,11 @@ export default function Newsletter() {
 
                     <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
                         <div className="w-full lg:w-5/12 text-center lg:text-left">
-                            <span className="inline-block px-4 py-2 rounded-full bg-white/20 text-white text-sm font-bold uppercase tracking-wider mb-6 backdrop-blur-sm border border-white/10">Newsletter</span>
-                            <h3 className="text-white text-4xl md:text-5xl lg:text-5xl font-extrabold leading-[1.15] mb-6">
+                            <span className="mk-eyebrow inline-block px-4 py-2 rounded-full bg-white/20 text-white mb-6 backdrop-blur-sm border border-white/10">Newsletter</span>
+                            <h3 className="mk-font-display text-white text-4xl md:text-5xl lg:text-5xl leading-[1.08] mb-6">
                                 Subscribe to Our Newsletter
                             </h3>
-                            <p className="text-white/80 text-lg md:text-xl leading-relaxed mb-0">Stay updated with our latest medical news, insights, and exclusive health tips delivered straight to your inbox.</p>
+                            <p className="mk-font-ui text-white/80 text-lg md:text-xl leading-relaxed mb-0">Stay updated with our latest medical news, insights, and exclusive health tips delivered straight to your inbox.</p>
                         </div>
 
                         <div className="w-full lg:w-6/12 max-w-xl mx-auto lg:mx-0 lg:ml-auto">
@@ -43,9 +43,9 @@ export default function Newsletter() {
                                     </div>
                                     <div className="flex-1 min-w-0 w-full">
                                         {status === "success" ? (
-                                            <p className="w-full h-10 sm:h-11 pl-4 sm:pl-10 pr-3 flex items-center justify-center sm:justify-start text-gray-800 text-sm font-medium m-0">
+                                            <p className="mk-font-ui w-full h-10 sm:h-11 pl-4 sm:pl-10 pr-3 flex items-center justify-center sm:justify-start text-gray-800 text-sm font-medium m-0">
                                                 <i className="fa-solid fa-circle-check text-green-500 mr-2"></i>
-                                                You're subscribed — thanks!
+                                                You&apos;re subscribed — thanks!
                                             </p>
                                         ) : (
                                             <input
@@ -53,7 +53,7 @@ export default function Newsletter() {
                                                 value={email}
                                                 onChange={(e) => setEmail(e.target.value)}
                                                 placeholder="Enter your email"
-                                                className="w-full !bg-transparent h-10 sm:h-11 !px-4 sm:!pl-10 sm:!pr-3 !border-none !outline-none text-gray-800 text-sm placeholder-gray-400 focus:!ring-0 !shadow-none"
+                                                className="mk-font-ui w-full !bg-transparent h-10 sm:h-11 !px-4 sm:!pl-10 sm:!pr-3 !border-none !outline-none text-gray-800 text-sm placeholder-gray-400 focus:!ring-0 !shadow-none"
                                                 required
                                             />
                                         )}
@@ -63,7 +63,7 @@ export default function Newsletter() {
                                     <button
                                         type="submit"
                                         disabled={status === "loading" || status === "success"}
-                                        className="w-full sm:w-auto h-10 sm:h-11 px-6 bg-theme-secondary hover:bg-theme-primary disabled:opacity-60 disabled:cursor-default text-white text-sm font-bold rounded-xl sm:rounded-full transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap shadow-md hover:shadow-xl transform hover:-translate-y-0.5 disabled:hover:translate-y-0"
+                                        className="mk-font-ui w-full sm:w-auto h-10 sm:h-11 px-6 bg-theme-secondary hover:bg-theme-primary disabled:opacity-60 disabled:cursor-default text-white text-sm font-bold rounded-xl sm:rounded-full transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap shadow-md hover:shadow-xl transform hover:-translate-y-0.5 disabled:hover:translate-y-0"
                                     >
                                         {status === "loading" ? (
                                             <>
@@ -85,7 +85,7 @@ export default function Newsletter() {
                                 </div>
 
                                 {status !== "success" && (
-                                    <p className="text-white/60 text-xs mt-3 text-center sm:text-left sm:pl-5">
+                                    <p className="mk-font-ui text-white/60 text-xs mt-3 text-center sm:text-left sm:pl-5">
                                         <i className="fa-solid fa-lock text-[10px] mr-1.5"></i>
                                         We care about your data in our{" "}
                                         <a href="#" className="underline hover:text-white transition-colors">privacy policy</a>.

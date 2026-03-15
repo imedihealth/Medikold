@@ -29,7 +29,7 @@ export default function FaqAccordion({ items, initialOpenId }: FaqAccordionProps
           <div className="accordion-item" key={item.id}>
             <h2 className="accordion-header" id={`faq-heading-${item.id}`}>
               <button
-                className={`accordion-button${isOpen ? "" : " collapsed"}`}
+                className={`accordion-button mk-font-ui${isOpen ? "" : " collapsed"}`}
                 type="button"
                 onClick={() => toggleItem(item.id)}
                 aria-expanded={isOpen}
@@ -45,7 +45,7 @@ export default function FaqAccordion({ items, initialOpenId }: FaqAccordionProps
               style={{ display: isOpen ? "block" : "none" }}
             >
               <div className="accordion-body">
-                <p>{item.a}</p>
+                <p className="mk-font-ui">{item.a}</p>
               </div>
             </div>
           </div>

@@ -81,12 +81,13 @@ export default function ServicesSection() {
         }
 
         .sv-root {
-          background: var(--surface);
-          font-family: 'Outfit', sans-serif;
-          position: relative;
-          padding: clamp(80px, 10vw, 140px) clamp(24px, 6vw, 80px);
-          overflow: hidden;
-        }
+            background: var(--surface);
+            font-family: 'Outfit', sans-serif;
+            position: relative;
+            /* Reduced: Mobile 40px -> Desktop 100px */
+            padding: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+            overflow: hidden;
+  }
 
         /* Subtle grain overlay */
         .sv-root::before {

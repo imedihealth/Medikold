@@ -4,77 +4,47 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
-const platformItems = [
+const serviceItems = [
   {
-    title: "Move-Ins",
-    desc: "Modern, fully-digital move-in experiences.",
+    title: "Nursing & Home Care",
+    desc: "Professional nursing care, delivered in your home.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-      </svg>
-    ),
-    color: "#4B55FB",
-    bg: "#EEF2FF",
-  },
-  {
-    title: "EHR",
-    desc: "Easy-to-use EHR for proactive care strategies.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
-      </svg>
-    ),
-    color: "#059669",
-    bg: "#ECFDF5",
-  },
-  {
-    title: "eMAR",
-    desc: "Smarter medication management & operations.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
       </svg>
     ),
     color: "#E11D48",
     bg: "#FFF1F2",
+    href: "/homecare",
   },
   {
-    title: "Insights",
-    desc: "Proactive intelligence and advanced analytics.",
+    title: "Pharmacy Delivery",
+    desc: "Medicines & wellness delivered in 60 mins.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        <rect x="3" y="2" width="18" height="20" rx="2" ry="2" /><line x1="8" y1="10" x2="16" y2="10" /><line x1="12" y1="6" x2="12" y2="14" />
       </svg>
     ),
-    color: "#EA580C",
-    bg: "#FFF7ED",
+    color: "#059669",
+    bg: "#ECFDF5",
+    href: "/pharmacy",
   },
   {
-    title: "Billing & Payments",
-    desc: "Integrated platform for billing transparency.",
+    title: "Medical Equipment",
+    desc: "Rent or buy premium diagnostic equipment.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
       </svg>
     ),
-    color: "#2563EB",
-    bg: "#EFF6FF",
-  },
-  {
-    title: "Care Track",
-    desc: "Mobile-first solution for daily care delivery.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
-      </svg>
-    ),
-    color: "#7C3AED",
-    bg: "#F5F3FF",
+    color: "#4B55FB",
+    bg: "#EEF2FF",
+    href: "/medical-equipment",
   },
 ];
 
 export function ModernNavbar() {
-  const [isPlatformOpen, setIsPlatformOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeItem, setActiveItem] = useState<string | null>(null);
@@ -91,12 +61,12 @@ export function ModernNavbar() {
         className="fixed top-0 left-0 w-full z-[100] transition-all duration-500"
         style={{ paddingTop: scrolled ? "12px" : "24px", paddingBottom: scrolled ? "0" : "0" }}
       >
-        <div className="mx-auto max-w-[1380px] px-5">
+        <div className="mx-auto max-w-[1380px] px-5 rounded-[18px]">
           <motion.div
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex items-center justify-between rounded-[18px] px-6 py-3 transition-all duration-500 overflow-hidden"
+            className="relative flex items-center justify-between rounded-[18px] px-6 py-3 transition-all duration-500 overflow-visible"
             style={{
               boxShadow: scrolled
                 ? "0 8px 40px rgba(0,0,0,0.10), 0 1px 0 rgba(255,255,255,0.8) inset"
@@ -104,8 +74,8 @@ export function ModernNavbar() {
             }}
           >
             {/* Absolute background perfectly sized to avoid Chromium rendering bugs */}
-            <div 
-              className="absolute inset-0 z-[-1] transition-colors duration-500" 
+            <div
+              className="absolute inset-0 z-[-1] transition-colors duration-500 rounded-[18px]"
               style={{
                 background: scrolled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.6)",
                 backdropFilter: "blur(24px)",
@@ -115,53 +85,59 @@ export function ModernNavbar() {
             />
 
             {/* ── LOGO ── */}
-            <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-lg transition-transform duration-200 group-hover:scale-105"
-                style={{ background: "linear-gradient(135deg, #4B55FB 0%, #7C3AED 100%)" }}
-              >
-                M
+            <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
+              {/* Logo Image Container */}
+              <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <img
+                  src="https://medikold.com/wp-content/uploads/2020/10/medikold.png"
+                  alt="Medikold Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <span className="text-[22px] font-serif font-bold tracking-tight text-[#0F172A]">
-                Medikold
+
+              {/* Brand Name */}
+              <span className="mk-font-ui text-[24px] font-bold tracking-tight text-[#0F172A]">
+                Medi<span className="text-[#4B55FB]">kold</span>
               </span>
             </Link>
 
             {/* ── DESKTOP NAV ── */}
             <div className="hidden lg:flex items-center gap-1">
-              {/* Platform Trigger */}
+              {/* Services Trigger */}
               <div
                 className="relative"
-                onMouseEnter={() => setIsPlatformOpen(true)}
-                onMouseLeave={() => setIsPlatformOpen(false)}
+                onMouseEnter={() => setIsServicesOpen(true)}
+                onMouseLeave={() => setIsServicesOpen(false)}
               >
                 <button
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-semibold transition-all duration-200"
+                  type="button"
+                  onClick={() => setIsServicesOpen((open) => !open)}
+                  className="mk-font-ui flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-semibold transition-all duration-200"
                   style={{
-                    color: isPlatformOpen ? "#4B55FB" : "#475569",
-                    background: isPlatformOpen ? "#EEF2FF" : "transparent",
+                    color: isServicesOpen ? "#4B55FB" : "#475569",
+                    background: isServicesOpen ? "#EEF2FF" : "transparent",
                   }}
                 >
-                  Platform
+                  Services
                   <motion.svg
-                    animate={{ rotate: isPlatformOpen ? 180 : 0 }}
+                    animate={{ rotate: isServicesOpen ? 180 : 0 }}
                     transition={{ duration: 0.25 }}
                     width="14" height="14" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                   >
-                    <path d="M19 9l-7 7-7-7"/>
+                    <path d="M19 9l-7 7-7-7" />
                   </motion.svg>
                 </button>
 
                 {/* ── MEGA MENU ── */}
                 <AnimatePresence>
-                  {isPlatformOpen && (
+                  {isServicesOpen && (
                     <motion.div
                       initial={{ opacity: 0, y: 12, scale: 0.97 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.97 }}
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-1/2 -translate-x-1/3 mt-3 w-[680px] rounded-2xl p-6 z-[110]"
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[500px] rounded-2xl p-4 z-[10]"
                       style={{
                         background: "white",
                         border: "1px solid #F1F5F9",
@@ -169,55 +145,54 @@ export function ModernNavbar() {
                       }}
                     >
                       {/* Grid */}
-                      <div className="grid grid-cols-2 gap-2">
-                        {platformItems.map((item) => {
-                          const slug = `/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
-                          return (
-                            <Link href={slug} key={item.title}>
-                              <motion.div
-                                onHoverStart={() => setActiveItem(item.title)}
-                                onHoverEnd={() => setActiveItem(null)}
-                                className="group flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-all duration-200"
+                      <div className="flex flex-col gap-1">
+                        {serviceItems.map((item) => (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            onMouseEnter={() => setActiveItem(item.title)}
+                            onMouseLeave={() => setActiveItem(null)}
+                            onClick={() => setIsServicesOpen(false)}
+                            className="group flex items-start gap-4 p-3 rounded-xl cursor-pointer transition-all duration-200"
+                            style={{
+                              background: activeItem === item.title ? "#F8FAFC" : "transparent",
+                            }}
+                          >
+                            <div
+                              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                              style={{ background: item.bg, color: item.color }}
+                            >
+                              {item.icon}
+                            </div>
+                            <div className="pt-0.5">
+                              <p
+                                className="mk-font-ui text-[14px] leading-tight transition-colors duration-150"
                                 style={{
-                                  background: activeItem === item.title ? "#F8FAFC" : "transparent",
+                                  fontWeight: 700,
+                                  color: activeItem === item.title ? item.color : "#0F172A",
                                 }}
                               >
-                                <div
-                                  className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                                  style={{ background: item.bg, color: item.color }}
-                                >
-                                  {item.icon}
-                                </div>
-                                <div className="pt-0.5">
-                                  <p
-                                    className="text-[13px] font-700 leading-tight transition-colors duration-150"
-                                    style={{
-                                      fontWeight: 700,
-                                      color: activeItem === item.title ? item.color : "#0F172A",
-                                    }}
-                                  >
-                                    {item.title}
-                                  </p>
-                                  <p className="text-[12px] text-slate-400 leading-snug mt-0.5">{item.desc}</p>
-                                </div>
-                              </motion.div>
-                            </Link>
-                          );
-                        })}
+                                {item.title}
+                              </p>
+                              <p className="mk-font-ui text-[13px] text-slate-500 leading-snug mt-1">{item.desc}</p>
+                            </div>
+                          </Link>
+                        ))}
                       </div>
 
                       {/* Footer strip */}
-                      <div className="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between gap-4">
-                        <p className="text-[12px] text-slate-400 leading-snug">
-                          A flexible, integrated platform that drives exceptional care.
+                      <div className="mt-3 pt-3 border-t border-slate-50 flex items-center justify-between gap-4 px-2">
+                        <p className="mk-font-ui text-[12px] text-slate-400 leading-snug">
+                          Comprehensive medical services delivered to your door.
                         </p>
                         <Link
                           href="/service"
-                          className="flex-shrink-0 text-[12px] font-bold text-[#4B55FB] flex items-center gap-1 hover:gap-2 transition-all"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="mk-font-ui flex-shrink-0 text-[12px] font-bold text-[#4B55FB] flex items-center gap-1 hover:gap-2 transition-all"
                         >
-                          See all features
+                          View all
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                            <path d="M5 12h14M12 5l7 7-7 7" />
                           </svg>
                         </Link>
                       </div>
@@ -226,41 +201,34 @@ export function ModernNavbar() {
                 </AnimatePresence>
               </div>
 
-              {["About Us", "Services", "Pricing"].map((label) => {
-                let href = `/${label.toLowerCase().replace(" ", "-")}`;
-                if (label === "About Us") href = "/about";
-                if (label === "Services") href = "/service";
-                return (
-                  <Link
-                    key={label}
-                    href={href}
-                    className="px-4 py-2 rounded-xl text-[14px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200"
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
+              {[
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="mk-font-ui px-4 py-2 rounded-xl text-[14px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
 
             {/* ── RIGHT ACTIONS ── */}
             <div className="hidden lg:flex items-center gap-3">
+
               <Link
-                href="/login"
-                className="text-[14px] font-semibold text-slate-500 hover:text-slate-900 transition-colors px-3 py-2"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/appointment"
-                className="relative inline-flex items-center gap-2 text-white text-[14px] font-bold px-6 py-2.5 rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95"
+                href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
+                className="mk-font-ui relative inline-flex items-center gap-2 text-white text-[14px] font-bold px-6 py-2.5 rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95"
                 style={{
                   background: "linear-gradient(135deg, #4B55FB 0%, #7C3AED 100%)",
                   boxShadow: "0 4px 16px rgba(75,85,251,0.35)",
                 }}
               >
-                <span>Request demo</span>
+                <span>Contact</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                  <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
             </div>
@@ -302,51 +270,45 @@ export function ModernNavbar() {
                 boxShadow: "0 16px 48px rgba(0,0,0,0.1)",
               }}
             >
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Platform</p>
-              {platformItems.map((item) => {
-                const slug = `/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
-                return (
-                  <Link
-                    key={item.title}
-                    href={slug}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: item.bg, color: item.color }}
-                    >
-                      {item.icon}
-                    </div>
-                    <span className="text-[14px] font-semibold text-slate-800">{item.title}</span>
-                  </Link>
-                );
-              })}
-              <div className="my-2 border-t border-slate-100" />
-              {["About Us", "Services", "Pricing"].map((label) => {
-                let href = `/${label.toLowerCase().replace(" ", "-")}`;
-                if (label === "About Us") href = "/about";
-                if (label === "Services") href = "/service";
-                return (
-                  <Link
-                    key={label}
-                    href={href}
-                    className="px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-              <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
-                <Link href="/login" className="px-3 py-2.5 text-[14px] font-semibold text-slate-600 text-center">Log in</Link>
+              <p className="mk-font-ui text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Services</p>
+              {serviceItems.map((item) => (
                 <Link
-                  href="/appointment"
-                  className="text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"
+                  key={item.title}
+                  href={item.href}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <div
+                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                    style={{ background: item.bg, color: item.color }}
+                  >
+                    {item.icon}
+                  </div>
+                  <span className="mk-font-ui text-[14px] font-semibold text-slate-800">{item.title}</span>
+                </Link>
+              ))}
+              <div className="my-2 border-t border-slate-100" />
+              {[
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
+              ].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="mk-font-ui px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
+                <Link
+                  href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
+                  className="mk-font-ui text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"
                   style={{ background: "linear-gradient(135deg,#4B55FB,#7C3AED)", boxShadow: "0 4px 16px rgba(75,85,251,0.3)" }}
                   onClick={() => setMobileOpen(false)}
                 >
-                  Request demo
+                  Contact
                 </Link>
               </div>
             </motion.div>

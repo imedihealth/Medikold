@@ -3,221 +3,628 @@
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import { useState } from "react";
-import { ShoppingBag, X, Plus, Minus, Search, Smartphone, MapPin, User, MessageSquare } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-const categories = ["All", "Fever & Pain", "Vitamins", "Diabetes", "Heart", "Antibiotics", "Digestive", "Skin Care"];
-
-const medicines = [
-  { id: 1, name: "Paracetamol 500mg", brand: "Calpol", category: "Fever & Pain", price: 42, unit: "Strip of 15", rx: false, img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" },
-  { id: 2, name: "Vitamin D3 60K", brand: "D-Rise", category: "Vitamins", price: 210, unit: "Strip of 4", rx: true, img: "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&q=80" },
-  { id: 3, name: "Metformin 500mg", brand: "Glycomet", category: "Diabetes", price: 95, unit: "Strip of 20", rx: true, img: "https://images.unsplash.com/photo-1576671081837-49000212a370?w=400&q=80" },
-  { id: 4, name: "Pan-D Capsule", brand: "Pantoprazole", category: "Digestive", price: 74, unit: "Strip of 10", rx: false, img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80" },
-  { id: 5, name: "Atorvastatin 10mg", brand: "Lipitor", category: "Heart", price: 185, unit: "Strip of 10", rx: true, img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80" },
-  { id: 6, name: "Vitamin C 1000mg", brand: "Limcee", category: "Vitamins", price: 120, unit: "Strip of 15", rx: false, img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80" },
+const drugTypes = [
+  { icon: "🌡", title: "Fever & Pain Relief", examples: "Paracetamol, Ibuprofen, Aspirin, Naproxen", rx: false },
+  { icon: "💊", title: "Vitamins & Supplements", examples: "Vitamin D3, B12, C, Omega-3, Multivitamins, Iron", rx: false },
+  { icon: "🩸", title: "Diabetes Management", examples: "Metformin, Glimepiride, Insulin, Glucometers", rx: true },
+  { icon: "❤️", title: "Cardiac & Blood Pressure", examples: "Atorvastatin, Amlodipine, Losartan, Ecosprin", rx: true },
+  { icon: "🦠", title: "Antibiotics", examples: "Amoxicillin, Azithromycin, Ciprofloxacin, Doxycycline", rx: true },
+  { icon: "🫁", title: "Respiratory", examples: "Salbutamol, Montelukast, Budesonide, Cetirizine", rx: false },
+  { icon: "🧴", title: "Skin & Topicals", examples: "Clotrimazole, Betamethasone, Mupirocin, Tacrolimus", rx: false },
+  { icon: "🧠", title: "Neurological", examples: "Pregabalin, Gabapentin, Escitalopram, Sertraline", rx: true },
+  { icon: "🦴", title: "Orthopaedic & Bone", examples: "Calcium, Diclofenac, Methocarbamol, Colchicine", rx: false },
+  { icon: "👁️", title: "Eye & ENT", examples: "Moxifloxacin drops, Otrivin, Luliconazole, Prednisolone", rx: false },
+  { icon: "🍽️", title: "Digestive & GI", examples: "Pantoprazole, ORS, Domperidone, Ranitidine", rx: false },
+  { icon: "🧒", title: "Paediatric", examples: "Paediatric syrups, sachets, suspensions, drops", rx: false },
 ];
 
-const WHATSAPP_NUMBER = "919876543210"; 
+const WHATSAPP = "919876543210";
 
-export default function PharmacyCatalogPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [cart, setCart] = useState<any[]>([]);
-  const [form, setForm] = useState({ name: "", phone: "", address: "", notes: "" });
-  const [cartOpen, setCartOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+export default function PharmacyPage() {
+  const [form, setForm] = useState({
+    name: "", phone: "", address: "",
+    medicines: "", notes: "", rx: "no",
+  });
+  const [sent, setSent] = useState(false);
 
-  const filtered = medicines.filter(m => 
-    (activeCategory === "All" || m.category === activeCategory) &&
-    (m.name.toLowerCase().includes(searchQuery.toLowerCase()) || m.brand.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+  const set = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
 
-  const addToCart = (med: any) => {
-    setCart(prev => {
-      const existing = prev.find(c => c.id === med.id);
-      if (existing) return prev.map(c => c.id === med.id ? { ...c, qty: c.qty + 1 } : c);
-      return [...prev, { ...med, qty: 1 }];
-    });
-    setCartOpen(true);
-  };
-
-  const updateQty = (id: number, delta: number) => {
-    setCart(prev => prev.map(c => c.id === id ? { ...c, qty: Math.max(0, c.qty + delta) } : c).filter(c => c.qty > 0));
-  };
-
-  const total = cart.reduce((sum, c) => sum + (c.price * c.qty), 0);
+  const canSubmit = form.name && form.phone && form.address && form.medicines;
 
   const handleSubmit = () => {
-    const itemsList = cart.map(c => `• ${c.name} x${c.qty} = ₹${c.price * c.qty}`).join("%0A");
-    const msg =
-      `🏥 *New Medicine Order*%0A%0A` +
-      `*Customer:* ${form.name}%0A` +
+    if (!canSubmit) return;
+    const lines =
+      `🏥 *Medicine Order — Medikold*%0A%0A` +
+      `*Name:* ${form.name}%0A` +
       `*Phone:* ${form.phone}%0A` +
       `*Address:* ${form.address}%0A` +
-      (form.notes ? `*Notes:* ${form.notes}%0A` : "") +
-      `%0A*Order Details:*%0A${itemsList}%0A%0A` +
-      `*Total: ₹${total}*`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      `*Medicines Required:* ${form.medicines}%0A` +
+      `*Has Prescription:* ${form.rx === "yes" ? "Yes ✅" : "No"}%0A` +
+      (form.notes ? `*Additional Notes:* ${form.notes}` : "");
+    window.open(`https://wa.me/${WHATSAPP}?text=${lines}`, "_blank");
+    setSent(true);
   };
 
   return (
     <PageShell headerVariant="transparent">
       <>
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
 
-          .pharm-page { font-family: 'Inter', sans-serif; background: #F9FAFB; color: #111827; min-height: 100vh; padding-bottom: 100px; }
-          .hero-section { background: #fff; padding: 120px 24px 40px; border-bottom: 1px solid #E5E7EB; }
-          .container { max-width: 1200px; margin: 0 auto; }
-          .hero-label { color: #2563EB; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; display: block; }
-          .hero-title { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-          
-          .search-bar { position: relative; max-width: 500px; margin-top: 32px; }
-          .search-input { width: 100%; padding: 14px 14px 14px 44px; background: #F3F4F6; border: 1.5px solid transparent; border-radius: 12px; font-size: 15px; transition: 0.2s; }
-          .search-input:focus { background: #fff; border-color: #2563EB; outline: none; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
-          .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #9CA3AF; }
+          :root {
+            --ink: #0f0f13;
+            --ink-2: #3d3d48;
+            --ink-3: #7a7a88;
+            --ink-4: #b4b4c0;
+            --surface: #F7F5F0;
+            --white: #ffffff;
+            --border: #e4e2dc;
+            --blue: #1e28b4;
+          }
 
-          .cat-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 20px 0; scrollbar-width: none; }
-          .cat-pill { white-space: nowrap; padding: 10px 20px; border-radius: 100px; background: #fff; border: 1px solid #E5E7EB; font-size: 14px; font-weight: 500; cursor: pointer; transition: 0.2s; }
-          .cat-pill.active { background: #111827; color: #fff; border-color: #111827; }
+          .ph2-page {
+            font-family: 'Outfit', sans-serif;
+            background: var(--surface);
+            color: var(--ink);
+          }
 
-          .med-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; margin-top: 40px; }
-          .med-card { background: #fff; border-radius: 20px; border: 1px solid #E5E7EB; padding: 12px; transition: 0.3s; position: relative; }
-          .med-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); border-color: #2563EB; }
-          .img-box { border-radius: 14px; overflow: hidden; aspect-ratio: 1; background: #F9FAFB; margin-bottom: 12px; }
-          .img-box img { width: 100%; height: 100%; object-fit: cover; }
-          .rx-tag { position: absolute; top: 20px; right: 20px; background: #FEF2F2; color: #DC2626; padding: 4px 8px; border-radius: 6px; font-size: 10px; font-weight: 800; }
-          .med-name { font-weight: 700; font-size: 16px; color: #111827; }
-          .med-brand { font-size: 13px; color: #6B7280; margin: 2px 0 12px; }
-          .card-btm { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #F3F4F6; padding-top: 12px; }
-          .price { font-weight: 800; font-size: 18px; }
-          .add-btn { background: #2563EB; color: #fff; border: none; padding: 8px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+          /* ── HERO ── */
+          .ph2-hero {
+            background: var(--ink);
+            padding: clamp(110px, 13vw, 170px) clamp(24px, 6vw, 80px) clamp(56px, 7vw, 88px);
+            position: relative; overflow: hidden;
+          }
+          .ph2-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+              linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+          }
+          .ph2-hero-inner {
+            max-width: 1160px; margin: 0 auto;
+            position: relative; z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end; gap: 40px;
+          }
+          @media (max-width: 700px) { .ph2-hero-inner { grid-template-columns: 1fr; } }
 
-          /* Drawer Styles */
-          .drawer-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 100; opacity: 0; pointer-events: none; transition: 0.3s; }
-          .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-          .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 400px; background: #fff; z-index: 101; transform: translateX(100%); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
-          .drawer.open { transform: translateX(0); }
-          .drawer-head { padding: 24px; border-bottom: 1px solid #F3F4F6; display: flex; justify-content: space-between; align-items: center; }
-          .drawer-body { flex: 1; overflow-y: auto; padding: 24px; }
-          
-          .cart-item { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-          .qty-box { display: flex; align-items: center; background: #F3F4F6; border-radius: 8px; padding: 4px; gap: 8px; }
-          .qty-btn { width: 24px; height: 24px; background: #fff; border: 1px solid #E5E7EB; border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+          .ph2-hero-tag {
+            font-size: 10px; font-weight: 500;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: rgba(255,255,255,0.38);
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 22px;
+          }
+          .ph2-hero-tag::before {
+            content: ''; width: 24px; height: 1px;
+            background: rgba(255,255,255,0.22);
+          }
+          .ph2-hero-h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(46px, 6vw, 86px);
+            font-weight: 300; color: #fff;
+            line-height: 0.91; letter-spacing: -0.025em;
+            margin: 0;
+          }
+          .ph2-hero-h1 em { font-style: italic; color: rgba(255,255,255,0.42); }
+          .ph2-hero-sub {
+            font-size: 14px; font-weight: 300;
+            color: rgba(255,255,255,0.5);
+            margin: 18px 0 0; line-height: 1.8;
+            max-width: 400px;
+          }
+          .ph2-hero-note {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 14px; padding: 18px 22px;
+            flex-shrink: 0; max-width: 220px;
+          }
+          @media (max-width: 700px) { .ph2-hero-note { max-width: 100%; } }
+          .ph2-hero-note-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px; font-weight: 300; color: #fff;
+            line-height: 1; letter-spacing: -0.02em;
+          }
+          .ph2-hero-note-val sup { font-size: 18px; color: rgba(255,255,255,0.5); }
+          .ph2-hero-note-label {
+            font-size: 11px; font-weight: 400;
+            color: rgba(255,255,255,0.45); margin-top: 6px;
+            letter-spacing: 0.04em; line-height: 1.5;
+          }
 
-          .checkout-form { margin-top: 32px; border-top: 2px dashed #E5E7EB; padding-top: 24px; }
-          .input-wrap { position: relative; margin-bottom: 12px; }
-          .input-wrap svg { position: absolute; left: 12px; top: 12px; color: #9CA3AF; }
-          .form-input { width: 100%; padding: 10px 10px 10px 40px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 10px; font-size: 14px; outline: none; }
-          .form-input:focus { border-color: #2563EB; background: #fff; }
+          /* ── MAIN GRID ── */
+          .ph2-main {
+            max-width: 1160px; margin: 0 auto;
+            padding: clamp(56px, 7vw, 96px) clamp(24px, 6vw, 80px);
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: clamp(40px, 5vw, 72px);
+            align-items: start;
+          }
+          @media (max-width: 960px) { .ph2-main { grid-template-columns: 1fr; } }
 
-          .bill-box { background: #F9FAFB; border-radius: 12px; padding: 16px; margin: 20px 0; font-size: 14px; }
-          .bill-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
-          .total-row { border-top: 1px solid #E5E7EB; padding-top: 10px; margin-top: 10px; font-weight: 700; font-size: 16px; }
+          /* ── LEFT: DRUG TYPES ── */
+          .ph2-left {}
 
-          .wa-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 16px; border-radius: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
-          .wa-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+          .ph2-section-label {
+            font-size: 10px; font-weight: 500;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--ink-3);
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 20px;
+          }
+          .ph2-section-label::before {
+            content: ''; width: 28px; height: 1px; background: var(--ink-4);
+          }
+          .ph2-section-h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 4vw, 52px); font-weight: 300;
+            color: var(--ink); line-height: 0.95;
+            letter-spacing: -0.02em; margin: 0 0 40px;
+          }
+          .ph2-section-h2 em { font-style: italic; color: var(--blue); }
 
-          .fab-cart { position: fixed; bottom: 30px; right: 30px; background: #111827; color: #fff; padding: 16px 24px; border-radius: 100px; display: flex; gap: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); cursor: pointer; z-index: 50; }
+          /* Drug type grid */
+          .ph2-drug-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+          }
+          @media (max-width: 640px) { .ph2-drug-grid { grid-template-columns: repeat(2, 1fr); } }
+          @media (max-width: 380px)  { .ph2-drug-grid { grid-template-columns: 1fr; } }
+
+          .ph2-drug-cell {
+            background: var(--white);
+            padding: clamp(18px, 2vw, 26px) clamp(16px, 2vw, 24px);
+            display: flex; flex-direction: column; gap: 8px;
+            transition: background 0.22s;
+            position: relative;
+          }
+          .ph2-drug-cell:hover { background: #fafaf8; }
+          .ph2-drug-cell::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: var(--ink); transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s cubic-bezier(0.22,1,0.36,1);
+          }
+          .ph2-drug-cell:hover::before { transform: scaleX(1); }
+
+          .ph2-drug-rx {
+            position: absolute; top: 12px; right: 14px;
+            font-size: 8.5px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 3px 8px; border-radius: 100px;
+          }
+          .ph2-drug-rx-yes { background: #fef3c7; color: #92400e; }
+          .ph2-drug-rx-otc { background: #d1fae5; color: #065f46; }
+
+          .ph2-drug-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(16px, 1.5vw, 19px); font-weight: 400;
+            color: var(--ink); line-height: 1.1;
+            letter-spacing: -0.01em; margin: 0; padding-right: 40px;
+          }
+          .ph2-drug-examples {
+            font-size: 11.5px; font-weight: 300; color: var(--ink-3);
+            line-height: 1.6; margin: 0;
+          }
+
+          /* Info bar below grid */
+          .ph2-info-bar {
+            margin-top: 16px;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12px; font-weight: 300; color: var(--ink-3);
+            padding: 14px 18px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+          }
+          .ph2-info-bar strong { color: var(--ink-2); font-weight: 500; }
+          .ph2-info-dot {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--blue); flex-shrink: 0;
+          }
+
+          /* ── RIGHT: ORDER FORM ── */
+          .ph2-form-wrap {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            position: sticky; top: 100px;
+          }
+          @media (max-width: 960px) { .ph2-form-wrap { position: static; } }
+
+          .ph2-form-head {
+            background: var(--ink);
+            padding: 28px 28px 24px;
+            position: relative; overflow: hidden;
+          }
+          .ph2-form-head::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+              linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 32px 32px; pointer-events: none;
+          }
+          .ph2-form-head-tag {
+            font-size: 9px; font-weight: 500;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: rgba(255,255,255,0.38);
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 14px; position: relative;
+          }
+          .ph2-form-head-tag::before {
+            content: ''; width: 20px; height: 1px;
+            background: rgba(255,255,255,0.22);
+          }
+          .ph2-form-head-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px; font-weight: 300;
+            color: #fff; line-height: 1.0;
+            letter-spacing: -0.02em; margin: 0;
+            position: relative;
+          }
+          .ph2-form-head-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+          .ph2-form-head-sub {
+            font-size: 12px; font-weight: 300;
+            color: rgba(255,255,255,0.45);
+            margin: 8px 0 0; line-height: 1.65;
+            position: relative;
+          }
+
+          .ph2-form-body { padding: 24px 28px 28px; }
+
+          .ph2-field { margin-bottom: 12px; }
+          .ph2-field-label {
+            display: block; font-size: 10px; font-weight: 500;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--ink-4); margin-bottom: 7px;
+          }
+          .ph2-input {
+            width: 100%; padding: 11px 14px;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px; font-weight: 400; color: var(--ink);
+            outline: none; box-sizing: border-box;
+            transition: border-color 0.2s, background 0.2s;
+          }
+          .ph2-input::placeholder { color: var(--ink-4); }
+          .ph2-input:focus { border-color: var(--ink); background: var(--white); }
+          textarea.ph2-input { resize: none; height: 90px; }
+
+          /* Radio group for prescription */
+          .ph2-radio-group {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8px;
+          }
+          .ph2-radio-option {
+            border: 1px solid var(--border);
+            border-radius: 10px; padding: 10px 14px;
+            cursor: pointer; transition: border-color 0.2s, background 0.2s;
+            display: flex; align-items: center; gap: 9px;
+          }
+          .ph2-radio-option.selected {
+            border-color: var(--ink); background: #f5f4f0;
+          }
+          .ph2-radio-dot {
+            width: 14px; height: 14px; border-radius: 50%;
+            border: 1.5px solid var(--ink-4); flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.2s;
+          }
+          .ph2-radio-option.selected .ph2-radio-dot {
+            border-color: var(--ink);
+          }
+          .ph2-radio-dot-inner {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--ink); opacity: 0;
+            transition: opacity 0.15s;
+          }
+          .ph2-radio-option.selected .ph2-radio-dot-inner { opacity: 1; }
+          .ph2-radio-text { font-size: 12.5px; font-weight: 400; color: var(--ink-2); }
+
+          /* Divider */
+          .ph2-form-divider {
+            height: 1px; background: var(--border); margin: 16px 0;
+          }
+
+          /* Bill summary */
+          .ph2-bill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px; padding: 14px 16px;
+            margin-bottom: 16px;
+          }
+          .ph2-bill-row {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            font-size: 12px; font-weight: 300;
+            color: var(--ink-3); margin-bottom: 8px;
+          }
+          .ph2-bill-row:last-child { margin-bottom: 0; }
+          .ph2-bill-row strong {
+            font-weight: 500; color: var(--ink);
+            font-size: 13px;
+          }
+          .ph2-bill-free {
+            font-size: 11px; font-weight: 500;
+            color: #0f5e3a; background: #d1fae5;
+            padding: 2px 8px; border-radius: 100px;
+          }
+
+          /* Submit */
+          .ph2-submit {
+            width: 100%; padding: 15px;
+            background: #25D366; color: #fff;
+            border: none; border-radius: 100px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500; font-size: 12px;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            cursor: pointer;
+            display: flex; align-items: center;
+            justify-content: center; gap: 10px;
+            transition: background 0.2s, transform 0.15s;
+          }
+          .ph2-submit:hover:not(:disabled) { background: #1ebe5d; transform: scale(1.01); }
+          .ph2-submit:disabled { opacity: 0.38; cursor: not-allowed; }
+
+          /* Success state */
+          .ph2-success {
+            text-align: center; padding: 36px 20px;
+            display: flex; flex-direction: column;
+            align-items: center; gap: 12px;
+          }
+          .ph2-success-circle {
+            width: 64px; height: 64px; border-radius: 50%;
+            border: 2px solid #25D366;
+            display: flex; align-items: center; justify-content: center;
+          }
+          .ph2-success-h {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px; font-weight: 300;
+            color: var(--ink); margin: 0;
+          }
+          .ph2-success-p {
+            font-size: 13px; font-weight: 300;
+            color: var(--ink-3); margin: 0; line-height: 1.7;
+            max-width: 260px;
+          }
+          .ph2-reset-btn {
+            margin-top: 8px; padding: 11px 24px;
+            background: var(--ink); color: #fff;
+            border: none; border-radius: 100px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            cursor: pointer; transition: background 0.2s;
+          }
+          .ph2-reset-btn:hover { background: var(--blue); }
         `}</style>
 
-        <div className="pharm-page">
-          <header className="hero-section">
-            <div className="container">
-              <span className="hero-label">Verified Pharmacy</span>
-              <h1 className="hero-title">Medicines & Wellness<br/>delivered in 60 mins.</h1>
-              
-              <div className="search-bar">
-                <Search className="search-icon" size={20} />
-                <input 
-                  className="search-input" 
-                  placeholder="Search for medicines or brands..." 
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
+        <div className="ph2-page">
 
-              <div className="cat-scroll">
-                {categories.map(c => (
-                  <button 
-                    key={c} 
-                    className={`cat-pill ${activeCategory === c ? 'active' : ''}`}
-                    onClick={() => setActiveCategory(c)}
-                  >{c}</button>
+       <section className="ph2-hero relative w-full overflow-hidden flex items-center bg-slate-900">
+  {/* Background Image Container */}
+  <div className="absolute inset-0 z-0">
+    <img 
+      src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?q=80&w=2070&auto=format&fit=crop" 
+      alt="Medicine Background"
+      className="w-full h-full object-cover"
+    />
+    {/* Premium Overlay: Darker at top for better navigation visibility */}
+    <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/60 to-slate-900/90" />
+  </div>
+
+  <div 
+    className="ph2-hero-inner relative z-10 max-w-7xl mx-auto w-full px-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12"
+    style={{ 
+      paddingTop: 'clamp(40px, 6vw, 80px)', 
+      paddingBottom: 'clamp(60px, 10vw, 120px)' 
+    }}
+  >
+    <div className="max-w-2xl">
+      <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-[11px] font-bold tracking-[0.2em] text-white/80 uppercase">
+        Pharmacy & Medicine Delivery
+      </div>
+      
+      <h1 className="text-5xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight">
+        Any medicine,<br />
+        <span className="font-light italic opacity-90">anywhere in</span><br />
+        Jodhpur
+      </h1>
+      
+      <p className="text-lg lg:text-xl text-white/70 font-light leading-relaxed max-w-lg">
+        Tell us what you need — we source, verify, and deliver to your door. 
+        Prescription and OTC medicines both handled with care.
+      </p>
+    </div>
+
+    <div className="ph2-hero-note flex items-baseline gap-4 bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl">
+      <div className="text-7xl font-black text-white leading-none">
+        60<span className="text-2xl font-semibold opacity-60 ml-1">min</span>
+      </div>
+      <div className="text-xs font-bold uppercase tracking-widest text-white/50 leading-tight">
+        Average delivery<br />time in Jodhpur
+      </div>
+    </div>
+  </div>
+</section>
+          {/* ── MAIN ── */}
+          <div className="ph2-main">
+
+            {/* LEFT — drug categories */}
+            <div className="ph2-left">
+              <div className="ph2-section-label">What we deliver</div>
+              <h2 className="ph2-section-h2">
+                Medicine types<br />
+                <em>we handle</em>
+              </h2>
+
+              <div className="ph2-drug-grid">
+                {drugTypes.map((d, i) => (
+                  <motion.div
+                    key={i}
+                    className="ph2-drug-cell"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.04, ease: [0.22,1,0.36,1] }}
+                  >
+                    <span className={`ph2-drug-rx ${d.rx ? "ph2-drug-rx-yes" : "ph2-drug-rx-otc"}`}>
+                      {d.rx ? "Rx" : "OTC"}
+                    </span>
+                    <h3 className="ph2-drug-title">{d.title}</h3>
+                    <p className="ph2-drug-examples">{d.examples}</p>
+                  </motion.div>
                 ))}
               </div>
-            </div>
-          </header>
 
-          <div className="container">
-            <div className="med-grid">
-              {filtered.map(med => (
-                <div key={med.id} className="med-card">
-                  {med.rx && <span className="rx-tag">Rx REQUIRED</span>}
-                  <div className="img-box"><img src={med.img} alt={med.name} /></div>
-                  <div className="med-name">{med.name}</div>
-                  <div className="med-brand">{med.brand} • {med.unit}</div>
-                  <div className="card-btm">
-                    <div className="price">₹{med.price}</div>
-                    <button className="add-btn" onClick={() => addToCart(med)}>Add</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {cart.length > 0 && (
-            <div className="fab-cart" onClick={() => setCartOpen(true)}>
-              <ShoppingBag size={20} />
-              <span style={{ fontWeight: 600 }}>{cart.length} Items • ₹{total}</span>
-            </div>
-          )}
-
-          <div className={`drawer-overlay ${cartOpen ? 'open' : ''}`} onClick={() => setCartOpen(false)} />
-          <aside className={`drawer ${cartOpen ? 'open' : ''}`}>
-            <div className="drawer-head">
-              <h2 style={{ fontWeight: 700 }}>Your Cart</h2>
-              <X size={24} onClick={() => setCartOpen(false)} style={{ cursor: 'pointer' }} />
-            </div>
-            
-            <div className="drawer-body">
-              {cart.map(item => (
-                <div key={item.id} className="cart-item">
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 600, fontSize: '14px' }}>{item.name}</div>
-                    <div style={{ fontSize: '12px', color: '#6B7280' }}>₹{item.price * item.qty}</div>
-                  </div>
-                  <div className="qty-box">
-                    <button className="qty-btn" onClick={() => updateQty(item.id, -1)}><Minus size={12}/></button>
-                    <span style={{ fontSize: '14px', fontWeight: 600 }}>{item.qty}</span>
-                    <button className="qty-btn" onClick={() => updateQty(item.id, 1)}><Plus size={12}/></button>
-                  </div>
-                </div>
-              ))}
-
-              <div className="checkout-form">
-                <h3 style={{ fontSize: '14px', fontWeight: 700, marginBottom: '16px', color: '#6B7280' }}>DELIVERY DETAILS</h3>
-                <div className="input-wrap"><User size={18}/><input className="form-input" placeholder="Full Name" value={form.name} onChange={e => setForm({...form, name: e.target.value})}/></div>
-                <div className="input-wrap"><Smartphone size={18}/><input className="form-input" placeholder="Phone Number" value={form.phone} onChange={e => setForm({...form, phone: e.target.value})}/></div>
-                <div className="input-wrap"><MapPin size={18}/><input className="form-input" placeholder="Full Address" value={form.address} onChange={e => setForm({...form, address: e.target.value})}/></div>
-                <div className="input-wrap"><MessageSquare size={18}/><input className="form-input" placeholder="Notes (Optional)" value={form.notes} onChange={e => setForm({...form, notes: e.target.value})}/></div>
-                
-                <div className="bill-box">
-                  <div className="bill-row"><span>Items Total</span><span>₹{total}</span></div>
-                  <div className="bill-row"><span>Delivery</span><span style={{ color: '#059669', fontWeight: 600 }}>FREE</span></div>
-                  <div className="bill-row total-row"><span>Grand Total</span><span>₹{total}</span></div>
-                </div>
-
-                <button 
-                  className="wa-btn" 
-                  disabled={!form.name || !form.phone || !form.address}
-                  onClick={handleSubmit}
-                >
-                  Confirm Order on WhatsApp
-                </button>
+              <div className="ph2-info-bar">
+                <span className="ph2-info-dot" />
+                <span>
+                  <strong>Rx drugs</strong> require a valid prescription. Upload or share it when placing your order via WhatsApp.
+                  &nbsp;<strong>OTC drugs</strong> are available without a prescription.
+                </span>
               </div>
             </div>
-          </aside>
+
+            {/* RIGHT — order form */}
+            <div>
+              <div className="ph2-form-wrap">
+                <div className="ph2-form-head">
+                  <div className="ph2-form-head-tag">Place an order</div>
+                  <h2 className="ph2-form-head-title">
+                    Order your<br /><em>medicines</em>
+                  </h2>
+                  <p className="ph2-form-head-sub">
+                    Fill in the form — we'll confirm your order and deliver within the hour.
+                  </p>
+                </div>
+
+                {!sent ? (
+                  <div className="ph2-form-body">
+
+                    <div className="ph2-field">
+                      <label className="ph2-field-label">Your name</label>
+                      <input className="ph2-input" placeholder="Full name" value={form.name} onChange={e => set("name", e.target.value)} />
+                    </div>
+
+                    <div className="ph2-field">
+                      <label className="ph2-field-label">Phone number</label>
+                      <input className="ph2-input" placeholder="+91 XXXXX XXXXX" type="tel" value={form.phone} onChange={e => set("phone", e.target.value)} />
+                    </div>
+
+                    <div className="ph2-field">
+                      <label className="ph2-field-label">Delivery address</label>
+                      <input className="ph2-input" placeholder="Full address in Jodhpur" value={form.address} onChange={e => set("address", e.target.value)} />
+                    </div>
+
+                    <div className="ph2-form-divider" />
+
+                    <div className="ph2-field">
+                      <label className="ph2-field-label">Medicines required</label>
+                      <textarea
+                        className="ph2-input"
+                        placeholder="List the medicines you need — name, dosage, quantity e.g. Paracetamol 500mg × 2 strips"
+                        value={form.medicines}
+                        onChange={e => set("medicines", e.target.value)}
+                      />
+                    </div>
+
+                    <div className="ph2-field">
+                      <label className="ph2-field-label">Do you have a prescription?</label>
+                      <div className="ph2-radio-group">
+                        {["yes", "no"].map(opt => (
+                          <div
+                            key={opt}
+                            className={`ph2-radio-option${form.rx === opt ? " selected" : ""}`}
+                            onClick={() => set("rx", opt)}
+                          >
+                            <div className="ph2-radio-dot">
+                              <div className="ph2-radio-dot-inner" />
+                            </div>
+                            <span className="ph2-radio-text">
+                              {opt === "yes" ? "Yes, I have one" : "No prescription"}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="ph2-field">
+                      <label className="ph2-field-label">Additional notes <span style={{ fontWeight: 300, textTransform: "none", letterSpacing: 0 }}>(optional)</span></label>
+                      <input className="ph2-input" placeholder="Allergies, urgency, special instructions…" value={form.notes} onChange={e => set("notes", e.target.value)} />
+                    </div>
+
+                    <div className="ph2-form-divider" />
+
+                    <div className="ph2-bill">
+                      <div className="ph2-bill-row">
+                        <span>Delivery charge</span>
+                        <span className="ph2-bill-free">Free</span>
+                      </div>
+                      <div className="ph2-bill-row">
+                        <span>Typical delivery time</span>
+                        <strong>Under 60 min</strong>
+                      </div>
+                      <div className="ph2-bill-row">
+                        <span>Payment</span>
+                        <strong>Cash on delivery</strong>
+                      </div>
+                    </div>
+
+                    <button
+                      className="ph2-submit"
+                      disabled={!canSubmit}
+                      onClick={handleSubmit}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M13.6 2.4A7.8 7.8 0 0 0 1.1 11.3L0 16l4.8-1.1a7.8 7.8 0 0 0 3.7.9A7.8 7.8 0 0 0 16 8a7.8 7.8 0 0 0-2.4-5.6zm-5.1 12a6.5 6.5 0 0 1-3.3-.9l-.2-.1-2.4.6.6-2.3-.2-.2a6.5 6.5 0 1 1 5.5 2.9zm3.5-4.8c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1-.1.2-.5.7-.6.8-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-.9-.6-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.3-.3.2-.4v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3C4.7 6 4.3 6.8 4.3 7.7c0 1 .7 1.9.8 2 .1.1 1.4 2.2 3.5 3 .5.2.9.3 1.2.4.5.2 1 .1 1.3.1.4-.1 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.6-.2z" fill="white"/>
+                      </svg>
+                      Send Order via WhatsApp
+                    </button>
+
+                    <p style={{ textAlign: "center", fontSize: "11px", color: "var(--ink-4)", marginTop: "10px", fontWeight: 300 }}>
+                      We'll confirm pricing after reviewing your order
+                    </p>
+                  </div>
+                ) : (
+                  <div className="ph2-success">
+                    <div className="ph2-success-circle">
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M6 14l6 6 10-12" stroke="#25D366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <h3 className="ph2-success-h">Order sent!</h3>
+                    <p className="ph2-success-p">
+                      Your order has been sent to WhatsApp. We'll confirm and dispatch within minutes.
+                    </p>
+                    <button className="ph2-reset-btn" onClick={() => { setSent(false); setForm({ name:"", phone:"", address:"", medicines:"", notes:"", rx:"no" }); }}>
+                      Place another order
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+          </div>
+
+          <Newsletter />
         </div>
-        <Newsletter />
       </>
     </PageShell>
   );

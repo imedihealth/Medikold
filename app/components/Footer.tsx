@@ -267,9 +267,19 @@ export default function Footer() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
               >
-                <Link href="/" className="mkf-brand-logo">
-                  <div className="mkf-logo-mark">M</div>
-                  <span className="mkf-logo-text">Medikold</span>
+                <Link href="/" className="flex items-center gap-3 group flex-shrink-0 mb-5" style={{ textDecoration: 'none' }}>
+                  {/* Logo Image Container */}
+                  <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <img 
+                      src="https://medikold.com/wp-content/uploads/2020/10/medikold.png" 
+                      alt="Medikold Logo" 
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  {/* Brand Name */}
+                  <span className="text-[24px] font-bold tracking-tight text-white font-sans">
+                    Medi<span className="text-[#4B55FB]">kold</span>
+                  </span>
                 </Link>
                 <p className="mkf-brand-desc">
                   Jodhpur's trusted home healthcare platform — nursing, diagnostics, and doctor visits delivered to your door in minutes.

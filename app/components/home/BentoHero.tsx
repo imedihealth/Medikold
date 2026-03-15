@@ -315,8 +315,8 @@ const Partners = () => {
   ];
 
   return (
-    <section className="bg-white py-20 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="bg-white py-10 lg:py-32">
+      <div className="max-w-6xl mx-auto px-5">
         {/* Header */}
         <div className="flex flex-col items-center mb-16">
           <span className="text-[11px] font-bold tracking-[0.2em] text-slate-400 uppercase mb-4">
