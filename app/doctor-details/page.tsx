@@ -43,7 +43,7 @@ export default function DoctorDetailsPage() {
                                         </li>
                                         <li className="d-flex justify-content-between">
                                             <span>Email</span>
-                                            <span><a href="mailto:wkdiaz@meditek.com">wkdiaz@meditek.com</a></span>
+                                            <span><a href="mailto:wkdiaz@medikold.com">wkdiaz@medikold.com</a></span>
                                         </li>
                                     </ul>
                                 </div>

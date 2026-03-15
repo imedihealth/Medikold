@@ -38,8 +38,8 @@ export default function ContactPage() {
                                 </div>
                                 <h4 className="text-2xl font-bold text-common-heading mb-4 group-hover:text-white transition-colors duration-300">Our Email Address</h4>
                                 <div className="flex flex-col gap-2 text-lg text-text-body group-hover:text-white/90 transition-colors duration-300">
-                                    <a href="mailto:contact@meditek.com" className="hover:text-theme-primary group-hover:hover:text-white">contact@meditek.com</a>
-                                    <a href="mailto:support@meditek.com" className="hover:text-theme-primary group-hover:hover:text-white">support@meditek.com</a>
+                                    <a href="mailto:contact@medikold.com" className="hover:text-theme-primary group-hover:hover:text-white">contact@medikold.com</a>
+                                    <a href="mailto:support@medikold.com" className="hover:text-theme-primary group-hover:hover:text-white">support@medikold.com</a>
                                 </div>
                             </div>
                             

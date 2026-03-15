@@ -57,7 +57,7 @@ export default function ProjectDetailsPage() {
                                         </li>
                                         <li className="d-flex justify-content-between mb-15">
                                             <span className="fw-600">Client</span>
-                                            <span>Meditek Hospital</span>
+                                            <span>Medikold Hospital</span>
                                         </li>
                                         <li className="d-flex justify-content-between mb-15">
                                             <span className="fw-600">Start Date</span>

@@ -3,8 +3,8 @@ import Scripts from "./components/Scripts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Meditek - Health & Medical",
-  description: "Meditek Health & Medical - Professional Healthcare Services",
+  title: "Medikold - Health & Medical",
+  description: "Medikold Health & Medical - Professional Healthcare Services",
   icons: {
     icon: "/assets/imgs/favicon.svg",
   },
