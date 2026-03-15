@@ -650,7 +650,7 @@ export default function HomecarePage() {
                   <em>care at home?</em>
                 </h2>
                 <p className="hc-cta-sub">
-                  We'll assess your needs and have a qualified nurse with you within 24–48 hours. No waiting rooms, no commutes.
+                  We&apos;ll assess your needs and have a qualified nurse with you within 24–48 hours. No waiting rooms, no commutes.
                 </p>
               </div>
               <Link href="/appointment" className="hc-cta-btn">

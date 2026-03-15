@@ -3,12 +3,23 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --mk-surface-cream: #f7f5f0;
+    --clr-bg-1: var(--mk-surface-cream);
+    --clr-bg-5: var(--mk-surface-cream);
+    --clr-common-body: var(--mk-surface-cream);
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
     @apply font-body text-body font-normal text-text-body;
+    background: var(--mk-surface-cream);
+    --clr-bg-1: var(--mk-surface-cream);
+    --clr-bg-5: var(--mk-surface-cream);
+    --clr-common-body: var(--mk-surface-cream);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -54,6 +65,16 @@
   textarea {
     @apply h-[150px] leading-normal py-[15px];
   }
+}
+
+/* Keep page sections on the same cream surface while preserving white cards/components inside */
+#page-content main > section.bg-white,
+#page-content main > section.bg-gray-50,
+#page-content main > div.bg-white,
+#page-content main > div.bg-gray-50,
+#page-content main.bg-white,
+#page-content main.bg-gray-50 {
+  background-color: var(--mk-surface-cream) !important;
 }
 
 @layer components {

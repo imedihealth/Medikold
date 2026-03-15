@@ -61,7 +61,7 @@ export default function ServicePage() {
                         { label: "Home", href: "/" },
                         { label: "Service" },
                     ]}
-                    bgImage="https://images.unsplash.com/photo-1538108149393-cebb47ac113a?q=80&w=1920&auto=format&fit=crop"
+                    bgImage="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Service area */}
@@ -158,8 +158,8 @@ export default function ServicePage() {
                                             <div
                                                 key={item.id}
                                                 className={`rounded-2xl border transition-all duration-300 ${isOpen
-                                                        ? "border-theme-primary/25 shadow-lg"
-                                                        : "border-gray-100 shadow-sm hover:border-gray-200 hover:shadow-md"
+                                                    ? "border-theme-primary/25 shadow-lg"
+                                                    : "border-gray-100 shadow-sm hover:border-gray-200 hover:shadow-md"
                                                     }`}
                                             >
                                                 <button
