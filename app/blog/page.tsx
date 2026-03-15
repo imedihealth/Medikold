@@ -20,6 +20,7 @@ export default function BlogPage() {
                         { label: "Home", href: "/" },
                         { label: "Blog" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Blog area start */}
@@ -40,7 +41,7 @@ export default function BlogPage() {
                                                 <span><i className="fa-regular fa-tag"></i> {post.cat}</span>
                                             </div>
                                             <h4><a href="/blog-details">{post.title}</a></h4>
-                                            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur.</p>
+                                            <p>Discover the latest advancements in telehealth, mental wellness strategies, and preventive medicine designed to keep your family healthy year-round.</p>
                                             <a href="/blog-details" className="blog-link">
                                                 Read More <i className="fa-regular fa-angle-right"></i>
                                             </a>

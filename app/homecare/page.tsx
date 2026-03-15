@@ -465,7 +465,7 @@ export default function HomecarePage() {
                 <Link href="/appointment" className="hc-btn-primary">
                   Request Care
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </Link>
                 <Link href="/#services" className="hc-btn-ghost">All services →</Link>
@@ -533,7 +533,7 @@ export default function HomecarePage() {
                 <Link href="/appointment" className="hc-btn-primary" style={{ display: "inline-flex" }}>
                   Request Care
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </Link>
               </div>
@@ -559,7 +559,7 @@ export default function HomecarePage() {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22,1,0.36,1] }}
+                    transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <div className="hc-svc-img">
                       <img src={svc.img} alt={svc.title} />
@@ -570,7 +570,7 @@ export default function HomecarePage() {
                       <Link href="/appointment" className="hc-svc-link">
                         Request this service
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </Link>
                     </div>
@@ -593,7 +593,7 @@ export default function HomecarePage() {
                 <Link href="/contact" className="hc-btn-primary" style={{ display: "inline-flex" }}>
                   Ask us anything
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </Link>
               </div>
@@ -616,8 +616,8 @@ export default function HomecarePage() {
                           stroke={openFaq === i ? "#fff" : "var(--ink-3)"}
                           strokeWidth="1.5" strokeLinecap="round"
                         >
-                          <line x1="6" y1="1" x2="6" y2="11"/>
-                          <line x1="1" y1="6" x2="11" y2="6"/>
+                          <line x1="6" y1="1" x2="6" y2="11" />
+                          <line x1="1" y1="6" x2="11" y2="6" />
                         </svg>
                       </span>
                     </button>
@@ -628,7 +628,7 @@ export default function HomecarePage() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: [0.22,1,0.36,1] }}
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                         >
                           {faq.a}
                         </motion.div>
@@ -650,13 +650,13 @@ export default function HomecarePage() {
                   <em>care at home?</em>
                 </h2>
                 <p className="hc-cta-sub">
-                  We'll assess your needs and have a qualified nurse with you within 24–48 hours. No waiting rooms, no commutes.
+                  We&apos;ll assess your needs and have a qualified nurse with you within 24–48 hours. No waiting rooms, no commutes.
                 </p>
               </div>
               <Link href="/appointment" className="hc-cta-btn">
                 Request Care Now
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
             </div>

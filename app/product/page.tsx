@@ -21,6 +21,7 @@ export default function ProductPage() {
                         { label: "Home", href: "/" },
                         { label: "Product" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1585435557343-3b092031a831?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Product area start */}

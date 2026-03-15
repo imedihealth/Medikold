@@ -13,6 +13,7 @@ export default function BlogDetailsPage() {
                         { label: "Blog", href: "/blog" },
                         { label: "Blog Details" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1576091160550-2173ff9e5eb3?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Blog details area start */}
@@ -31,7 +32,7 @@ export default function BlogDetailsPage() {
                                             <span><i className="fa-regular fa-tag"></i> Health</span>
                                         </div>
                                         <h2>Best Practices for Mental Wellness in Healthcare Professionals</h2>
-                                        <p className="mt-20">Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu.</p>
+                                        <p className="mt-20">Maintaining optimal cardiovascular health is one of the most proactive steps you can take for a longer, more vibrant life. Recent studies have emphasized that an integrative approach — combining nutrition, stress management, and appropriate medical intervention — yields the best long-term outcomes.</p>
                                         <p>Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id.</p>
 
                                         <blockquote className="blog-blockquote mt-30 mb-30">
@@ -39,7 +40,7 @@ export default function BlogDetailsPage() {
                                             <footer>— Dr. William K. Diaz</footer>
                                         </blockquote>
 
-                                        <p>Praesent lorem orci, mattis non efficitur id, pretium id magna. Nullam ullamcorper nulla eu justo laoreet, nec lacinia ipsum euismod. Quisque fringilla orci at est eleifend, at imperdiet nunc efficitur.</p>
+                                        <p>Our specialists recommend at least 150 minutes of moderate aerobic activity per week, coupled with routine blood pressure monitoring and a diet rich in omega-3 fatty acids and lean proteins.</p>
 
                                         <h4 className="mt-30 mb-20">Key Strategies for Mental Wellness</h4>
                                         <ul className="blog-list">
@@ -59,7 +60,7 @@ export default function BlogDetailsPage() {
                                             </div>
                                         </div>
 
-                                        <p className="mt-30">Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Proin vel ante a orci tempus eleifend ut et magna. Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi.</p>
+                                        <p className="mt-30">Furthermore, embracing tele-health options can ensure continuous monitoring without the need for frequent in-person visits, minimizing interruptions to your daily routine while keeping your health data continually updated.</p>
 
                                         {/* Tags and Share */}
                                         <div className="blog-details-bottom d-flex flex-wrap justify-content-between align-items-center mt-40 pt-20">
@@ -86,7 +87,7 @@ export default function BlogDetailsPage() {
                                             ].map((c, i) => (
                                                 <div className="comment-item d-flex gap-3 mb-30" key={i}>
                                                     <div className="comment-thumb">
-                                                        <img src="/assets/imgs/user/user-02.jpg" alt="" />
+                                                        <img src="https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=250&auto=format&fit=crop" alt="Author" />
                                                     </div>
                                                     <div className="comment-content">
                                                         <div className="comment-top d-flex justify-content-between">

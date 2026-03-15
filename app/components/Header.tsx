@@ -115,7 +115,7 @@ export default function Header({ variant = "solid" }: HeaderProps) {
   return (
     <header className="relative z-[999]">
       <div id="header-sticky" className={`w-full transition-all duration-300 ${wrapperClass}`}>
-        <div className="container mx-auto max-w-[1620px] px-4">
+        <div className="container mx-auto max-w-7xl px-4">
           <div className="flex items-center justify-between py-4 lg:py-0">
             <div className="flex-shrink-0">
               <Link href="/" className="flex items-center gap-3 group flex-shrink-0" style={{ textDecoration: 'none' }}>

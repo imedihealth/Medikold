@@ -13,11 +13,12 @@ export default function ContactPage() {
                         { label: "Home", href: "/" },
                         { label: "Contact" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Contact area start */}
                 <div className="py-28 md:py-[120px] bg-white">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         {/* Info Cards */}
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             {/* Location */}
@@ -126,7 +127,7 @@ export default function ContactPage() {
 
                 {/* Brand area start */}
                 <div className="py-20 border-t border-gray-200">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         <div className="flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
                             {[1, 2, 3, 4, 5].map((n) => (
                                 <div className="w-1/3 md:w-auto flex justify-center hover:opacity-100 transition-opacity" key={n}>

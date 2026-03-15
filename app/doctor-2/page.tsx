@@ -3,10 +3,10 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const doctors = [
-    { name: "William K. Diaz", role: "Cardiologist", img: "user-01.jpg", exp: "12 Years" },
-    { name: "Alexsia Jorgina", role: "Neurologist", img: "user-02.jpg", exp: "9 Years" },
-    { name: "David R. Trapp", role: "Orthopedic", img: "user-03.jpg", exp: "15 Years" },
-    { name: "Jesse M. Hunt", role: "Pediatrician", img: "user-04.jpg", exp: "7 Years" },
+    { name: "William K. Diaz", role: "Cardiologist", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop", exp: "12 Years" },
+    { name: "Alexsia Jorgina", role: "Neurologist", img: "https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=600&auto=format&fit=crop", exp: "9 Years" },
+    { name: "David R. Trapp", role: "Orthopedic", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop", exp: "15 Years" },
+    { name: "Jesse M. Hunt", role: "Pediatrician", img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop", exp: "7 Years" },
 ];
 
 export default function Doctor2Page() {
@@ -19,6 +19,7 @@ export default function Doctor2Page() {
                         { label: "Home", href: "/" },
                         { label: "Doctor v2" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Team area start (alternate layout) */}
@@ -38,7 +39,7 @@ export default function Doctor2Page() {
                                     <div className="team-item-2">
                                         <div className="team-thumb w-img">
                                             <a href="/doctor-details">
-                                                <img src={`/assets/imgs/user/${doc.img}`} alt={doc.name} />
+                                                <img src={doc.img} alt={doc.name} />
                                             </a>
                                             <div className="team-overlay">
                                                 <div className="team-overlay-content text-center">

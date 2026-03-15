@@ -3,12 +3,12 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const doctors = [
-    { name: "William K. Diaz", role: "Cardiologist", img: "user-01.jpg" },
-    { name: "Alexsia Jorgina", role: "Neurologist", img: "user-02.jpg" },
-    { name: "David R. Trapp", role: "Orthopedic", img: "user-03.jpg" },
-    { name: "Jesse M. Hunt", role: "Pediatrician", img: "user-04.jpg" },
-    { name: "Sandra P. Moore", role: "Dermatologist", img: "user-05.jpg" },
-    { name: "Roberto C. Silva", role: "Surgeon", img: "user-06.jpg" },
+    { name: "William K. Diaz", role: "Cardiologist", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" },
+    { name: "Alexsia Jorgina", role: "Neurologist", img: "https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=600&auto=format&fit=crop" },
+    { name: "David R. Trapp", role: "Orthopedic", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop" },
+    { name: "Jesse M. Hunt", role: "Pediatrician", img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop" },
+    { name: "Sandra P. Moore", role: "Dermatologist", img: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?q=80&w=600&auto=format&fit=crop" },
+    { name: "Roberto C. Silva", role: "Surgeon", img: "https://images.unsplash.com/photo-1612276529731-4b21494e6d71?q=80&w=600&auto=format&fit=crop" },
 ];
 
 export default function DoctorPage() {
@@ -21,6 +21,7 @@ export default function DoctorPage() {
                         { label: "Home", href: "/" },
                         { label: "Doctor" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Team area start */}
@@ -40,7 +41,7 @@ export default function DoctorPage() {
                                     <div className="team-item">
                                         <div className="team-thumb w-img">
                                             <a href="/doctor-details">
-                                                <img src={`/assets/imgs/user/${doc.img}`} alt={doc.name} />
+                                                <img src={doc.img} alt={doc.name} />
                                             </a>
                                         </div>
                                         <div className="team-content">

@@ -38,7 +38,7 @@ export default function AppointmentCTASection() {
                 Contact us today &amp; feel good again...
               </h2>
               <p className="text-lg text-white/80 leading-relaxed mb-10">
-                Lorem ipsum dolor sit amet consectetur adipisng elit Ut et massa mi. Aliquam in hendr
+                Take the first step toward better health today. Our team is ready to provide you with expert care, whether it's routine diagnostics or an urgent home visit.
                 Pellentesque sit amet sapiengilla, mattis ligula consectetur, ultrices mauris. Maecenas.
               </p>
               <div className="flex flex-wrap items-center gap-10">

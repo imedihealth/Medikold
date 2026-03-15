@@ -31,7 +31,7 @@ export default function SkillSection() {
                 Leading healthcare Skill
               </h2>
               <p className="text-lg text-text-body leading-relaxed mb-0">
-                Lorem ipsum dolor sit amet consectetur adipisng elit Ut ettole massa mi. Aliquam in hendr
+                We are proud to maintain rigorous standards across all medical specialties, ensuring reliable diagnostics, precise interventions, and effective long-term care plans.
                 Pellentesque
               </p>
             </div>
