@@ -3,12 +3,12 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const doctors = [
-    { name: "William K. Diaz", role: "Cardiologist", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" },
-    { name: "Alexsia Jorgina", role: "Neurologist", img: "https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=600&auto=format&fit=crop" },
-    { name: "David R. Trapp", role: "Orthopedic", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop" },
-    { name: "Jesse M. Hunt", role: "Pediatrician", img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop" },
-    { name: "Sandra P. Moore", role: "Dermatologist", img: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?q=80&w=600&auto=format&fit=crop" },
-    { name: "Roberto C. Silva", role: "Surgeon", img: "https://images.unsplash.com/photo-1612276529731-4b21494e6d71?q=80&w=600&auto=format&fit=crop" },
+    { name: "Dr. Rajan Mehta", role: "Cardiologist", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" },
+    { name: "Dr. Priya Sharma", role: "General Physician", img: "https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=600&auto=format&fit=crop" },
+    { name: "Dr. Arvind Kumar", role: "Orthopedic Surgeon", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop" },
+    { name: "Dr. Kavya Iyer", role: "Pediatrician", img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop" },
+    { name: "Dr. Sunita Rathore", role: "Dermatologist", img: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?q=80&w=600&auto=format&fit=crop" },
+    { name: "Dr. Harpreet Singh", role: "General Surgeon", img: "https://images.unsplash.com/photo-1612276529731-4b21494e6d71?q=80&w=600&auto=format&fit=crop" },
 ];
 
 export default function DoctorPage() {

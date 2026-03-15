@@ -251,8 +251,8 @@ export default function MedikoldHero() {
 
             {/* CTAs */}
             <motion.div {...fadeUp(0.28)} className="mk-cta-row">
-              <Link href="/demo" className="mk-btn-primary">Request Demo</Link>
-              <Link href="/services" className="mk-btn-secondary">Explore Services</Link>
+              <Link href="/appointment" className="mk-btn-primary">Book Now</Link>
+              <Link href="/service" className="mk-btn-secondary">Explore Services</Link>
             </motion.div>
 
             {/* Trust bar */}

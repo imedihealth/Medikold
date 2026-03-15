@@ -30,8 +30,8 @@ const infoCards = [
     {
         icon: "fa-light fa-phone",
         label: "Call Us Anytime",
-        lines: ["+91 88168 64694", "+91 99990 00111"],
-        href: "tel:+918816864694",
+        lines: ["+91 91161 46665"],
+        href: "tel:+919116146665",
         bg: "#F5F2FF",
         border: "#E0D8FF",
         iconColor: "#7C3AED",
@@ -386,7 +386,7 @@ export default function ContactPage() {
                                 />
                                 <div className="mkc-map-badge">
                                     <p className="mkc-map-badge-label">Office hours</p>
-                                    <p className="mkc-map-badge-value">Monday – Sunday &nbsp;·&nbsp; 8:00 AM – 9:00 PM</p>
+                                    <p className="mkc-map-badge-value">Monday – Sunday &nbsp;·&nbsp; 10:00 AM – 10:30 PM</p>
                                 </div>
                             </motion.div>
 
@@ -452,10 +452,10 @@ export default function ContactPage() {
                                                 <div className="mkc-select-wrap">
                                                     <select className="mkc-field" value={form.doctor} onChange={set("doctor")}>
                                                         <option value="">Choose Specialist</option>
-                                                        <option>Dr. Raina Sharma – Internal Medicine</option>
-                                                        <option>Dr. Arjun Mehta – Cardiology</option>
+                                                        <option>Dr. Rajan Mehta – Cardiology</option>
+                                                        <option>Dr. Priya Sharma – General Medicine</option>
                                                         <option>Dr. Kavya Iyer – Pediatrics</option>
-                                                        <option>Dr. Harpreet Singh – Orthopedics</option>
+                                                        <option>Dr. Harpreet Singh – Surgery</option>
                                                     </select>
                                                 </div>
                                                 <div className="mkc-full">

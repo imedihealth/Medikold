@@ -2,8 +2,8 @@ import Link from "next/link";
 import type { SkillItem } from "./types";
 
 const skills: SkillItem[] = [
-  { label: "IDEA & Concept", pct: "70%" },
-  { label: "Design Development Support", pct: "92%" },
+  { label: "Patient Satisfaction Rate", pct: "96%" },
+  { label: "On-Time Medicine Delivery", pct: "98%" },
 ];
 
 export default function SkillSection() {
@@ -18,7 +18,7 @@ export default function SkillSection() {
             </div>
             <div className="absolute bottom-10 -left-10 md:bottom-20 md:-left-16 w-40 h-40 md:w-48 md:h-48 rounded-full bg-theme-primary flex items-center justify-center p-4 border-[10px] border-white shadow-xl animate-[pulse_4s_infinite]">
               <h6 className="text-white text-center text-lg md:text-xl font-bold leading-tight m-0">
-                <span className="text-3xl md:text-4xl block mb-1">2024</span> Award <br /> Winning
+                <span className="text-3xl md:text-4xl block mb-1">500+</span> Families <br /> Served
               </h6>
             </div>
           </div>
@@ -26,13 +26,12 @@ export default function SkillSection() {
           {/* Content column */}
           <div className="relative z-10">
             <div className="mb-10">
-              <span className="hs-label text-theme-primary">we are skillfull</span>
+              <span className="hs-label text-theme-primary">Our Track Record</span>
               <h2 className="text-common-heading text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-6">
-                Leading healthcare Skill
+                Quality you can measure
               </h2>
               <p className="text-lg text-text-body leading-relaxed mb-0">
-                We are proud to maintain rigorous standards across all medical specialties, ensuring reliable diagnostics, precise interventions, and effective long-term care plans.
-                Pellentesque
+                Every service we deliver is tracked, reviewed, and held to the highest standard — because the families of Jodhpur deserve nothing less than consistent, reliable care.
               </p>
             </div>
 

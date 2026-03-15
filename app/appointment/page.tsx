@@ -49,12 +49,13 @@ export default function AppointmentPage() {
                                             <div className="col-lg-6">
                                                 <div className="contact__select mb-20">
                                                     <select>
-                                                        <option value="0">Pediatric Clinic</option>
-                                                        <option value="2">Diagnosis Clinic</option>
-                                                        <option value="3">Cardiac Clinic</option>
-                                                        <option value="1">Medical Pharmacy</option>
-                                                        <option value="1">Rehabilitation Therapy</option>
-                                                        <option value="1">Laryngological Clinic</option>
+                                                        <option value="0">Select Service</option>
+                                                        <option value="1">Home Care Nursing</option>
+                                                        <option value="2">Pharmacy Delivery</option>
+                                                        <option value="3">Medical Equipment</option>
+                                                        <option value="4">General Consultation</option>
+                                                        <option value="5">Lab & Diagnostics</option>
+                                                        <option value="6">Specialist Visit</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -62,10 +63,10 @@ export default function AppointmentPage() {
                                                 <div className="contact__select mb-20">
                                                     <select>
                                                         <option value="0">Choose Doctor</option>
-                                                        <option value="2">Dr. Jalen Kothenbeutel</option>
-                                                        <option value="3">Dr. Jade Dayal</option>
-                                                        <option value="1">Dr. Zander Nishida</option>
-                                                        <option value="1">Dr. Mattie Tellers</option>
+                                                        <option value="1">Dr. Rajan Mehta – Cardiology</option>
+                                                        <option value="2">Dr. Priya Sharma – General Medicine</option>
+                                                        <option value="3">Dr. Kavya Iyer – Pediatrics</option>
+                                                        <option value="4">Dr. Harpreet Singh – Surgery</option>
                                                     </select>
                                                 </div>
                                             </div>

@@ -5,24 +5,24 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const testimonials = [
   {
-    img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80",
-    name: "Alexsia Jorgina",
-    role: "Director",
-    text: "Medikold completely changed how our family approaches healthcare. The doctor arrived within 12 minutes and the care was exceptional.",
+    img: "https://medikold.com/wp-content/uploads/2020/11/testimonials-5-1.jpg",
+    name: "Sunita Rajput",
+    role: "Caregiver, Jodhpur",
+    text: "After my father's surgery, Medikold sent a nurse the very next morning. The wound care was professional and my father was so comfortable at home. We couldn't have managed without them.",
     accent: "#4B55FB",
   },
   {
-    img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
-    name: "Robert Wilson",
-    role: "Patient",
-    text: "I had an ECG done at home and the report was ready in two hours. No travel, no waiting. The team was incredibly kind.",
+    img: "https://medikold.com/wp-content/uploads/2023/03/Home-Nursing-care-in-Jodhpur-300x200.jpg",
+    name: "Mohit Sharma",
+    role: "Patient, Pratap Nagar",
+    text: "I needed medicines urgently late at night and Medikold delivered within the hour. No other pharmacy in Jodhpur could have done that. Absolutely lifesaving service.",
     accent: "#FF6B54",
   },
   {
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
-    name: "Priya Sharma",
-    role: "Parent",
-    text: "The pediatric nurse who visited was wonderful with my daughter. Medikold makes stressful situations feel manageable.",
+    img: "https://medikold.com/wp-content/uploads/2023/06/20230608112748_fpdl.in_cheerful-asian-female-doctor-visiting-senior-caucasian-male-patient-home_1098-20652_normal-300x200.jpg",
+    name: "Priya Gupta",
+    role: "Parent, Jodhpur",
+    text: "The pediatric nurse who visited my daughter was patient, gentle, and explained everything clearly. Having medical help at home made the whole experience so much less stressful for all of us.",
     accent: "#16a34a",
   },
 ];

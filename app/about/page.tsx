@@ -28,18 +28,18 @@ export default function AboutPage() {
                                     <img src="/assets/imgs/about/dot.svg" alt="" className="w-32" />
                                 </div>
                                 <div className="absolute -bottom-8 -right-8 z-20 bg-theme-secondary  p-8 lg:p-10 rounded-2xl shadow-xl hidden md:block">
-                                    <p className="text-xl lg:text-3xl font-bold m-0 leading-tight text-white">25+ years <br /> of Experience</p>
+                                    <p className="text-xl lg:text-3xl font-bold m-0 leading-tight text-white">5+ years <br /> Serving Jodhpur</p>
                                 </div>
                             </div>
                             <div>
                                 <div className="mb-8">
-                                    <span className="text-theme-secondary font-bold uppercase tracking-[1px] text-sm mb-3 block">DIAGNOSTIC CENTER</span>
-                                    <h2 className="text-common-heading text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-6">Best Healthcare for you</h2>
+                                    <span className="text-theme-secondary font-bold uppercase tracking-[1px] text-sm mb-3 block">HOME HEALTHCARE · JODHPUR</span>
+                                    <h2 className="text-common-heading text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-6">Your health, at your door</h2>
                                 </div>
-                                <p className="text-lg text-text-body leading-relaxed mb-10">We are committed to providing the highest quality healthcare with advanced diagnostic technology and compassionate medical professionals. Our facility ensures accurate results, rapid service, and a patient-first approach to wellness.</p>
+                                <p className="text-lg text-text-body leading-relaxed mb-10">Medikold is Jodhpur&apos;s trusted home healthcare platform, delivering nursing care, pharmacy services, medical equipment, and diagnostics directly to families across the city — seven days a week, every week of the year.</p>
 
                                 <ul className="flex flex-col gap-4 mb-10">
-                                    {["Reduced symptoms of anxiety", "Improved stress management", "Better emotional regulation"].map((item, i) => (
+                                    {["Qualified, registered nursing staff available 24/7", "Same-day medicine delivery across Jodhpur", "Clinic-grade medical equipment for rent or purchase"].map((item, i) => (
                                         <li key={i} className="flex items-center gap-4 text-text-body font-medium text-lg">
                                             <div className="w-8 h-8 rounded-full bg-theme-primary/10 text-theme-primary flex items-center justify-center flex-shrink-0">
                                                 <i className="fa-regular fa-check"></i>
@@ -53,8 +53,8 @@ export default function AboutPage() {
                                     <div className="flex items-center gap-5">
                                         <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=250&auto=format&fit=crop" alt="Founder" className="w-[70px] h-[70px] rounded-full object-cover border-2 border-theme-primary" />
                                         <div>
-                                            <h4 className="text-xl font-bold text-common-heading mb-1">William K. Diaz</h4>
-                                            <span className="text-theme-secondary font-medium uppercase tracking-[1px] text-sm">Founder</span>
+                                            <h4 className="text-xl font-bold text-common-heading mb-1">Medikold Team</h4>
+                                            <span className="text-theme-secondary font-medium uppercase tracking-[1px] text-sm">Jodhpur, Rajasthan</span>
                                         </div>
                                     </div>
                                     <div className="opacity-50 filter grayscale">
@@ -72,7 +72,7 @@ export default function AboutPage() {
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div className="text-center mb-16">
                             <span className="text-theme-secondary font-bold uppercase tracking-[1px] text-sm mb-3 block">Our Service</span>
-                            <h2 className="text-white text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight">Best Medical Services</h2>
+                            <h2 className="text-white text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight">Everything we offer</h2>
                         </div>
                         <div className="mk-service-grid mb-16">
                             {[
@@ -132,11 +132,11 @@ export default function AboutPage() {
                                             <div className="absolute top-10 right-10 opacity-10 w-12">
                                                 <img src="/assets/imgs/icons/quote-blue.png" alt="" className="w-full" />
                                             </div>
-                                            <p className="text-lg text-text-body font-medium italic leading-relaxed mb-10 relative z-10">&ldquo;The care and attention I received here were exceptional. The staff was incredibly professional, the doctors took the time to explain everything clearly, and the modern facilities made me feel confident I was in the best hands.&rdquo;</p>
+                                            <p className="text-lg text-text-body font-medium italic leading-relaxed mb-10 relative z-10">&ldquo;Medikold arranged a nurse for my mother within hours of our call. The care was professional, warm, and everything we hoped for. Having this level of service at home in Jodhpur is truly remarkable.&rdquo;</p>
                                             <div className="flex items-center justify-between border-t border-gray-100 pt-6">
                                                 <div>
-                                                    <h4 className="text-xl font-bold text-common-heading mb-1">Alexsia Jorgina</h4>
-                                                    <span className="text-theme-primary font-bold text-sm tracking-[1px] uppercase">Director</span>
+                                                    <h4 className="text-xl font-bold text-common-heading mb-1">Sunita Rajput</h4>
+                                                    <span className="text-theme-primary font-bold text-sm tracking-[1px] uppercase">Caregiver, Jodhpur</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -158,8 +158,8 @@ export default function AboutPage() {
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div className="text-center mb-20 lg:mb-24">
                             <span className="text-theme-primary font-bold uppercase tracking-[1px] text-sm mb-3 block">work process</span>
-                            <h2 className="text-common-heading text-4xl md:text-5xl font-bold leading-tight mb-6">How we work</h2>
-                            <p className="text-lg text-text-body max-w-2xl mx-auto m-0">Our streamlined process ensures you get the care you need without unnecessary delays, from booking to recovery.</p>
+                            <h2 className="text-common-heading text-4xl md:text-5xl font-bold leading-tight mb-6">How Medikold works</h2>
+                            <p className="text-lg text-text-body max-w-2xl mx-auto m-0">Getting healthcare at home in Jodhpur is now simple. From the moment you reach out to us, care is just three steps away.</p>
                         </div>
                         <div className="relative">
                             {/* Desktop Line - hidden on mobile */}
@@ -167,9 +167,9 @@ export default function AboutPage() {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-8">
                                 {[
-                                    { icon: "work-icon-1.png", title: "Make appointment" },
-                                    { icon: "work-icon-2.png", title: "Chose Doctor" },
-                                    { icon: "work-icon-3.png", title: "Get Solution" },
+                                    { icon: "work-icon-1.png", title: "Call or Book Online", desc: "Reach us by phone at +91 91161 46665 or fill our online form — we respond within 15 minutes." },
+                                    { icon: "work-icon-2.png", title: "We Match Your Need", desc: "Our team assesses your requirement and assigns the right nurse, medicine, or equipment for your situation." },
+                                    { icon: "work-icon-3.png", title: "Care Comes to You", desc: "A qualified professional or delivery arrives at your door — usually the same day, always on time." },
                                 ].map((w, i) => (
                                     <div className="text-center relative group" key={i}>
                                         <div className="w-[120px] h-[120px] mx-auto rounded-full bg-white flex items-center justify-center mb-8 shadow-lg border-4 border-bg-1 relative z-10 group-hover:-translate-y-2 transition-transform duration-300">
@@ -180,7 +180,7 @@ export default function AboutPage() {
                                             </div>
                                         </div>
                                         <h4 className="text-2xl font-bold text-common-heading mb-4 hover:text-theme-primary transition-colors cursor-pointer">{w.title}</h4>
-                                        <p className="text-text-body text-lg leading-relaxed max-w-sm mx-auto m-0">Medical services required on the spot e.g. for medical</p>
+                                        <p className="text-text-body text-lg leading-relaxed max-w-sm mx-auto m-0">{w.desc}</p>
                                     </div>
                                 ))}
                             </div>

@@ -3,10 +3,10 @@ import Scripts from "./components/Scripts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Medikold - Health & Medical",
-  description: "Medikold Health & Medical - Professional Healthcare Services",
+  title: "Medikold | Home Care in Jodhpur",
+  description: "Medikold brings home nursing, doctor at home, ECG at home, pharmacy, lab tests, and medical equipment services across Jodhpur.",
   icons: {
-    icon: "/assets/imgs/favicon.svg",
+    icon: "https://medikold.com/wp-content/uploads/2020/10/cropped-medikold-32x32.png",
   },
 };
 

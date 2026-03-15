@@ -8,40 +8,40 @@ import Link from "next/link";
 export default function ServicePage() {
     const services = [
         {
-            img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=900&auto=format&fit=crop",
-            name: "Immediate Care",
-            desc: "Prompt treatment for common illnesses and non-emergency issues when you need care without delay.",
+            img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-1-1.jpg",
+            name: "Doctor at Home",
+            desc: "Book personalized medical consultations at home in Jodhpur without clinic travel.",
         },
         {
-            img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=900&auto=format&fit=crop",
-            name: "Diagnostic Center",
-            desc: "Advanced tests and imaging with reliable reports to support quick and informed clinical decisions.",
+            img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-3.jpg",
+            name: "Lab Tests",
+            desc: "Book tests and checkups from home with smooth collection and reporting support.",
         },
         {
-            img: "https://images.unsplash.com/photo-1583324113626-70df0f4deaab?q=80&w=900&auto=format&fit=crop",
-            name: "Pediatric Services",
-            desc: "Child-focused consultations, preventive checkups, and treatment plans designed for growing families.",
+            img: "https://medikold.com/wp-content/uploads/2023/03/Home-Nursing-care-in-Jodhpur.jpg",
+            name: "Home Nursing Care",
+            desc: "Short-term and long-term nursing care including injections, ECG, and wound support.",
         },
         {
-            img: "https://images.unsplash.com/photo-1758691461957-474a7686e388?q=80&w=900&auto=format&fit=crop",
-            name: "General Health",
-            desc: "Comprehensive primary care support for routine health concerns, follow-ups, and wellness monitoring.",
+            img: "https://medikold.com/wp-content/uploads/2023/03/cancer-care-at-home-jodhpur.jpg",
+            name: "Specialized Care",
+            desc: "Focused at-home support for oncology, burn care, stroke, and diabetic conditions.",
         },
         {
-            img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=900&auto=format&fit=crop",
-            name: "Nursing Care",
-            desc: "Qualified nursing at home for medication support, post-procedure recovery, and chronic care needs.",
+            img: "https://medikold.com/wp-content/uploads/2023/06/20230608112748_fpdl.in_cheerful-asian-female-doctor-visiting-senior-caucasian-male-patient-home_1098-20652_normal.jpg",
+            name: "Pregnancy & Mother-Baby Care",
+            desc: "Home-based care support for expectant mothers and early postnatal recovery.",
         },
         {
-            img: "https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?q=80&w=900&auto=format&fit=crop",
-            name: "Specialist Visits",
-            desc: "Book expert consultations across specialties with coordinated diagnosis, treatment, and follow-up.",
+            img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-2-1.jpg",
+            name: "ICU & Critical Support at Home",
+            desc: "For critical situations, Medikold coordinates ICU-at-home care with advanced clinical supervision.",
         },
     ];
 
     const faqs = [
         { id: "One", q: "How do I book an appointment?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
-        { id: "Two", q: "Do you accept walk-in patients?", a: "Yes, walk-ins are supported for many services. For specialist consultations and diagnostics, pre-booking is recommended to reduce waiting time." },
+        { id: "Two", q: "How quickly can home care start?", a: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
         { id: "Three", q: "What should I bring for my first visit?", a: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
         { id: "Four", q: "Can I consult a specialist online?", a: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
     ];
@@ -61,7 +61,7 @@ export default function ServicePage() {
                         { label: "Home", href: "/" },
                         { label: "Service" },
                     ]}
-                    bgImage="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1920&auto=format&fit=crop"
+                    bgImage="https://medikold.com/wp-content/uploads/2024/03/imgpsh_fullsize_anim.jpg"
                 />
 
                 {/* Service area */}
@@ -106,7 +106,7 @@ export default function ServicePage() {
                         <div className="flex justify-center">
                             <div className="lg:w-10/12 xl:w-7/12 text-center">
                                 <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-white leading-tight mb-10">
-                                    Take charge of your health today &amp; schedule a consultation
+                                    Get healthcare at home in Jodhpur with one trusted platform
                                 </h2>
                                 <Link
                                     href="/appointment"

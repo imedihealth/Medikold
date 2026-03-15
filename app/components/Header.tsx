@@ -22,34 +22,38 @@ interface MenuItem {
 
 const desktopMenu: MenuItem[] = [
   { label: "Home", href: "/", key: "home" },
-  { label: "About", href: "/about", key: "about" },
+  { label: "About Medikold", href: "/about", key: "about" },
   {
     label: "Services",
     href: "/service",
     key: "services",
     children: [
-      { label: "Service", href: "/service" },
-      { label: "Service Details", href: "/service-details" },
+      { label: "Home Nursing Care", href: "/homecare" },
+      { label: "Doctor at Home", href: "/doctor" },
+      { label: "ECG & Clinical Care", href: "/service-details" },
+      { label: "Medical Equipment", href: "/medical-equipment" },
+      { label: "Pharmacy", href: "/pharmacy" },
     ],
   },
   {
-    label: "Pages",
-    href: "/appointment",
-    key: "pages",
+    label: "Shop & Labs",
+    href: "/pharmacy",
+    key: "commerce",
     children: [
-      { label: "Appointment", href: "/appointment" },
-      { label: "Doctor", href: "/doctor" },
-      { label: "Project", href: "/project" },
+      { label: "Pharmacy", href: "/pharmacy" },
+      { label: "Products", href: "/product" },
+      { label: "Cart", href: "/cart" },
+      { label: "Checkout", href: "/checkout" },
     ],
   },
   {
-    label: "Blog",
+    label: "Resources",
     href: "/blog",
-    key: "blog",
+    key: "resources",
     children: [
-      { label: "Blog Default", href: "/blog" },
-      { label: "Blog Grid", href: "/blog-grid" },
-      { label: "Blog Details", href: "/blog-details" },
+      { label: "Blog", href: "/blog" },
+      { label: "Book Appointment", href: "/appointment" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   { label: "Contact", href: "/contact", key: "contact" },
@@ -194,10 +198,10 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                   <img src="/assets/imgs/svg/phone-call.svg" alt="Phone" className="w-5" />
                 </div>
                 <a
-                  href="tel:+380961381876"
+                  href="tel:+919116146665"
                   className="text-base font-bold text-common-heading transition-colors hover:text-theme-secondary"
                 >
-                  +380961381876
+                  +91 91161 46665
                 </a>
               </div>
 
@@ -205,8 +209,8 @@ export default function Header({ variant = "solid" }: HeaderProps) {
                 <div className="hidden xl:block">
                   <Link href="/appointment" className="fill-btn">
                     <span className="fill-btn-inner">
-                      <span className="fill-btn-normal">Appointment</span>
-                      <span className="fill-btn-hover">Appointment</span>
+                      <span className="fill-btn-normal">Enquire Now</span>
+                      <span className="fill-btn-hover">Enquire Now</span>
                     </span>
                   </Link>
                 </div>
