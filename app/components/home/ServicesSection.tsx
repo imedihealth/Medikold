@@ -508,7 +508,7 @@ export default function ServicesSection() {
             <Link href="/service" className="sv-btn">
               All Services
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
           </motion.div>
@@ -549,7 +549,7 @@ function CardInner({ s }: { s: typeof services[0] }) {
           <Link href={s.href} className="sv-link">
             Learn more
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
         </div>

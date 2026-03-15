@@ -13,6 +13,7 @@ export default function DoctorDetailsPage() {
                         { label: "Doctor" },
                         { label: "Doctor Details" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1551076805-e1869043e560?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Doctor details area start */}
@@ -21,7 +22,7 @@ export default function DoctorDetailsPage() {
                         <div className="row gy-50">
                             <div className="col-xxl-4 col-xl-4 col-lg-4">
                                 <div className="doctor-details-thumb w-img">
-                                    <img src="/assets/imgs/user/user-01.jpg" alt="Doctor" />
+                                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" alt="Doctor" className="w-full object-cover rounded-xl" />
                                 </div>
                                 <div className="doctor-details-info mt-30">
                                     <ul>
@@ -58,8 +59,8 @@ export default function DoctorDetailsPage() {
                                 <div className="doctor-details-content">
                                     <h2 className="doctor-name">Dr. William K. Diaz</h2>
                                     <span className="doctor-designation">Cardiologist | Heart Specialist</span>
-                                    <p className="mt-20">Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet.</p>
-                                    <p>Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id. Praesent lorem orci, mattis non efficitur id.</p>
+                                    <p className="mt-20">Dr. William K. Diaz is a board-certified cardiologist dedicated to providing compassionate, evidence-based care for patients with complex cardiovascular conditions. With over a decade of clinical experience, he specializes in the diagnosis, treatment, and ongoing management of heart disease.</p>
+                                    <p>His patient-centered approach ensures that each treatment plan is tailored to the individual's unique needs, emphasizing preventive strategies, advanced diagnostics, and long-term health optimization.</p>
 
                                     <div className="doctor-education mt-40">
                                         <h4>Education</h4>

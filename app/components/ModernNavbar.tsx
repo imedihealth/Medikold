@@ -96,17 +96,24 @@ export function ModernNavbar() {
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-500"
+            className="relative flex items-center justify-between rounded-[18px] px-6 py-3 transition-all duration-500 overflow-hidden"
             style={{
-              background: scrolled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.6)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
-              border: "1px solid rgba(255,255,255,0.5)",
               boxShadow: scrolled
                 ? "0 8px 40px rgba(0,0,0,0.10), 0 1px 0 rgba(255,255,255,0.8) inset"
                 : "0 4px 24px rgba(0,0,0,0.04)",
             }}
           >
+            {/* Absolute background perfectly sized to avoid Chromium rendering bugs */}
+            <div 
+              className="absolute inset-0 z-[-1] transition-colors duration-500" 
+              style={{
+                background: scrolled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.6)",
+                backdropFilter: "blur(24px)",
+                WebkitBackdropFilter: "blur(24px)",
+                border: "1px solid rgba(255,255,255,0.5)",
+              }}
+            />
+
             {/* ── LOGO ── */}
             <Link href="/" className="flex items-center gap-2.5 group flex-shrink-0">
               <div
@@ -163,36 +170,40 @@ export function ModernNavbar() {
                     >
                       {/* Grid */}
                       <div className="grid grid-cols-2 gap-2">
-                        {platformItems.map((item) => (
-                          <motion.div
-                            key={item.title}
-                            onHoverStart={() => setActiveItem(item.title)}
-                            onHoverEnd={() => setActiveItem(null)}
-                            className="group flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-all duration-200"
-                            style={{
-                              background: activeItem === item.title ? "#F8FAFC" : "transparent",
-                            }}
-                          >
-                            <div
-                              className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
-                              style={{ background: item.bg, color: item.color }}
-                            >
-                              {item.icon}
-                            </div>
-                            <div className="pt-0.5">
-                              <p
-                                className="text-[13px] font-700 leading-tight transition-colors duration-150"
+                        {platformItems.map((item) => {
+                          const slug = `/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+                          return (
+                            <Link href={slug} key={item.title}>
+                              <motion.div
+                                onHoverStart={() => setActiveItem(item.title)}
+                                onHoverEnd={() => setActiveItem(null)}
+                                className="group flex items-start gap-3 p-3 rounded-xl cursor-pointer transition-all duration-200"
                                 style={{
-                                  fontWeight: 700,
-                                  color: activeItem === item.title ? item.color : "#0F172A",
+                                  background: activeItem === item.title ? "#F8FAFC" : "transparent",
                                 }}
                               >
-                                {item.title}
-                              </p>
-                              <p className="text-[12px] text-slate-400 leading-snug mt-0.5">{item.desc}</p>
-                            </div>
-                          </motion.div>
-                        ))}
+                                <div
+                                  className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                                  style={{ background: item.bg, color: item.color }}
+                                >
+                                  {item.icon}
+                                </div>
+                                <div className="pt-0.5">
+                                  <p
+                                    className="text-[13px] font-700 leading-tight transition-colors duration-150"
+                                    style={{
+                                      fontWeight: 700,
+                                      color: activeItem === item.title ? item.color : "#0F172A",
+                                    }}
+                                  >
+                                    {item.title}
+                                  </p>
+                                  <p className="text-[12px] text-slate-400 leading-snug mt-0.5">{item.desc}</p>
+                                </div>
+                              </motion.div>
+                            </Link>
+                          );
+                        })}
                       </div>
 
                       {/* Footer strip */}
@@ -201,7 +212,7 @@ export function ModernNavbar() {
                           A flexible, integrated platform that drives exceptional care.
                         </p>
                         <Link
-                          href="/platform"
+                          href="/service"
                           className="flex-shrink-0 text-[12px] font-bold text-[#4B55FB] flex items-center gap-1 hover:gap-2 transition-all"
                         >
                           See all features
@@ -215,15 +226,20 @@ export function ModernNavbar() {
                 </AnimatePresence>
               </div>
 
-              {["About Us", "Customers", "Pricing"].map((label) => (
-                <Link
-                  key={label}
-                  href={`/${label.toLowerCase().replace(" ", "-")}`}
-                  className="px-4 py-2 rounded-xl text-[14px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200"
-                >
-                  {label}
-                </Link>
-              ))}
+              {["About Us", "Services", "Pricing"].map((label) => {
+                let href = `/${label.toLowerCase().replace(" ", "-")}`;
+                if (label === "About Us") href = "/about";
+                if (label === "Services") href = "/service";
+                return (
+                  <Link
+                    key={label}
+                    href={href}
+                    className="px-4 py-2 rounded-xl text-[14px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200"
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
             </div>
 
             {/* ── RIGHT ACTIONS ── */}
@@ -235,7 +251,7 @@ export function ModernNavbar() {
                 Log in
               </Link>
               <Link
-                href="/demo"
+                href="/appointment"
                 className="relative inline-flex items-center gap-2 text-white text-[14px] font-bold px-6 py-2.5 rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95"
                 style={{
                   background: "linear-gradient(135deg, #4B55FB 0%, #7C3AED 100%)",
@@ -287,37 +303,45 @@ export function ModernNavbar() {
               }}
             >
               <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Platform</p>
-              {platformItems.map((item) => (
-                <Link
-                  key={item.title}
-                  href={`/${item.title.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: item.bg, color: item.color }}
+              {platformItems.map((item) => {
+                const slug = `/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+                return (
+                  <Link
+                    key={item.title}
+                    href={slug}
+                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}
                   >
-                    {item.icon}
-                  </div>
-                  <span className="text-[14px] font-semibold text-slate-800">{item.title}</span>
-                </Link>
-              ))}
+                    <div
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ background: item.bg, color: item.color }}
+                    >
+                      {item.icon}
+                    </div>
+                    <span className="text-[14px] font-semibold text-slate-800">{item.title}</span>
+                  </Link>
+                );
+              })}
               <div className="my-2 border-t border-slate-100" />
-              {["About Us", "Customers", "Pricing"].map((label) => (
-                <Link
-                  key={label}
-                  href={`/${label.toLowerCase().replace(" ", "-")}`}
-                  className="px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {label}
-                </Link>
-              ))}
+              {["About Us", "Services", "Pricing"].map((label) => {
+                let href = `/${label.toLowerCase().replace(" ", "-")}`;
+                if (label === "About Us") href = "/about";
+                if (label === "Services") href = "/service";
+                return (
+                  <Link
+                    key={label}
+                    href={href}
+                    className="px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
               <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
                 <Link href="/login" className="px-3 py-2.5 text-[14px] font-semibold text-slate-600 text-center">Log in</Link>
                 <Link
-                  href="/demo"
+                  href="/appointment"
                   className="text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"
                   style={{ background: "linear-gradient(135deg,#4B55FB,#7C3AED)", boxShadow: "0 4px 16px rgba(75,85,251,0.3)" }}
                   onClick={() => setMobileOpen(false)}

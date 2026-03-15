@@ -13,15 +13,16 @@ export default function AboutPage() {
                         { label: "Home", href: "/" },
                         { label: "About Us" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* About area start */}
                 <section className="py-28 md:py-[120px] bg-white">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
                             <div className="relative">
                                 <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl">
-                                    <img src="/assets/imgs/about/about-thumb-11.jpg" alt="" className="w-full object-cover aspect-[4/5] lg:aspect-auto" />
+                                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop" alt="Modern clinic" className="w-full object-cover aspect-[4/5] lg:aspect-auto" />
                                 </div>
                                 <div className="absolute -top-10 -left-10 z-0 animate-[spin_10s_linear_infinite] opacity-50 hidden md:block">
                                     <img src="/assets/imgs/about/dot.svg" alt="" className="w-32" />
@@ -35,7 +36,7 @@ export default function AboutPage() {
                                     <span className="text-theme-secondary font-bold uppercase tracking-[1px] text-sm mb-3 block">DIAGNOSTIC CENTER</span>
                                     <h2 className="text-common-heading text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-6">Best Healthcare for you</h2>
                                 </div>
-                                <p className="text-lg text-text-body leading-relaxed mb-10">Lorem ipsum dolor sit amet consectetur adipisng elit Ut et massa mi. Aliquam in hendr Pellentesque sit amet sapiengilla, mattis ligula consectetur, ultrices mauris. Maecenas.</p>
+                                <p className="text-lg text-text-body leading-relaxed mb-10">We are committed to providing the highest quality healthcare with advanced diagnostic technology and compassionate medical professionals. Our facility ensures accurate results, rapid service, and a patient-first approach to wellness.</p>
                                 
                                 <ul className="flex flex-col gap-4 mb-10">
                                     {["Reduced symptoms of anxiety", "Improved stress management", "Better emotional regulation"].map((item, i) => (
@@ -50,7 +51,7 @@ export default function AboutPage() {
                                 
                                 <div className="flex flex-wrap items-center gap-8 pt-8 border-t border-gray-100">
                                     <div className="flex items-center gap-5">
-                                        <img src="/assets/imgs/user/user-06.jpg" alt="" className="w-[70px] h-[70px] rounded-full object-cover border-2 border-theme-primary" />
+                                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=250&auto=format&fit=crop" alt="Founder" className="w-[70px] h-[70px] rounded-full object-cover border-2 border-theme-primary" />
                                         <div>
                                             <h4 className="text-xl font-bold text-common-heading mb-1">William K. Diaz</h4>
                                             <span className="text-theme-secondary font-medium uppercase tracking-[1px] text-sm">Founder</span>
@@ -68,21 +69,21 @@ export default function AboutPage() {
 
                 {/* Service area start */}
                 <section className="bg-[#191919] py-28 md:py-[120px]">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         <div className="text-center mb-16">
                             <span className="text-theme-secondary font-bold uppercase tracking-[1px] text-sm mb-3 block">Our Service</span>
                             <h2 className="text-white text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight">Best Medical Services</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
                             {[
-                                { img: "service-01.jpg", icon: "service-icon-1.svg", title: "immediate care" },
-                                { img: "service-02.jpg", icon: "service-icon-2.svg", title: "diagnostic center" },
-                                { img: "service-03.jpg", icon: "service-icon-3.svg", title: "pediatric services" },
+                                { img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=800&auto=format&fit=crop", icon: "service-icon-1.svg", title: "immediate care" },
+                                { img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop", icon: "service-icon-2.svg", title: "diagnostic center" },
+                                { img: "https://images.unsplash.com/photo-1583324113626-70df0f4deaab?q=80&w=800&auto=format&fit=crop", icon: "service-icon-3.svg", title: "pediatric services" },
                             ].map((s, i) => (
                                 <div className="group bg-white rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2" key={i}>
                                     <div className="relative overflow-hidden aspect-[4/3]">
                                         <Link href="/service-details">
-                                            <img src={`/assets/imgs/service/${s.img}`} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                            <img src={s.img} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                                         </Link>
                                     </div>
                                     <div className="p-8 relative">
@@ -116,7 +117,7 @@ export default function AboutPage() {
                 <section className="py-28 md:py-[120px] overflow-hidden relative">
                     <div className="absolute top-0 right-0 w-1/3 h-full bg-theme-primary/5 rounded-l-full z-[-1] hidden lg:block"></div>
                     <div className="absolute bottom-0 left-0 w-1/4 h-1/2 bg-theme-secondary/5 rounded-r-full z-[-1] hidden lg:block"></div>
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                             <div className="lg:col-span-8">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:pr-10">
@@ -125,7 +126,7 @@ export default function AboutPage() {
                                             <div className="absolute top-10 right-10 opacity-10 w-12">
                                                 <img src="/assets/imgs/icons/quote-blue.png" alt="" className="w-full" />
                                             </div>
-                                            <p className="text-lg text-text-body font-medium italic leading-relaxed mb-10 relative z-10">"Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula."</p>
+                                            <p className="text-lg text-text-body font-medium italic leading-relaxed mb-10 relative z-10">"The care and attention I received here were exceptional. The staff was incredibly professional, the doctors took the time to explain everything clearly, and the modern facilities made me feel confident I was in the best hands."</p>
                                             <div className="flex items-center justify-between border-t border-gray-100 pt-6">
                                                 <div>
                                                     <h4 className="text-xl font-bold text-common-heading mb-1">Alexsia Jorgina</h4>
@@ -138,7 +139,7 @@ export default function AboutPage() {
                             </div>
                             <div className="lg:col-span-4 hidden lg:block">
                                 <div className="relative rounded-2xl overflow-hidden aspect-[3/4]">
-                                    <img src="/assets/imgs/testimonial/review-thumb.png" alt="" className="w-full h-full object-cover" />
+                                    <img src="https://images.unsplash.com/photo-1551076805-e1869043e560?q=80&w=800&auto=format&fit=crop" alt="Hospital interior" className="w-full h-full object-cover" />
                                 </div>
                             </div>
                         </div>
@@ -148,11 +149,11 @@ export default function AboutPage() {
 
                 {/* Working area start */}
                 <section className="bg-bg-1 py-28 md:py-[120px] relative z-10">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         <div className="text-center mb-20 lg:mb-24">
                             <span className="text-theme-primary font-bold uppercase tracking-[1px] text-sm mb-3 block">work process</span>
                             <h2 className="text-common-heading text-4xl md:text-5xl font-bold leading-tight mb-6">How we work</h2>
-                            <p className="text-lg text-text-body max-w-2xl mx-auto m-0">Lorem ipsum dolor sit amet consectetur adipisng elit Ut et massa mi. Aliquam in hendr Pellentes.</p>
+                            <p className="text-lg text-text-body max-w-2xl mx-auto m-0">Our streamlined process ensures you get the care you need without unnecessary delays, from booking to recovery.</p>
                         </div>
                         <div className="relative">
                             {/* Desktop Line - hidden on mobile */}
@@ -184,7 +185,7 @@ export default function AboutPage() {
 
                 {/* Brand area start */}
                 <div className="py-20 border-b border-gray-200">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                    <div className="container mx-auto px-4 max-w-7xl">
                         <div className="flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
                             {[1, 2, 3, 4, 5].map((n) => (
                                 <div className="w-1/3 md:w-auto flex justify-center hover:opacity-100 transition-opacity" key={n}>

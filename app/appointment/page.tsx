@@ -12,6 +12,7 @@ export default function AppointmentPage() {
                         { label: "Home", href: "/" },
                         { label: "Appointment" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Appointment area start */}

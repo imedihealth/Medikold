@@ -98,7 +98,7 @@ export default function SleekTestimonials() {
 
       <section className="sl-section">
         <div className="sl-container">
-          <motion.div 
+          <motion.div
             layout
             className="sl-card"
           >
@@ -112,7 +112,7 @@ export default function SleekTestimonials() {
                 className="flex flex-col items-center"
               >
                 <img src={t.img} alt={t.name} className="sl-avatar" />
-                
+
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => (
                     <svg key={i} width="14" height="14" fill={t.accent} viewBox="0 0 24 24">
@@ -122,7 +122,7 @@ export default function SleekTestimonials() {
                 </div>
 
                 <p className="sl-quote">“{t.text}”</p>
-                
+
                 <h4 className="sl-name">{t.name}</h4>
                 <p className="sl-role">{t.role} • Jodhpur</p>
               </motion.div>
@@ -133,7 +133,7 @@ export default function SleekTestimonials() {
                 <div
                   key={i}
                   className="sl-dot"
-                  style={{ 
+                  style={{
                     width: active === i ? '24px' : '6px',
                     background: active === i ? t.accent : '#e2e8f0'
                   }}

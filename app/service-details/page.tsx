@@ -12,6 +12,7 @@ export default function ServiceDetailsPage() {
                         { label: "Home", href: "/" },
                         { label: "Service Details" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Service details area start */}
@@ -26,7 +27,7 @@ export default function ServiceDetailsPage() {
                             </div>
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
                                 <p>Morbi quam velit, euismod in imperdiet vitae, elementum et elit. Nunc finibus, felis sit amet sollicitudin sollicitudin, nisi magna feugiat enim, in maximus urna enim ac tortor. Nunc in volutpat ipsum, molestie commodo odio. Quisque auctor nisi mi. Aenean venenatis sapien et interdum interdum.</p>
-                                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien.</p>
+                                <p>Our dedicated medical professionals bring the highest quality of clinical care directly to your location, equipped with advanced diagnostic tools and extensive experience. We ensure every patient receives personalized attention and comprehensive treatment plans tailored to their specific needs.</p>
                             </div>
                         </div>
                         <div className="row">
@@ -44,7 +45,7 @@ export default function ServiceDetailsPage() {
                             </div>
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
                                 <p>Morbi quam velit, euismod in imperdiet vitae, elementum et elit. Nunc finibus, felis sit amet sollicitudin sollicitudin, nisi magna feugiat enim, in maximus urna enim ac tortor.</p>
-                                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien.</p>
+                                <p>We recognize that timely medical intervention is critical for successful recovery. Our streamlined protocols allow us to assess, diagnose, and treat conditions efficiently, minimizing unnecessary hospital visits while optimizing patient outcomes.</p>
                             </div>
                         </div>
                     </div>
@@ -89,7 +90,7 @@ export default function ServiceDetailsPage() {
                                         <span className="section-subtitle-2 mb-25">Read Faq</span>
                                         <h2 className="section-title">There are many common questions here!</h2>
                                     </div>
-                                    <p className="mb-40">Lorem ipsum dolor sit amet consectetur adipisci elit Ut massa mi. Aliquam in hendrerit.</p>
+                                    <p className="mb-40">Choosing our service means partnering with a healthcare provider that values your well-being, prioritizes transparent communication, and consistently delivers evidence-based clinical excellence.</p>
                                     <a href="/contact" className="fill-btn">
                                         <span className="fill-btn-inner">
                                             <span className="fill-btn-normal">Contact Now<i className="fa-regular fa-angle-right"></i></span>

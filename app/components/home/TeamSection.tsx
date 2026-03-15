@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const members = [
   {
-    img: "/assets/imgs/team/team-01.jpg",
+    img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop",
     name: "Keith Griffin",
     role: "Cardiologist",
     accent: "#4B55FB",
@@ -14,7 +14,7 @@ const members = [
     socials: { fb: "#", tw: "#", li: "#" },
   },
   {
-    img: "/assets/imgs/team/team-02.jpg",
+    img: "https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=600&auto=format&fit=crop",
     name: "Marie Martinez",
     role: "General Physician",
     accent: "#FF6B54",
@@ -23,7 +23,7 @@ const members = [
     socials: { fb: "#", tw: "#", li: "#" },
   },
   {
-    img: "/assets/imgs/team/team-01.jpg",
+    img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop",
     name: "Arjun Mehta",
     role: "Pediatric Specialist",
     accent: "#16a34a",

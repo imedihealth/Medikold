@@ -14,6 +14,7 @@ export default function HomecarePage() {
                         { label: "Services", href: "/#services" },
                         { label: "Home Care" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1576091160550-2173ff9e5eb3?auto=format&fit=crop&q=80&w=1920"
                 />
 
                 {/* Service details area start */}
