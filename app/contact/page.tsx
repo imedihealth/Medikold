@@ -12,7 +12,7 @@ const infoCards = [
     {
         icon: "fa-light fa-location-dot",
         label: "Our Location",
-        lines: ["House 5, Street 98, Medical District", "Bengaluru 560001"],
+        lines: ["A-46A, U.I.T Colony, Pratap Nagar", "Jodhpur, Rajasthan 342003"],
         href: "https://maps.google.com",
         bg: "#ECEEFF",
         border: "#D4D8FF",
@@ -379,7 +379,7 @@ export default function ContactPage() {
                                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                             >
                                 <iframe
-                                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d4216.433331900906!2d90.36996032419312!3d23.83718617432321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1693682874850!5m2!1sen!2sbd"
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2680.3749194820252!2d72.99144760319729!3d26.28330516227412!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418e800c3a5efd%3A0xeccef2724e214890!2sMEDIKOLD%20-%20Home%20Care%20Jodhpur!5e0!3m2!1sen!2sin!4v1773575513679!5m2!1sen!2sin"
                                     loading="lazy"
                                     allowFullScreen
                                     title="Medikold location map"
