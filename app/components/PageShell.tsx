@@ -75,8 +75,19 @@ export default function PageShell({ children, headerVariant = "solid" }: PageShe
                         <div className="offcanvas__content">
                             <div className="offcanvas__top mb-40 d-flex justify-content-between align-items-center">
                                 <div className="offcanvas__logo">
-                                    <Link href="/">
-                                        <img src="/assets/imgs/logo/logo-white.svg" alt="logo not found" />
+                                    <Link href="/" className="flex items-center gap-3 group flex-shrink-0" style={{ textDecoration: 'none' }}>
+                                        {/* Logo Image Container */}
+                                        <div className="relative w-8 h-8 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                                            <img 
+                                                src="https://medikold.com/wp-content/uploads/2020/10/medikold.png" 
+                                                alt="Medikold Logo" 
+                                                className="w-full h-full object-contain"
+                                            />
+                                        </div>
+                                        {/* Brand Name */}
+                                        <span className="text-[20px] font-bold tracking-tight text-white font-sans">
+                                            Medi<span className="text-[#4B55FB]">kold</span>
+                                        </span>
                                     </Link>
                                 </div>
                                 <div className="offcanvas__close">

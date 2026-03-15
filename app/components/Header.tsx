@@ -118,8 +118,19 @@ export default function Header({ variant = "solid" }: HeaderProps) {
         <div className="container mx-auto max-w-[1620px] px-4">
           <div className="flex items-center justify-between py-4 lg:py-0">
             <div className="flex-shrink-0">
-              <Link href="/" className="inline-flex items-center" aria-label="Meditek Home">
-                <img src="/assets/imgs/logo/logo.svg" alt="Meditek" className="h-8" />
+              <Link href="/" className="flex items-center gap-3 group flex-shrink-0" style={{ textDecoration: 'none' }}>
+                {/* Logo Image Container */}
+                <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                  <img 
+                    src="https://medikold.com/wp-content/uploads/2020/10/medikold.png" 
+                    alt="Medikold Logo" 
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                {/* Brand Name */}
+                <span className="text-[24px] font-bold tracking-tight text-[#0F172A] font-sans">
+                  Medi<span className="text-[#4B55FB]">kold</span>
+                </span>
               </Link>
             </div>
 
