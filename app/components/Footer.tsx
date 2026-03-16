@@ -5,27 +5,29 @@ import { motion } from "framer-motion";
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/service" },
-  { label: "Our Team", href: "/doctor" },
+  { label: "About Medikold", href: "/about" },
+  { label: "Home Nursing", href: "/homecare" },
+  { label: "Doctor at Home", href: "/doctor" },
+  { label: "Pharmacy", href: "/pharmacy" },
+  { label: "Medical Equipment", href: "/medical-equipment" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
 const supportLinks = [
-  { label: "Careers", href: "/doctor" },
-  { label: "How It Works", href: "/about" },
-  { label: "Feedback", href: "/contact" },
-  { label: "Technology", href: "/service" },
-  { label: "Privacy Policy", href: "/contact" },
-  { label: "Terms of Use", href: "/contact" },
+  { label: "Upload Prescription", href: "/appointment" },
+  { label: "Lab Tests", href: "/appointment" },
+  { label: "Terms & Conditions", href: "https://medikold.com/terms-and-conditions/" },
+  { label: "Return & Refund", href: "https://medikold.com/return-and-refund/" },
+  { label: "Privacy Policy", href: "https://medikold.com/privacy-policy/" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const socials = [
-  { label: "Facebook", href: "https://www.facebook.com", icon: "f" },
-  { label: "Twitter / X", href: "https://www.x.com", icon: "𝕏" },
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: "in" },
-  { label: "Instagram", href: "https://www.instagram.com", icon: "IG" },
+  { label: "Facebook", href: "https://www.facebook.com/PHARMACYJODHPUR/", icon: "f" },
+  { label: "Twitter / X", href: "https://twitter.com/medikold", icon: "𝕏" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/medikold/", icon: "in" },
+  { label: "Instagram", href: "https://www.instagram.com/medikold_diagnosticcentre/", icon: "IG" },
 ];
 
 export default function Footer() {
@@ -290,7 +292,7 @@ export default function Footer() {
                   <div className="mkf-hours-icon">🕐</div>
                   <div>
                     <p className="mkf-hours-title">Available Hours</p>
-                    <p className="mkf-hours-text">Mon – Sat: 8:00 AM – 9:00 PM<br />Sunday: 9:00 AM – 5:00 PM</p>
+                    <p className="mkf-hours-text">Monday – Sunday: 10:00 AM – 10:30 PM</p>
                   </div>
                 </div>
 
@@ -362,24 +364,24 @@ export default function Footer() {
                   <div className="mkf-contact-row">
                     <div className="mkf-contact-icon">📍</div>
                     <a
-                      href="https://www.google.com/maps"
+                      href="https://www.google.com/maps/search/?api=1&query=26.283535,72.9918069"
                       target="_blank"
                       rel="noreferrer"
                       className="mkf-contact-link"
                     >
-                      Sector 5, Jodhpur,<br />Rajasthan, India
+                      A-46A, U.I.T Colony, Pratap Nagar,<br />Jodhpur, Rajasthan 342003
                     </a>
                   </div>
                   <div className="mkf-contact-row">
                     <div className="mkf-contact-icon">✉️</div>
-                    <a href="mailto:hello@medikold.com" className="mkf-contact-link">
-                      hello@medikold.com
+                    <a href="mailto:contact@medikold.com" className="mkf-contact-link">
+                      contact@medikold.com
                     </a>
                   </div>
                   <div className="mkf-contact-row">
                     <div className="mkf-contact-icon">📞</div>
-                    <a href="tel:+911234567890" className="mkf-contact-link">
-                      +91 123 456 7890
+                    <a href="tel:+919116146665" className="mkf-contact-link">
+                      +91 91161 46665
                     </a>
                   </div>
                 </div>
@@ -411,9 +413,9 @@ export default function Footer() {
                 © {new Date().getFullYear()} <Link href="/">Medikold</Link>. All rights reserved.
               </p>
               <div className="mkf-bottom-links">
-                <Link href="/contact">Privacy Policy</Link>
-                <Link href="/contact">Terms of Use</Link>
-                <Link href="/contact">Sitemap</Link>
+                <a href="https://medikold.com/privacy-policy/">Privacy Policy</a>
+                <a href="https://medikold.com/terms-and-conditions/">Terms & Conditions</a>
+                <a href="https://medikold.com/return-and-refund/">Return & Refund</a>
               </div>
             </div>
 

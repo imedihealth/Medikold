@@ -5,21 +5,21 @@ import { useRef } from "react";
 
 const brands = [
   {
-    name: "BTL",
-    logo: "https://www.btlnet.com/btl-logo.png",
-    desc: "Aesthetic & Rehab",
+    name: "Home Nursing",
+    logo: "https://medikold.com/wp-content/uploads/2023/03/Home-Nursing-care-in-Jodhpur-300x200.jpg",
+    desc: "Skilled Nursing",
     bg: "#f5f5f5",
   },
   {
-    name: "InBody",
-    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s",
-    desc: "Body Composition",
+    name: "Doctor at Home",
+    logo: "https://medikold.com/wp-content/uploads/2023/06/20230608112748_fpdl.in_cheerful-asian-female-doctor-visiting-senior-caucasian-male-patient-home_1098-20652_normal-300x200.jpg",
+    desc: "Consultations",
     bg: "#f0f4fb",
   },
   {
-    name: "Excobio",
-    logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg",
-    desc: "Exosome Therapy",
+    name: "Wound Care",
+    logo: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-1-2-300x200.jpg",
+    desc: "Post-Op Support",
     bg: "#f0faf5",
   },
   {
@@ -29,9 +29,9 @@ const brands = [
     bg: "#fdf0f6",
   },
   {
-    name: "Lumenis",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Lumenis_Logo.png",
-    desc: "Laser & Light",
+    name: "Pharmacy",
+    logo: "https://medikold.com/wp-content/uploads/2022/10/depositphotos.webp",
+    desc: "Medicine Delivery",
     bg: "#faf5f0",
   },
 ];
@@ -243,12 +243,12 @@ export default function BrandsSection() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 className="br-heading">
-              Clinical technology<br />
-              <em>partners</em>
+              One point solution<br />
+              <em>for medical needs</em>
             </h2>
             <div className="br-label">
               <span className="br-label-line" />
-              Trusted brands
+              Medikold services
             </div>
           </motion.div>
 

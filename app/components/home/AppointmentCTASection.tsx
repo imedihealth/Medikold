@@ -35,11 +35,10 @@ export default function AppointmentCTASection() {
             <div className="relative z-10 sm:p-8">
               <span className="hs-label text-white">Appointment</span>
               <h2 className="text-white text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-6">
-                Contact us today &amp; feel good again...
+                Ready to bring healthcare home?
               </h2>
               <p className="text-lg text-white/80 leading-relaxed mb-10">
-                Lorem ipsum dolor sit amet consectetur adipisng elit Ut et massa mi. Aliquam in hendr
-                Pellentesque sit amet sapiengilla, mattis ligula consectetur, ultrices mauris. Maecenas.
+                Whether you need a nurse, a prescription delivery, or medical equipment — Medikold is ready. Book now and we'll be with you the same day.
               </p>
               <div className="flex flex-wrap items-center gap-10">
                 <Link
@@ -60,10 +59,10 @@ export default function AppointmentCTASection() {
                     <img src="/assets/imgs/icons/call-white.png" alt="" className="w-5" />
                   </div>
                   <a
-                    href="tel:+380961381876"
+                    href="tel:+919116146665"
                     className="text-xl font-bold text-white hover:text-black transition-colors"
                   >
-                    +380961381876
+                    +91 91161 46665
                   </a>
                 </div>
               </div>

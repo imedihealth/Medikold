@@ -4,18 +4,18 @@ import type { BlogPost } from "./types";
 const posts: BlogPost[] = [
   {
     img: "blog/grid/blog-1.jpg",
-    cat: "Health",
-    title: "Understanding Diabetes: Causes, Symptoms, and Management Strategies",
+    cat: "Home Care",
+    title: "What to Expect from a Home Nursing Visit: A Complete Guide for Families",
   },
   {
     img: "blog/grid/blog-6.jpg",
-    cat: "Nutrition",
-    title: "Fighting Back Against Chronic Illness Strategies for a Healthier Tomorrow",
+    cat: "Pharmacy",
+    title: "How to Order Prescription Medicines Safely for Delivery in Jodhpur",
   },
   {
     img: "blog/grid/blog-5.jpg",
-    cat: "Nutrition",
-    title: "Fighting Back Against Chronic Illness Strategies for a Healthier Tomorrow",
+    cat: "Health",
+    title: "Managing Diabetes at Home: Equipment, Medication, and Daily Care Tips",
   },
 ];
 

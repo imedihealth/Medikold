@@ -7,19 +7,19 @@ import Link from "next/link";
 
 export default function ServicePage() {
     const services = [
-        { img: "service-01.jpg", icon: "service-icon-1.svg", name: "Nursing Home Care" },
-        { img: "service-02.jpg", icon: "service-icon-2.svg", name: "Doctor Home Visit" },
-        { img: "service-03.jpg", icon: "service-icon-3.svg", name: "ECG at Home" },
-        { img: "service-01.jpg", icon: "service-icon-4.svg", name: "Pharmacy Services" },
-        { img: "service-02.jpg", icon: "service-icon-5.svg", name: "Lab Services" },
-        { img: "service-03.jpg", icon: "service-icon-6.svg", name: "Rehabilitation" },
+        { img: "service-01.jpg", icon: "service-icon-1.svg", name: "Nursing Home Care", desc: "Expert nursing care from qualified professionals in the comfort of your home." },
+        { img: "service-02.jpg", icon: "service-icon-2.svg", name: "Doctor Home Visit", desc: "Get diagnosed and treated by vetted doctors without the hassle of visiting a clinic." },
+        { img: "service-03.jpg", icon: "service-icon-3.svg", name: "ECG at Home", desc: "Certified technicians perform safe and precise ECG tests with instant digital reports." },
+        { img: "service-01.jpg", icon: "service-icon-4.svg", name: "Pharmacy Services", desc: "Order your medicines online and get them delivered to your doorstep quickly." },
+        { img: "service-02.jpg", icon: "service-icon-5.svg", name: "Lab Services", desc: "Hassle-free sample collection from your home for a wide range of diagnostic tests." },
+        { img: "service-03.jpg", icon: "service-icon-6.svg", name: "Rehabilitation", desc: "Customized physiotherapy and rehabilitation programs to help you recover faster." },
     ];
 
     const faqs = [
-        { id: "One", q: "What are the required in a portfolio?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
-        { id: "Two", q: "What is the research-based assessment?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
-        { id: "Three", q: "What are the required in a portfolio?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
-        { id: "Four", q: "How to send money online?", a: "Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat Pellentesque commodo lacus at sodales sodales. Quisque. placerat. In iaculis arcu eros, eget tempus orci facilisis id." },
+        { id: "One", q: "How do I book an appointment?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
+        { id: "Two", q: "How quickly can home care start?", a: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
+        { id: "Three", q: "What should I bring for my first visit?", a: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
+        { id: "Four", q: "Can I consult a specialist online?", a: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
     ];
 
     const [openFaq, setOpenFaq] = useState("One");
@@ -37,118 +37,134 @@ export default function ServicePage() {
                         { label: "Home", href: "/" },
                         { label: "Service" },
                     ]}
+                    bgImage="https://medikold.com/wp-content/uploads/2024/03/imgpsh_fullsize_anim.jpg"
                 />
 
-                {/* Service area start */}
-                <section className="bg-[#191919] py-28 md:py-[120px]">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                {/* Service area */}
+                <section className="bg-gray-50 py-24 md:py-32">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="mk-service-grid mb-16">
                             {services.map((s, i) => (
-                                <div className="group bg-white rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2" key={i}>
-                                    <div className="relative overflow-hidden aspect-[4/3]">
-                                        <Link href="/service-details">
-                                            <img src={`/assets/imgs/service/${s.img}`} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                <article className="mk-service-card" key={i}>
+                                    <Link href="/service-details" className="mk-service-media">
+                                        <img src={s.img} alt={s.name} />
+                                        <h4 className="mk-service-title">{s.name}</h4>
+                                    </Link>
+                                    <div className="mk-service-body">
+                                        <p className="mk-service-copy">{s.desc}</p>
+                                        <Link href="/service-details" className="mk-service-cta">
+                                            Request this service
+                                            <i className="fa-regular fa-arrow-right"></i>
                                         </Link>
                                     </div>
-                                    <div className="p-8 relative">
-                                        <div className="absolute -top-10 right-8 w-20 h-20 bg-theme-secondary text-white rounded-xl rotate-45 flex items-center justify-center group-hover:bg-theme-primary transition-colors duration-300 shadow-lg">
-                                            <div className="-rotate-45">
-                                                <img src={`/assets/imgs/service/${s.icon}`} alt="" className="w-10 invert" />
-                                            </div>
-                                        </div>
-                                        <h4 className="text-2xl font-bold mb-4 capitalize pr-16"><Link href="/service-details" className="hover:text-theme-primary transition-colors">{s.name}</Link></h4>
-                                        <p className="text-text-body mb-6 pb-6 border-b border-gray-200">Medical services required on the spot e.g. for medical</p>
-                                        <Link href="/service-details" className="inline-flex items-center text-theme-primary font-bold hover:text-theme-secondary transition-colors">
-                                            Read More <i className="fa-regular fa-angle-right ml-2"></i>
-                                        </Link>
-                                    </div>
-                                </div>
+                                </article>
                             ))}
                         </div>
                         <div className="text-center">
                             <Link href="/service-details" className="fill-btn">
                                 <span className="fill-btn-inner">
-                                    <span className="fill-btn-normal">View More<i className="fa-regular fa-angle-right ml-2"></i></span>
-                                    <span className="fill-btn-hover">View More<i className="fa-regular fa-angle-right ml-2"></i></span>
+                                    <span className="fill-btn-normal">View More <i className="fa-regular fa-angle-right ml-1"></i></span>
+                                    <span className="fill-btn-hover">View More <i className="fa-regular fa-angle-right ml-1"></i></span>
                                 </span>
                             </Link>
                         </div>
                     </div>
                 </section>
-                {/* Service area end */}
 
-                {/* Intro area start */}
-                <div className="relative py-28 md:py-[120px] bg-theme-primary/10 overflow-hidden">
-                    <div className="absolute inset-0 bg-cover bg-center z-[-1]" style={{ backgroundImage: "url('/assets/imgs/bg/intro-bg.png')" }}></div>
-                    <div className="container mx-auto px-4 max-w-[1620px]">
+                {/* Intro / CTA area */}
+                <div className="relative py-28 md:py-32 overflow-hidden">
+                    <div
+                        className="absolute inset-0 bg-cover bg-center z-0"
+                        style={{ backgroundImage: "url('/assets/imgs/bg/intro-bg.png')" }}
+                    />
+                    <div className="absolute inset-0 bg-theme-primary/70 z-0" />
+                    <div className="container mx-auto px-4 max-w-7xl relative z-10">
                         <div className="flex justify-center">
-                            <div className="lg:w-10/12 xl:w-8/12 text-center">
-                                <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-12">Take charge of your health today &amp; schedule a consultation</h2>
-                                <Link href="/appointment" className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white">
+                            <div className="lg:w-10/12 xl:w-7/12 text-center">
+                                <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-white leading-tight mb-10">
+                                    Get healthcare at home in Jodhpur with one trusted platform
+                                </h2>
+                                <Link
+                                    href="/appointment"
+                                    className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
+                                >
                                     <span className="fill-btn-inner">
-                                        <span className="fill-btn-normal">book appointment<i className="fa-regular fa-angle-right ml-2"></i></span>
-                                        <span className="fill-btn-hover">book appointment<i className="fa-regular fa-angle-right ml-2"></i></span>
+                                        <span className="fill-btn-normal">Book Appointment <i className="fa-regular fa-angle-right ml-1"></i></span>
+                                        <span className="fill-btn-hover">Book Appointment <i className="fa-regular fa-angle-right ml-1"></i></span>
                                     </span>
                                 </Link>
                             </div>
                         </div>
                     </div>
                 </div>
-                {/* Intro area end */}
 
-                {/* FAQ area start */}
-                <section className="py-28 md:py-[120px]">
-                    <div className="container mx-auto px-4 max-w-[1620px]">
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-                            <div className="lg:col-span-5 xl:col-span-5">
-                                <div className="sticky top-32">
-                                    <span className="text-theme-primary font-bold uppercase tracking-[1px] text-sm mb-3 block">Read Faq</span>
-                                    <h2 className="text-common-heading text-4xl md:text-5xl font-bold leading-tight mb-6">There are many common questions here!</h2>
-                                    <p className="text-lg text-text-body mb-10 leading-relaxed">Lorem ipsum dolor sit amet consectetur adipisci elit Ut massa mi. Aliquam in hendrerit.</p>
-                                    <Link href="/contact" className="fill-btn">
-                                        <span className="fill-btn-inner">
-                                            <span className="fill-btn-normal">Contact Now<i className="fa-regular fa-angle-right ml-2"></i></span>
-                                            <span className="fill-btn-hover">Contact Now<i className="fa-regular fa-angle-right ml-2"></i></span>
-                                        </span>
-                                    </Link>
+                {/* FAQ area */}
+                {/* FAQ area */}
+                <section className="py-24 md:py-32 bg-white">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 lg:items-start">
+
+                            {/* Sticky sidebar */}
+                            <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-32">
+                                <div className="mk-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-primary/10 text-theme-primary mb-5">
+                                    <i className="fa-solid fa-circle-question text-xs"></i>
+                                    <span>FAQs</span>
                                 </div>
+                                <h2 className="mk-font-display text-4xl md:text-5xl lg:text-[56px] text-gray-900 leading-tight mb-5">
+                                    Common Questions &amp; Answers
+                                </h2>
+                                <p className="mk-font-ui text-xl text-gray-500 mb-8 leading-relaxed">
+                                    Find answers to frequently asked questions about our medical services, appointments, and billing.
+                                </p>
+                                <Link
+                                    href="/contact"
+                                    className="mk-font-ui inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-theme-primary text-white text-lg font-semibold hover:bg-theme-secondary transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                                >
+                                    Contact Support
+                                    <i className="fa-regular fa-arrow-right text-xs"></i>
+                                </Link>
                             </div>
-                            
-                            <div className="lg:col-span-7 xl:col-span-7">
+
+                            {/* Accordion */}
+                            <div className="lg:col-span-7 xl:col-span-8">
                                 <div className="space-y-4">
-                                    {faqs.map((item) => {
+                                    {faqs.map((item, index) => {
                                         const isOpen = openFaq === item.id;
                                         return (
-                                            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden" key={item.id}>
+                                            <div
+                                                key={item.id}
+                                                className={`rounded-2xl border transition-all duration-300 ${isOpen
+                                                    ? "border-theme-primary/25 shadow-lg"
+                                                    : "border-gray-100 shadow-sm hover:border-gray-200 hover:shadow-md"
+                                                    }`}
+                                            >
                                                 <button
-                                                    className="w-full text-left px-6 py-5 md:px-8 md:py-6 flex justify-between items-center group transition-colors"
-                                                    onClick={() => toggleFaq(item.id)}
                                                     type="button"
+                                                    onClick={() => toggleFaq(item.id)}
+                                                    className="w-full text-left px-6 py-5 md:px-8 md:py-6 flex justify-between items-center gap-4 group"
                                                 >
-                                                    <span className={`text-xl font-bold transition-colors ${isOpen ? "text-theme-primary" : "text-common-heading group-hover:text-theme-primary"}`}>
-                                                        {item.q}
+                                                    <span className={`mk-font-ui text-xl md:text-2xl font-bold leading-snug transition-colors duration-200 ${isOpen ? "text-theme-primary" : "text-gray-900 group-hover:text-theme-primary"}`}>
+                                                        {index + 1}. {item.q}
                                                     </span>
-                                                    <span className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all flex-shrink-0 ml-4 ${isOpen ? "border-theme-primary text-theme-primary" : "border-gray-200 text-gray-400 group-hover:border-theme-primary group-hover:text-theme-primary"}`}>
-                                                        <i className={`fa-regular ${isOpen ? "fa-minus" : "fa-plus"}`}></i>
+                                                    <span className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${isOpen ? "bg-theme-primary text-white" : "bg-gray-100 text-gray-400 group-hover:bg-theme-primary/10 group-hover:text-theme-primary"}`}>
+                                                        <i className={`fa-regular ${isOpen ? "fa-minus" : "fa-plus"} text-sm`}></i>
                                                     </span>
                                                 </button>
-                                                
-                                                <div 
-                                                    className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}
-                                                >
-                                                    <div className="px-6 pb-6 md:px-8 md:pb-8 pt-0 text-text-body leading-relaxed border-t border-gray-50 mt-2">
-                                                        <p className="m-0 pt-4">{item.a}</p>
-                                                    </div>
+
+                                                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}>
+                                                    <p className="mk-font-ui px-6 pb-6 md:px-8 md:pb-7 text-gray-500 leading-relaxed text-xl">
+                                                        {item.a}
+                                                    </p>
                                                 </div>
                                             </div>
                                         );
                                     })}
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </section>
-                {/* FAQ area end */}
 
                 <Newsletter />
             </main>

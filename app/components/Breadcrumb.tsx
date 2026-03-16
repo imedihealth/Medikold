@@ -11,20 +11,23 @@ interface BreadcrumbItem {
 interface BreadcrumbProps {
     title: string;
     items: BreadcrumbItem[];
+    bgImage?: string;
 }
 
-export default function Breadcrumb({ title, items }: BreadcrumbProps) {
-    const bgStatus = useBgImageLoader("/assets/imgs/bg/breadcrumb-bg.jpg");
+export default function Breadcrumb({ title, items, bgImage }: BreadcrumbProps) {
+    const defaultBg = "/assets/imgs/bg/breadcrumb-bg.jpg";
+    const src = bgImage || defaultBg;
+    const bgStatus = useBgImageLoader(src);
     const bgClass =
         bgStatus === "loaded" ? "breadcrumb-bg-loaded" : bgStatus === "error" ? "" : "hero-bg-loading";
 
     return (
-        <div className="relative z-10 bg-theme-primary py-64 mt-12 overflow-hidden">
+        <div className="relative z-10 bg-theme-primary py-64 overflow-hidden">
             <div
                 className={`absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat opacity-[0.2] ${bgClass}`}
-                style={{ backgroundImage: "url('/assets/imgs/bg/breadcrumb-bg.jpg')" }}
+                style={{ backgroundImage: `url('${src}')` }}
             ></div>
-            <div className="container mx-auto px-4 max-w-[1620px]">
+            <div className="container mx-auto px-4 max-w-7xl">
                 <div className="flex justify-center">
                     <div className="w-full text-center">
                         <h2 className="text-white text-5xl font-bold mb-4">{title}</h2>

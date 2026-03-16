@@ -13,6 +13,7 @@ export default function ProductDetailsPage() {
                         { label: "Product", href: "/product" },
                         { label: "Product Details" },
                     ]}
+                    bgImage="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=1920&auto=format&fit=crop"
                 />
 
                 {/* Product details area start */}
@@ -47,7 +48,7 @@ export default function ProductDetailsPage() {
                                         <span className="price">$129.99</span>
                                         <span className="old-price">$159.99</span>
                                     </div>
-                                    <p className="mb-25">Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Ideal for medical professionals requiring precision audio quality.</p>
+                                    <p className="mb-25">Engineered for comfort and precise performance, this medical device ensures high-fidelity readings while maintaining exceptional durability for daily clinical use. Ideal for medical professionals requiring precision audio quality.</p>
 
                                     <div className="product-quantity d-flex align-items-center gap-3 mb-25">
                                         <div className="quantity-wrapper d-flex align-items-center">

@@ -15,13 +15,13 @@ const carouselImages = [
 
 const infoItems = [
   {
-    title: "More Experience",
-    desc: "Decades of combined medical expertise delivered right to your doorstep — trusted care when you need it most.",
+    title: "Qualified & Vetted Staff",
+    desc: "Every nurse, caregiver and pharmacist on our platform is fully registered, background-checked, and trained for home care — so you can trust who walks through your door.",
     accent: "#4B55FB",
   },
   {
-    title: "Innovation Impact",
-    desc: "From ECG at home to real-time diagnostics, we bring the latest medical technology to every Jodhpur family.",
+    title: "Technology-Powered Care",
+    desc: "From ECG at home to real-time medicine tracking, Medikold uses modern tools to bring clinical-grade service to every Jodhpur household.",
     accent: "#FF6B54",
   },
 ];
@@ -396,13 +396,13 @@ export default function AboutSection() {
             </div>
 
             <h2 className="mka-title">
-              Best healthcare,
-              <br /><em>right at</em>
-              <br />your door
+              Jodhpur's home
+              <br /><em>healthcare</em>
+              <br />partner
             </h2>
 
             <p className="mka-body">
-              Medikold was founded to make quality medical care accessible to every family in Jodhpur — no waiting rooms, no travel stress. From nursing to diagnostics, we're at your door in minutes.
+              At Medikold, health is priceless. We bring the healing touch to your home with nursing, doctor consultation, ECG, injections, and pharmacy support, so care reaches you where you are in Jodhpur.
             </p>
 
             <div className="mka-features">
@@ -430,7 +430,7 @@ export default function AboutSection() {
               </Link>
               <div className="mka-phone">
                 <div className="mka-phone-ring">📞</div>
-                <a href="tel:+911234567890">+91 123 456 7890</a>
+                <a href="tel:+919116146665">+91 91161 46665</a>
               </div>
             </div>
           </motion.div>

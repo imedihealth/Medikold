@@ -10,7 +10,7 @@ const serviceItems = [
     desc: "Professional nursing care, delivered in your home.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
       </svg>
     ),
     color: "#E11D48",
@@ -22,7 +22,7 @@ const serviceItems = [
     desc: "Medicines & wellness delivered in 60 mins.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="2" width="18" height="20" rx="2" ry="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="12" y1="6" x2="12" y2="14"/>
+        <rect x="3" y="2" width="18" height="20" rx="2" ry="2" /><line x1="8" y1="10" x2="16" y2="10" /><line x1="12" y1="6" x2="12" y2="14" />
       </svg>
     ),
     color: "#059669",
@@ -34,7 +34,7 @@ const serviceItems = [
     desc: "Rent or buy premium diagnostic equipment.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
       </svg>
     ),
     color: "#4B55FB",
@@ -61,22 +61,29 @@ export function ModernNavbar() {
         className="fixed top-0 left-0 w-full z-[100] transition-all duration-500"
         style={{ paddingTop: scrolled ? "12px" : "24px", paddingBottom: scrolled ? "0" : "0" }}
       >
-        <div className="mx-auto max-w-[1380px] px-5">
+        <div className="mx-auto max-w-[1380px] px-5 rounded-[18px]">
           <motion.div
             initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex items-center justify-between rounded-2xl px-6 py-3 transition-all duration-500"
+            className="relative flex items-center justify-between rounded-[18px] px-6 py-3 transition-all duration-500 overflow-visible"
             style={{
-              background: scrolled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.6)",
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
-              border: "1px solid rgba(255,255,255,0.5)",
               boxShadow: scrolled
                 ? "0 8px 40px rgba(0,0,0,0.10), 0 1px 0 rgba(255,255,255,0.8) inset"
                 : "0 4px 24px rgba(0,0,0,0.04)",
             }}
           >
+            {/* Absolute background perfectly sized to avoid Chromium rendering bugs */}
+            <div
+              className="absolute inset-0 z-[-1] transition-colors duration-500 rounded-[18px]"
+              style={{
+                background: scrolled ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.6)",
+                backdropFilter: "blur(24px)",
+                WebkitBackdropFilter: "blur(24px)",
+                border: "1px solid rgba(255,255,255,0.5)",
+              }}
+            />
+
             {/* ── LOGO ── */}
            <Link href="/" className="flex items-center gap-2 md:gap-4 group flex-shrink-0">
   {/* Logo Image Container */}
@@ -103,7 +110,9 @@ export function ModernNavbar() {
                 onMouseLeave={() => setIsServicesOpen(false)}
               >
                 <button
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-semibold transition-all duration-200"
+                  type="button"
+                  onClick={() => setIsServicesOpen((open) => !open)}
+                  className="mk-font-ui flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-semibold transition-all duration-200"
                   style={{
                     color: isServicesOpen ? "#4B55FB" : "#475569",
                     background: isServicesOpen ? "#EEF2FF" : "transparent",
@@ -116,7 +125,7 @@ export function ModernNavbar() {
                     width="14" height="14" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                   >
-                    <path d="M19 9l-7 7-7-7"/>
+                    <path d="M19 9l-7 7-7-7" />
                   </motion.svg>
                 </button>
 
@@ -143,6 +152,7 @@ export function ModernNavbar() {
                             href={item.href}
                             onMouseEnter={() => setActiveItem(item.title)}
                             onMouseLeave={() => setActiveItem(null)}
+                            onClick={() => setIsServicesOpen(false)}
                             className="group flex items-start gap-4 p-3 rounded-xl cursor-pointer transition-all duration-200"
                             style={{
                               background: activeItem === item.title ? "#F8FAFC" : "transparent",
@@ -156,7 +166,7 @@ export function ModernNavbar() {
                             </div>
                             <div className="pt-0.5">
                               <p
-                                className="text-[14px] leading-tight transition-colors duration-150"
+                                className="mk-font-ui text-[14px] leading-tight transition-colors duration-150"
                                 style={{
                                   fontWeight: 700,
                                   color: activeItem === item.title ? item.color : "#0F172A",
@@ -164,7 +174,7 @@ export function ModernNavbar() {
                               >
                                 {item.title}
                               </p>
-                              <p className="text-[13px] text-slate-500 leading-snug mt-1">{item.desc}</p>
+                              <p className="mk-font-ui text-[13px] text-slate-500 leading-snug mt-1">{item.desc}</p>
                             </div>
                           </Link>
                         ))}
@@ -172,16 +182,17 @@ export function ModernNavbar() {
 
                       {/* Footer strip */}
                       <div className="mt-3 pt-3 border-t border-slate-50 flex items-center justify-between gap-4 px-2">
-                        <p className="text-[12px] text-slate-400 leading-snug">
+                        <p className="mk-font-ui text-[12px] text-slate-400 leading-snug">
                           Comprehensive medical services delivered to your door.
                         </p>
                         <Link
-                          href="/#services"
-                          className="flex-shrink-0 text-[12px] font-bold text-[#4B55FB] flex items-center gap-1 hover:gap-2 transition-all"
+                          href="/service"
+                          onClick={() => setIsServicesOpen(false)}
+                          className="mk-font-ui flex-shrink-0 text-[12px] font-bold text-[#4B55FB] flex items-center gap-1 hover:gap-2 transition-all"
                         >
                           View all
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                            <path d="M5 12h14M12 5l7 7-7 7" />
                           </svg>
                         </Link>
                       </div>
@@ -197,7 +208,7 @@ export function ModernNavbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="px-4 py-2 rounded-xl text-[14px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200"
+                  className="mk-font-ui px-4 py-2 rounded-xl text-[14px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all duration-200"
                 >
                   {item.label}
                 </Link>
@@ -221,7 +232,7 @@ export function ModernNavbar() {
              
               <Link
                 href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
-                className="relative inline-flex items-center gap-2 text-white text-[14px] font-bold px-6 py-2.5 rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95"
+                className="mk-font-ui relative inline-flex items-center gap-2 text-white text-[14px] font-bold px-6 py-2.5 rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95"
                 style={{
                   background: "linear-gradient(135deg, #4B55FB 0%, #7C3AED 100%)",
                   boxShadow: "0 4px 16px rgba(75,85,251,0.35)",
@@ -229,7 +240,7 @@ export function ModernNavbar() {
               >
                 <span>Contact</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                  <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
             </div>
@@ -271,7 +282,7 @@ export function ModernNavbar() {
                 boxShadow: "0 16px 48px rgba(0,0,0,0.1)",
               }}
             >
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Services</p>
+              <p className="mk-font-ui text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Services</p>
               {serviceItems.map((item) => (
                 <Link
                   key={item.title}
@@ -285,7 +296,7 @@ export function ModernNavbar() {
                   >
                     {item.icon}
                   </div>
-                  <span className="text-[14px] font-semibold text-slate-800">{item.title}</span>
+                  <span className="mk-font-ui text-[14px] font-semibold text-slate-800">{item.title}</span>
                 </Link>
               ))}
               <div className="my-2 border-t border-slate-100" />
@@ -296,7 +307,7 @@ export function ModernNavbar() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+                  className="mk-font-ui px-3 py-2.5 rounded-xl text-[14px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
                   onClick={() => setMobileOpen(false)}
                 >
                   {item.label}
@@ -316,7 +327,7 @@ export function ModernNavbar() {
                 </Link>
                 <Link
                   href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
-                  className="text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"
+                  className="mk-font-ui text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"
                   style={{ background: "linear-gradient(135deg,#4B55FB,#7C3AED)", boxShadow: "0 4px 16px rgba(75,85,251,0.3)" }}
                   onClick={() => setMobileOpen(false)}
                 >

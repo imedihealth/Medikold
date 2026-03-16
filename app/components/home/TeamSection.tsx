@@ -5,31 +5,31 @@ import Link from "next/link";
 
 const members = [
   {
-    img: "/assets/imgs/team/team-01.jpg",
-    name: "Keith Griffin",
-    role: "Cardiologist",
+    img: "https://medikold.com/wp-content/uploads/2023/03/Home-Nursing-care-in-Jodhpur-300x200.jpg",
+    name: "Anita Sharma",
+    role: "Home Nursing Lead",
     accent: "#4B55FB",
     tagBg: "#ECEEFF",
     tagColor: "#4B55FB",
-    socials: { fb: "#", tw: "#", li: "#" },
+    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://twitter.com/@medikold", li: "#" },
   },
   {
-    img: "/assets/imgs/team/team-02.jpg",
-    name: "Marie Martinez",
-    role: "General Physician",
+    img: "https://medikold.com/wp-content/uploads/2023/06/20230608112748_fpdl.in_cheerful-asian-female-doctor-visiting-senior-caucasian-male-patient-home_1098-20652_normal-300x200.jpg",
+    name: "Rohit Singh",
+    role: "Clinical Care Coordinator",
     accent: "#FF6B54",
     tagBg: "#FFEBE7",
     tagColor: "#C94B35",
-    socials: { fb: "#", tw: "#", li: "#" },
+    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://twitter.com/@medikold", li: "#" },
   },
   {
-    img: "/assets/imgs/team/team-01.jpg",
-    name: "Arjun Mehta",
-    role: "Pediatric Specialist",
+    img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-2-1-300x200.jpg",
+    name: "Neha Vyas",
+    role: "Patient Support Specialist",
     accent: "#16a34a",
     tagBg: "#DCFCE7",
     tagColor: "#16a34a",
-    socials: { fb: "#", tw: "#", li: "#" },
+    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://twitter.com/@medikold", li: "#" },
   },
 ];
 
@@ -241,29 +241,29 @@ export default function TeamSection() {
               </div>
               <h2 className="mktm-title">
                 Meet our
-                <br /><em>expert</em>
-                <br />doctors
+                <br /><em>home care</em>
+                <br />specialists
               </h2>
               <p className="mktm-desc">
-                Experienced, compassionate medical professionals — dedicated to your care, right at your home in Jodhpur.
+                Registered, trained, and deeply compassionate — our medical professionals bring hospital-quality care to your home across Jodhpur.
               </p>
               <Link href="/contact" className="mktm-btn">
                 Contact Us →
               </Link>
               <div className="mktm-stats">
                 <div className="mktm-stat">
-                  <p className="mktm-stat-val">12+</p>
-                  <p className="mktm-stat-label">Specialists</p>
+                  <p className="mktm-stat-val">50+</p>
+                  <p className="mktm-stat-label">Care Staff</p>
                 </div>
                 <div style={{ width: "1px", background: "#EEEEF5", margin: "0 4px" }} />
                 <div className="mktm-stat">
-                  <p className="mktm-stat-val">8 yrs</p>
+                  <p className="mktm-stat-val">10 yrs</p>
                   <p className="mktm-stat-label">Avg. Experience</p>
                 </div>
                 <div style={{ width: "1px", background: "#EEEEF5", margin: "0 4px" }} />
                 <div className="mktm-stat">
-                  <p className="mktm-stat-val">4.9★</p>
-                  <p className="mktm-stat-label">Avg. Rating</p>
+                  <p className="mktm-stat-val">24/7</p>
+                  <p className="mktm-stat-label">Availability</p>
                 </div>
               </div>
             </motion.div>

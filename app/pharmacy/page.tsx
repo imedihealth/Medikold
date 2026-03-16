@@ -20,7 +20,7 @@ const drugTypes = [
   { icon: "🧒", title: "Paediatric", examples: "Paediatric syrups, sachets, suspensions, drops", rx: false },
 ];
 
-const WHATSAPP = "919876543210";
+const WHATSAPP = "919116146665";
 
 export default function PharmacyPage() {
   const [form, setForm] = useState({

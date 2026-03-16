@@ -3,7 +3,7 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 function initPlugins() {
   const jq = (window as any).jQuery;
@@ -141,42 +141,76 @@ function initPlugins() {
 
 export default function Scripts() {
   const pathname = usePathname();
+  const [loadedAssets, setLoadedAssets] = useState<Record<string, boolean>>({});
+
+  const pluginScripts = useMemo(
+    () => [
+      "/assets/js/meanmenu.min.js",
+      "/assets/js/waypoints.min.js",
+      "/assets/js/bootstrap.bundle.min.js",
+      "/assets/js/swiper.min.js",
+      "/assets/js/slick.min.js",
+      "/assets/js/magnific-popup.min.js",
+      "/assets/js/counterup.js",
+      "/assets/js/wow.js",
+      "/assets/js/ajax-form.js",
+      "/assets/js/beforeafter.jquery-1.0.0.min.js",
+    ],
+    []
+  );
+
+  const pluginsReady = pluginScripts.every((src) => loadedAssets[src]);
+
+  const markLoaded = (src: string) => {
+    setLoadedAssets((prev) => {
+      if (prev[src]) {
+        return prev;
+      }
+      return { ...prev, [src]: true };
+    });
+  };
 
   useEffect(() => {
+    if (!pluginsReady) {
+      return;
+    }
+
     const timer = setTimeout(() => {
       initPlugins();
     }, 140);
 
     return () => clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, pluginsReady]);
 
   return (
     <>
       <Script src="/assets/js/jquery-3.6.0.min.js" strategy="beforeInteractive" />
-      <Script src="/assets/js/meanmenu.min.js" strategy="afterInteractive" />
-      <Script src="/assets/js/waypoints.min.js" strategy="afterInteractive" />
-      <Script src="/assets/js/bootstrap.bundle.min.js" strategy="afterInteractive" />
-      <Script src="/assets/js/swiper.min.js" strategy="afterInteractive" />
-      <Script src="/assets/js/slick.min.js" strategy="afterInteractive" />
-      <Script src="/assets/js/magnific-popup.min.js" strategy="afterInteractive" />
-      <Script src="/assets/js/counterup.js" strategy="afterInteractive" />
-      <Script src="/assets/js/wow.js" strategy="afterInteractive" />
-      <Script src="/assets/js/ajax-form.js" strategy="afterInteractive" />
-      <Script src="/assets/js/beforeafter.jquery-1.0.0.min.js" strategy="afterInteractive" />
-      <Script
-        src="/assets/js/main.js"
-        strategy="afterInteractive"
-        onLoad={() => {
-          const jq = (window as any).jQuery;
-          if (!jq) {
-            return;
-          }
+      {pluginScripts.map((src) => (
+        <Script
+          key={src}
+          src={src}
+          strategy="lazyOnload"
+          onLoad={() => {
+            markLoaded(src);
+          }}
+        />
+      ))}
+      {pluginsReady ? (
+        <Script
+          src="/assets/js/main.js"
+          strategy="lazyOnload"
+          onLoad={() => {
+            const jq = (window as any).jQuery;
+            if (!jq) {
+              return;
+            }
 
-          setTimeout(() => {
-            jq("#preloader").fadeOut(350);
-          }, 180);
-        }}
-      />
+            setTimeout(() => {
+              jq("#preloader").fadeOut(350);
+            }, 180);
+          }}
+        />
+      ) : null}
     </>
   );
 }
