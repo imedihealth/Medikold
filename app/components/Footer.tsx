@@ -132,7 +132,7 @@ export default function Footer() {
           border-color: #4B55FB;
         }
         .mkf-img-strip-item img {
-          width: 100%; height: 100%; object-fit: cover; display: block;
+          width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
         }
 
         /* ── COL 2 & 3: nav links ── */
@@ -282,7 +282,7 @@ export default function Footer() {
                   </span>
                 </Link>
                 <p className="mkf-brand-desc">
-                  Jodhpur's trusted home healthcare platform — nursing, diagnostics, and doctor visits delivered to your door in minutes.
+                  Medikold brings complete healthcare to your living room. We connect you with top-tier nursing, fast diagnostics, and expert doctor visits through our trusted partner network.
                 </p>
 
                 {/* Hours */}

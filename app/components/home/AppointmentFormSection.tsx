@@ -296,13 +296,13 @@ export default function AppointmentFormSection() {
             >
               <div className="mka2-eyebrow">
                 <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4B55FB", display: "inline-block" }} />
-                Book Appointment
+                Fast & Secure Booking
               </div>
               <h2 className="mka2-title">
-                Get care,<br /><em>right now</em>
+                Get Doorstep Healthcare,<br /><em>right now</em>
               </h2>
               <p className="mka2-subtitle">
-                Fill in the form and a Medikold specialist will be at your door — usually within 15 minutes.
+                Fill in the form to experience fast booking, private & secure service, and complete healthcare right at your door.
               </p>
 
               <div className="mka2-card">
@@ -373,20 +373,7 @@ export default function AppointmentFormSection() {
                           <option>Nursing Home Care</option>
                           <option>Doctor Home Visit</option>
                           <option>ECG at Home</option>
-                          <option>Pediatric Services</option>
                           <option>Pharmacy</option>
-                        </select>
-                      </div>
-                      <div className="mka2-select-wrap">
-                        <select
-                          className="mka2-field"
-                          value={form.doctor}
-                          onChange={set("doctor")}
-                        >
-                          <option value="">Choose Doctor</option>
-                          <option>Dr. Keith Griffin</option>
-                          <option>Dr. Marie Martinez</option>
-                          <option>Dr. Arjun Mehta</option>
                         </select>
                       </div>
                       <div className="mka2-full">

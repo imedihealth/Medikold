@@ -85,23 +85,13 @@ export default function ContactPage() {
                                             <div>
                                                 <input type="date" className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 text-text-body" />
                                             </div>
-                                            <div className="relative">
+                                            <div className="md:col-span-2 relative">
                                                 <select className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 text-text-body appearance-none">
-                                                    <option value="0">Pediatric Clinic</option>
-                                                    <option value="2">Diagnosis Clinic</option>
-                                                    <option value="3">Cardiac Clinic</option>
-                                                    <option value="1">Medical Pharmacy</option>
-                                                    <option value="1">Rehabilitation Therapy</option>
-                                                    <option value="1">Laryngological Clinic</option>
-                                                </select>
-                                            </div>
-                                            <div className="relative">
-                                                <select className="w-full h-[60px] px-6 rounded-xl border border-gray-200 outline-none focus:border-theme-primary bg-bg-1 text-text-body appearance-none">
-                                                    <option value="0">Choose Doctor</option>
-                                                    <option value="2">Dr. Jalen Kothenbeutel</option>
-                                                    <option value="3">Dr. Jade Dayal</option>
-                                                    <option value="1">Dr. Zander Nishida</option>
-                                                    <option value="1">Dr. Mattie Tellers</option>
+                                                    <option value="">Select Service</option>
+                                                    <option value="Nursing Home Care">Nursing Home Care</option>
+                                                    <option value="Doctor Home Visit">Doctor Home Visit</option>
+                                                    <option value="ECG at Home">ECG at Home</option>
+                                                    <option value="Pharmacy">Pharmacy</option>
                                                 </select>
                                             </div>
                                             <div className="md:col-span-2">

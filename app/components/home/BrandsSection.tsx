@@ -23,7 +23,7 @@ const brands = [
     bg: "#f0faf5",
   },
   {
-    name: "MA Aesthetics",
+    name: "EMA Asthetics",
     logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg",
     desc: "Medical Aesthetics",
     bg: "#fdf0f6",

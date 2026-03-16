@@ -2,352 +2,244 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 
 const fadeUp = (delay = 0) => ({
-  initial: { y: 28, opacity: 0 },
+  initial: { y: 20, opacity: 0 },
   animate: { y: 0, opacity: 1 },
-  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-});
-
-const popIn = (delay = 0) => ({
-  initial: { scale: 0.82, opacity: 0 },
-  animate: { scale: 1, opacity: 1 },
-  transition: { duration: 0.7, delay, ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number] },
-});
-
-const slideIn = (x = -60, delay = 0) => ({
-  initial: { x, opacity: 0 },
-  animate: { x: 0, opacity: 1 },
-  transition: { duration: 0.65, delay, ease: [0.34, 1.56, 0.64, 1] as [number, number, number, number] },
+  transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
 });
 
 export default function MedikoldHero() {
+  const services = [
+    { 
+      title: "Pharmacy", 
+      desc: "Genuine medicines delivered in 60 mins.", 
+      icon: "💊", 
+      img: "/Gemini_Generated_Image_5m3ys5m3ys5m3ys5.png",
+    },
+    { 
+      title: "Lab Tests", 
+      desc: "NABL certified home sample collection.", 
+      icon: "🔬", 
+      img: "https://media.istockphoto.com/id/1400640027/vector/blood-test-icon-simple-illustration-from-medical-equipment-collection-creative-blood-test.jpg?s=612x612&w=0&k=20&c=eqA1Ac-AYhBR1SmNCT0yzTPNSxBh0dwdkTDdbmVN7js=",
+    },
+    { 
+      title: "Homecare", 
+      desc: "24/7 ICU & Nursing care at your home.", 
+      icon: "🏠", 
+      img: "https://media.istockphoto.com/id/1365830421/vector/hands-holding-house-symbol-with-heart-shape-thick-line-icon-with-pointed-corners-and-edges.jpg?s=612x612&w=0&k=20&c=OcBjtznQ1DKxk07kYzVxH-UC9-QC6HtKlRU5cNGcmfM=",
+    },
+    { 
+      title: "Equipments", 
+      desc: "Oxygen & ICU beds on rent or purchase.", 
+      icon: "🩺", 
+      img: "https://img.freepik.com/premium-vector/diagnostic-equipment-cartoon-vector_670382-389736.jpg?semt=ais_hybrid&w=740&q=80",
+    },
+  ];
+
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
 
-        .mk-root { font-family: 'DM Sans', sans-serif; background: #F5F3EE; }
+        .mk-root { 
+          font-family: 'Plus Jakarta Sans', sans-serif; 
+          background: #fff; 
+          overflow-x: hidden; 
+        }
 
         .mk-hero {
           position: relative;
           width: 100%;
-          overflow: hidden;
+          min-height: 100vh;
           display: flex;
-          flex-direction: column;
           align-items: center;
-          padding: 90px 24px 72px;
+          padding: 100px 20px 60px;
         }
-        .mk-dot-grid {
+
+        /* ── MAX TRANSPARENCY BACKGROUND ── */
+        .mk-hero-bg {
+          position: absolute; inset: 0; z-index: 1;
+        }
+        .mk-hero-bg img { 
+          object-fit: cover; width: 100%; height: 100%; 
+          opacity: 0.85; /* Increased visibility of the city image */
+        }
+
+        /* Subtle overlay to ensure text is readable without hiding the photo */
+        .mk-bg-overlay {
           position: absolute; inset: 0;
-          background-image: radial-gradient(circle, #c8c5ba 1px, transparent 1px);
-          background-size: 32px 32px;
-          opacity: 0.3; pointer-events: none;
+          background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.1) 70%);
+          z-index: 2;
         }
 
-        /* Float circles — desktop only */
-        .mk-float { display: none !important; }
-
-        /* Mobile photo pair */
-        .mk-mobile-photos {
-          display: flex;
-          gap: 14px;
-          margin-bottom: 28px;
+        .mk-container {
           width: 100%;
-          max-width: 320px;
-        }
-        .mk-mobile-photo {
-          flex: 1; aspect-ratio: 1;
-          border-radius: 50%; overflow: hidden;
-          border: 4px solid white;
-          box-shadow: 0 10px 32px rgba(0,0,0,0.12);
-        }
-        .mk-mobile-photo img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* Service chips — mobile only */
-        .mk-chips {
-          display: flex; flex-wrap: wrap; gap: 8px;
-          justify-content: center; margin-top: 24px;
-        }
-        .mk-chip {
-          display: flex; align-items: center; gap: 6px;
-          background: white; border: 1px solid #EBEBF5;
-          border-radius: 100px; padding: 7px 14px;
-          font-size: 12px; font-weight: 500; color: #44445A;
+          max-width: 1280px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 48px;
+          position: relative;
+          z-index: 10;
         }
 
-        .mk-cta-row {
-          display: flex; gap: 12px;
-          justify-content: center; flex-wrap: wrap;
-        }
-        .mk-btn-primary {
-          display: inline-block; background: #4B55FB; color: white;
-          border-radius: 100px; font-weight: 600;
-          font-size: clamp(14px, 1.1vw, 16px);
-          padding: 16px 36px;
-          box-shadow: 0 8px 28px rgba(75,85,251,0.28);
-          text-decoration: none;
-          transition: transform 0.15s, box-shadow 0.15s;
-          white-space: nowrap; font-family: 'DM Sans', sans-serif;
-        }
-        .mk-btn-primary:hover { transform: scale(1.04); box-shadow: 0 12px 40px rgba(75,85,251,0.38); }
-        .mk-btn-secondary {
-          display: inline-block; background: white; color: #1A1A2E;
-          border-radius: 100px; font-weight: 600;
-          font-size: clamp(14px, 1.1vw, 16px);
-          padding: 16px 36px; border: 1.5px solid #E2E2E8;
-          text-decoration: none;
-          transition: background 0.15s, border-color 0.15s;
-          white-space: nowrap; font-family: 'DM Sans', sans-serif;
-        }
-        .mk-btn-secondary:hover { background: #F7F7FD; border-color: #C4C6F5; }
-
-        .mk-stats {
-          display: grid; grid-template-columns: repeat(2, 1fr);
-          gap: 12px; padding: 32px 20px 40px;
-          max-width: 960px; margin: 0 auto;
-        }
-        .mk-partners-row {
-          display: flex; flex-wrap: wrap;
-          justify-content: center; gap: 28px 40px; align-items: center;
+        /* ── TYPOGRAPHY ── */
+        .mk-text-content { text-align: center; }
+        
+        .mk-title {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(40px, 8vw, 80px);
+          color: #0F172A;
+          line-height: 1.1;
+          margin-bottom: 24px;
         }
 
-        .mk-wave { display: none; }
+        /* ── RESPONSIVE CARDS ── */
+        .mk-card-stack {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr); /* 2x2 Grid for Mobile */
+          gap: 16px;
+          margin: 0 auto;
+        }
 
-        /* ── DESKTOP ── */
-        @media (min-width: 900px) {
-          .mk-float { display: flex !important; }
-          .mk-mobile-photos { display: none; }
-          .mk-chips { display: none; }
-          .mk-hero { min-height: 100svh; justify-content: center; padding: 120px 24px 160px; }
-          .mk-wave { display: block; }
-          .mk-stats { grid-template-columns: repeat(4, 1fr); padding: 52px 40px 64px; }
-          .mk-partners-row { gap: 32px 60px; }
+        .mk-service-card {
+          position: relative;
+          background: #fff;
+          aspect-ratio: 1 / 1; /* Force square */
+          border-radius: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        }
+
+        .mk-service-card img {
+          width: 100%; /* Fill the whole card */
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.4s ease;
+        }
+
+        .mk-service-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+        }
+
+        .mk-service-card:hover img {
+          transform: scale(1.08); /* slight zoom on hover for the full inner image */
+        }
+
+        .mk-card-body { position: relative; z-index: 2; }
+
+        .mk-icon {
+          font-size: 24px;
+          margin-bottom: 12px;
+          display: block;
+        }
+
+        /* ── BUTTONS ── */
+        .mk-btn-main {
+          background: #4B55FB; color: #fff;
+          padding: 16px 32px; border-radius: 100px;
+          font-weight: 700; text-decoration: none;
+          display: inline-block; transition: 0.3s;
+        }
+
+        /* ── MEDIA QUERIES for RESPONSIVENESS ── */
+        @media (min-width: 768px) {
+          .mk-card-stack { 
+            grid-template-columns: repeat(2, 190px); /* Slightly larger fixed boxes */
+            margin: 0; 
+            justify-content: start;
+          } /* Tablets: Fixed Size Squares */
+          .mk-text-content { text-align: left; }
+          .mk-container { gap: 60px; }
+        }
+
+        @media (min-width: 1024px) {
+          .mk-container { grid-template-columns: 1.8fr 0.8fr; align-items: center; }
+          .mk-hero { padding: 0 40px; }
+          .mk-card-stack { margin-left: auto; justify-content: flex-end; }
         }
       `}</style>
 
       <div className="mk-root">
         <section className="mk-hero">
-          <div className="mk-dot-grid" aria-hidden />
-
-          {/* ── DESKTOP FLOATING CIRCLES ── */}
-
-          {/* Top Left Photo */}
-          <motion.div {...popIn(0)} className="mk-float" style={{
-            position: "absolute", top: "-5%", left: "-6%",
-            width: "clamp(260px, 30vw, 500px)", height: "clamp(260px, 30vw, 500px)",
-            borderRadius: "50%", overflow: "hidden",
-            boxShadow: "0 32px 80px rgba(0,0,0,0.13)",
-            zIndex: 10, border: "clamp(8px, 0.8vw, 14px) solid white",
-          }}>
-            <img src="https://etimg.etb2bimg.com/photo/90258363.cms" style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="Nursing home care" />
-          </motion.div>
-
-          {/* Top Right Photo */}
-          <motion.div {...popIn(0.1)} className="mk-float" style={{
-            position: "absolute", top: "2%", right: "-5%",
-            width: "clamp(220px, 26vw, 440px)", height: "clamp(220px, 26vw, 440px)",
-            borderRadius: "50%", overflow: "hidden",
-            boxShadow: "0 32px 80px rgba(0,0,0,0.13)",
-            zIndex: 10, border: "clamp(8px, 0.8vw, 14px) solid white",
-          }}>
-            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=1200" style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="Doctor home visit" />
-          </motion.div>
-
-          {/* Middle Left – Blue Dashboard */}
-          <motion.div {...slideIn(-80, 0.3)} className="mk-float" style={{
-            position: "absolute", top: "48%", left: "-3%",
-            width: "clamp(180px, 20vw, 340px)", height: "clamp(180px, 20vw, 340px)",
-            borderRadius: "50%", background: "#4B55FB",
-            alignItems: "center", justifyContent: "center",
-            boxShadow: "0 24px 64px rgba(75,85,251,0.30)",
-            zIndex: 20, border: "clamp(8px, 0.8vw, 14px) solid white",
-          }}>
-            <div style={{ background: "rgba(255,255,255,0.96)", borderRadius: "12px", padding: "clamp(10px, 1.2vw, 18px)", width: "70%", display: "flex", flexDirection: "column", gap: "9px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <div style={{ height: "7px", width: "40%", background: "#EEF0FF", borderRadius: "4px" }} />
-                <div style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#4B55FB", opacity: 0.15 }} />
-              </div>
-              <div style={{ height: "6px", width: "100%", background: "#4B55FB", borderRadius: "4px", opacity: 0.7 }} />
-              <div style={{ height: "6px", width: "75%", background: "#E8E9FF", borderRadius: "4px" }} />
-              <div style={{ height: "6px", width: "55%", background: "#E8E9FF", borderRadius: "4px" }} />
-              <div style={{ height: "26px", background: "#4B55FB", borderRadius: "8px", opacity: 0.85, marginTop: "2px" }} />
-            </div>
-          </motion.div>
-
-          {/* Bottom Right – Coral Alert */}
-          <motion.div {...slideIn(80, 0.4)} className="mk-float" style={{
-            position: "absolute", top: "56%", right: "-2%",
-            width: "clamp(200px, 24vw, 400px)", height: "clamp(200px, 24vw, 400px)",
-            borderRadius: "50%", background: "#FF6B54",
-            alignItems: "center", justifyContent: "center",
-            boxShadow: "0 24px 64px rgba(255,107,84,0.30)",
-            zIndex: 20, border: "clamp(8px, 0.8vw, 14px) solid white",
-          }}>
-            <div style={{ background: "white", borderRadius: "14px", padding: "clamp(12px, 1.4vw, 20px)", width: "72%", boxShadow: "0 8px 32px rgba(0,0,0,0.08)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "7px" }}>
-                <span style={{ display: "inline-block", width: "7px", height: "7px", borderRadius: "50%", background: "#FF6B54" }} />
-                <p style={{ margin: 0, fontSize: "clamp(9px, 0.6vw, 11px)", fontWeight: 700, color: "#999", letterSpacing: "0.16em", textTransform: "uppercase" }}>Home Diagnostics</p>
-              </div>
-              <h4 style={{ margin: 0, fontSize: "clamp(11px, 0.85vw, 14px)", fontWeight: 700, color: "#1A1A2E", lineHeight: 1.4 }}>
-                ECG at home & pharmacy services ready in Jodhpur.
-              </h4>
-            </div>
-          </motion.div>
-
-          {/* ── MOBILE PHOTO PAIR ── */}
-          <motion.div {...fadeUp(0)} className="mk-mobile-photos">
-            <div className="mk-mobile-photo">
-              <img src="https://etimg.etb2bimg.com/photo/90258363.cms" alt="Nursing care" />
-            </div>
-            <div className="mk-mobile-photo">
-              <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=600" alt="Doctor visit" />
-            </div>
-          </motion.div>
-
-          {/* ── CENTER CONTENT ── */}
-          <div style={{ position: "relative", zIndex: 30, textAlign: "center", maxWidth: "min(88vw, 720px)", width: "100%" }}>
-
-            {/* Eyebrow pill */}
-            <motion.div {...fadeUp(0.05)}>
-              <span style={{
-                display: "inline-flex", alignItems: "center", gap: "7px",
-                background: "#ECEEFF", color: "#4B55FB",
-                fontSize: "clamp(11px, 0.9vw, 13px)", fontWeight: 600,
-                letterSpacing: "0.05em", padding: "6px 16px",
-                borderRadius: "100px", marginBottom: "20px",
-                border: "1px solid #D4D8FF",
-              }}>
-                <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4B55FB", display: "inline-block", flexShrink: 0 }} />
-                Jodhpur's trusted home care platform
-              </span>
-            </motion.div>
-
-            {/* Headline */}
-            <motion.h1 {...fadeUp(0.12)} style={{
-              fontFamily: "'DM Serif Display', Georgia, serif",
-              fontSize: "clamp(46px, 7.5vw, 100px)",
-              color: "#111118", lineHeight: 0.92,
-              letterSpacing: "-0.02em",
-              marginBottom: "clamp(18px, 2vw, 28px)",
-              fontWeight: 400,
-            }}>
-              One point solution
-              <br />
-              <em style={{ color: "#4B55FB", fontStyle: "italic" }}>for all your</em>
-              <br />
-              medical needs
-            </motion.h1>
-
-            {/* Subtext */}
-            <motion.p {...fadeUp(0.2)} style={{
-              fontSize: "clamp(14px, 1.3vw, 18px)", color: "#6B6B7B",
-              margin: "0 auto clamp(28px, 3vw, 40px)",
-              maxWidth: "480px", lineHeight: 1.7,
-            }}>
-              Medikold brings nursing home care, doctor home visits, ECG at home &
-              pharmacy services to Jodhpur — all in one place.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div {...fadeUp(0.28)} className="mk-cta-row">
-              <Link href="/demo" className="mk-btn-primary">Request Demo</Link>
-              <Link href="/services" className="mk-btn-secondary">Explore Services</Link>
-            </motion.div>
-
-            {/* Trust bar */}
-            <motion.div {...fadeUp(0.34)} style={{
-              display: "flex", alignItems: "center",
-              justifyContent: "center", gap: "8px",
-              marginTop: "clamp(18px, 2.5vw, 32px)",
-            }}>
-              <div style={{ display: "flex" }}>
-                {["#FF6B54", "#4B55FB", "#22c55e"].map((bg, i) => (
-                  <div key={i} style={{
-                    width: "26px", height: "26px", borderRadius: "50%",
-                    background: bg, border: "2px solid #F5F3EE",
-                    marginLeft: i > 0 ? "-8px" : 0,
-                  }} />
-                ))}
-              </div>
-              <p style={{ margin: 0, fontSize: "clamp(11px, 0.9vw, 13px)", color: "#8888AA", fontWeight: 500 }}>
-                Trusted by <strong style={{ color: "#1A1A2E" }}>500+ families</strong> in Jodhpur
-              </p>
-            </motion.div>
-
-            {/* Mobile service chips */}
-            <motion.div {...fadeUp(0.4)} className="mk-chips">
-              {[
-                { label: "Nursing Home Care", color: "#4B55FB" },
-                { label: "Doctor Visits", color: "#FF6B54" },
-                { label: "ECG at Home", color: "#22c55e" },
-                { label: "Pharmacy", color: "#f59e0b" },
-              ].map(({ label, color }) => (
-                <div key={label} className="mk-chip">
-                  <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: color, flexShrink: 0 }} />
-                  {label}
-                </div>
-              ))}
-            </motion.div>
+          <div className="mk-hero-bg">
+            <Image
+              src="https://assets.cntraveller.in/photos/66c2f3a430ce5b4ddab53c12/16:9/w_1024%2Cc_limit/Jodhpur-1206811372.jpg"
+              alt="Jodhpur City"
+              fill
+              priority
+              unoptimized
+            />
           </div>
+          <div className="mk-bg-overlay" />
 
-          {/* Wave — desktop only */}
-          <div className="mk-wave" style={{ position: "absolute", bottom: 0, left: 0, width: "100%", zIndex: 40, pointerEvents: "none", lineHeight: 0 }}>
-            <svg viewBox="0 0 1200 100" preserveAspectRatio="none" style={{ width: "100%", height: "clamp(70px, 11vh, 130px)", display: "block" }}>
-              <path d="M0,100 C300,0 900,0 1200,100 L1200,100 L0,100 Z" fill="#ffffff" />
-            </svg>
+          <div className="mk-container">
+            {/* LEFT CONTENT */}
+            <div className="mk-text-content">
+              <motion.div {...fadeUp(0)}>
+                <span style={{ color: '#4B55FB', fontWeight: 800, fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                  Jodhpur's Healthcare Leader
+                </span>
+              </motion.div>
+              
+              <motion.h1 {...fadeUp(0.1)} className="mk-title">
+                Royal Care, <br />
+                <span style={{ color: '#4B55FB' }}>Right at Home.</span>
+              </motion.h1>
+
+              <motion.p {...fadeUp(0.2)} style={{ fontSize: '18px', color: '#334155', marginBottom: '32px', maxWidth: '480px', fontWeight: 500 }}>
+                Experience the convenience of professional medical services delivered to your doorstep with unmatched precision.
+              </motion.p>
+
+              <motion.div {...fadeUp(0.3)}>
+                <a 
+                  href="https://wa.me/919116146665?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." 
+                  className="mk-btn-main"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book Appointment
+                </a>
+              </motion.div>
+            </div>
+
+            {/* RIGHT CARDS */}
+            <div className="mk-card-stack">
+              {services.map((s, idx) => (
+                <motion.div
+                  key={s.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * idx }}
+                  viewport={{ once: true }}
+                  className="mk-service-card"
+                >
+                  <img 
+                    src={s.img} 
+                    alt={`${s.title} Icon`} 
+                  />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <Partners />
+        {/* PARTNERS */}
+        <section style={{ background: '#fff', padding: '40px 20px', position: 'relative', zIndex: 20 }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '40px', opacity: 0.4 }}>
+            {["BTL", "InBody", "Excobio", "Lumenis", "EMA"].map(p => (
+              <span key={p} style={{ fontWeight: 800, fontSize: '18px', color: '#64748B' }}>{p}</span>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );
 }
-
-const Partners = () => {
-  const partners = [
-    { name: "BTL", src: "https://www.btlnet.com/btl-logo.png" },
-    { name: "InBody", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
-    { name: "Excobio", src: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
-    { name: "Lumenis", src: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Lumenis_Logo.png" },
-    { name: "EMA", src: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
-  ];
-
-  return (
-    <section className="bg-white py-10 lg:py-32">
-      <div className="max-w-6xl mx-auto px-5">
-        {/* Header */}
-        <div className="flex flex-col items-center mb-16">
-          <span className="text-[11px] font-bold tracking-[0.2em] text-slate-400 uppercase mb-4">
-            Trusted Partners
-          </span>
-          <div className="h-px w-12 bg-indigo-500" />
-        </div>
-
-        {/* Logo Grid */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12 lg:gap-16 items-center"
-        >
-          {partners.map((logo) => (
-            <motion.div
-              key={logo.name}
-              whileHover={{ y: -5 }}
-              className="group flex items-center justify-center transition-all duration-500"
-            >
-              <img
-                src={logo.src}
-                alt={logo.name}
-                className="h-10 md:h-12 w-auto object-contain grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-in-out cursor-pointer"
-              />
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
-};

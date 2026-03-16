@@ -157,7 +157,7 @@ export default function ServicesSection() {
           font-size: 14px;
           color: var(--ink-muted);
           line-height: 1.75;
-          max-width: 220px;
+          max-width: 250px;
           text-align: right;
           font-weight: 300;
         }

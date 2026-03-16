@@ -45,26 +45,14 @@ export default function AppointmentPage() {
                                                     <input type="date" />
                                                 </div>
                                             </div>
-                                            <div className="col-lg-6">
+                                            <div className="col-lg-12">
                                                 <div className="contact__select mb-20">
                                                     <select>
-                                                        <option value="0">Pediatric Clinic</option>
-                                                        <option value="2">Diagnosis Clinic</option>
-                                                        <option value="3">Cardiac Clinic</option>
-                                                        <option value="1">Medical Pharmacy</option>
-                                                        <option value="1">Rehabilitation Therapy</option>
-                                                        <option value="1">Laryngological Clinic</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-6">
-                                                <div className="contact__select mb-20">
-                                                    <select>
-                                                        <option value="0">Choose Doctor</option>
-                                                        <option value="2">Dr. Jalen Kothenbeutel</option>
-                                                        <option value="3">Dr. Jade Dayal</option>
-                                                        <option value="1">Dr. Zander Nishida</option>
-                                                        <option value="1">Dr. Mattie Tellers</option>
+                                                        <option value="">Select Service</option>
+                                                        <option value="Nursing Home Care">Nursing Home Care</option>
+                                                        <option value="Doctor Home Visit">Doctor Home Visit</option>
+                                                        <option value="ECG at Home">ECG at Home</option>
+                                                        <option value="Pharmacy">Pharmacy</option>
                                                     </select>
                                                 </div>
                                             </div>

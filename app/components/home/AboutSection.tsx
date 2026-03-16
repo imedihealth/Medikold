@@ -78,7 +78,7 @@ export default function AboutSection() {
 
         .mka {
           background: #fff;
-          padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 60px);
+          padding: clamp(40px, 8vw, 140px) clamp(20px, 5vw, 60px);
           font-family: 'DM Sans', sans-serif;
         }
         .mka-wrap {

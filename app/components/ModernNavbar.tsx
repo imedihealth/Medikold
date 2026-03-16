@@ -78,18 +78,18 @@ export function ModernNavbar() {
             }}
           >
             {/* ── LOGO ── */}
-           <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
+           <Link href="/" className="flex items-center gap-2 md:gap-4 group flex-shrink-0">
   {/* Logo Image Container */}
-  <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+  <div className="relative w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
     <img 
       src="https://medikold.com/wp-content/uploads/2020/10/medikold.png" 
       alt="Medikold Logo" 
-      className="w-full h-full object-contain"
+      className="w-full h-full object-contain drop-shadow-sm"
     />
   </div>
   
   {/* Brand Name */}
-  <span className="text-[24px] font-bold tracking-tight text-[#0F172A] font-sans">
+  <span className="text-[24px] lg:text-[32px] font-extrabold tracking-tight text-[#0F172A] font-sans">
     Medi<span className="text-[#4B55FB]">kold</span>
   </span>
 </Link>
@@ -205,7 +205,19 @@ export function ModernNavbar() {
             </div>
 
             {/* ── RIGHT ACTIONS ── */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-4">
+              {/* Phone Number */}
+              <Link 
+                href="tel:+919116146665"
+                className="flex items-center gap-2 text-[#0F172A] hover:text-[#4B55FB] font-bold text-[15px] transition-colors"
+              >
+                <div className="w-8 h-8 rounded-full bg-[#EEF2FF] flex items-center justify-center text-[#4B55FB]">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                +91 91161 46665
+              </Link>
              
               <Link
                 href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
@@ -291,6 +303,17 @@ export function ModernNavbar() {
                 </Link>
               ))}
               <div className="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
+                {/* Phone Number Mobile */}
+                <Link 
+                  href="tel:+919116146665"
+                  className="flex items-center justify-center gap-2 text-[#0F172A] font-bold text-[15px] py-2 bg-[#EEF2FF] rounded-xl text-center"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B55FB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  +91-9116146665
+                </Link>
                 <Link
                   href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
                   className="text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"

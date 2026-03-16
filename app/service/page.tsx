@@ -7,12 +7,12 @@ import Link from "next/link";
 
 export default function ServicePage() {
     const services = [
-        { img: "service-01.jpg", icon: "service-icon-1.svg", name: "immediate care" },
-        { img: "service-02.jpg", icon: "service-icon-2.svg", name: "diagnostic center" },
-        { img: "service-03.jpg", icon: "service-icon-3.svg", name: "pediatric services" },
-        { img: "service-01.jpg", icon: "service-icon-4.svg", name: "immediate care" },
-        { img: "service-02.jpg", icon: "service-icon-5.svg", name: "diagnostic center" },
-        { img: "service-03.jpg", icon: "service-icon-6.svg", name: "pediatric services" },
+        { img: "service-01.jpg", icon: "service-icon-1.svg", name: "Nursing Home Care" },
+        { img: "service-02.jpg", icon: "service-icon-2.svg", name: "Doctor Home Visit" },
+        { img: "service-03.jpg", icon: "service-icon-3.svg", name: "ECG at Home" },
+        { img: "service-01.jpg", icon: "service-icon-4.svg", name: "Pharmacy Services" },
+        { img: "service-02.jpg", icon: "service-icon-5.svg", name: "Lab Services" },
+        { img: "service-03.jpg", icon: "service-icon-6.svg", name: "Rehabilitation" },
     ];
 
     const faqs = [

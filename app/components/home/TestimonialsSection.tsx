@@ -6,23 +6,23 @@ import { motion, AnimatePresence } from "framer-motion";
 const testimonials = [
   {
     img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80",
-    name: "Alexsia Jorgina",
+    name: "Aarti Desai",
     role: "Director",
     text: "Medikold completely changed how our family approaches healthcare. The doctor arrived within 12 minutes and the care was exceptional.",
     accent: "#4B55FB",
   },
   {
     img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
-    name: "Robert Wilson",
+    name: "Ravi Sharma",
     role: "Patient",
     text: "I had an ECG done at home and the report was ready in two hours. No travel, no waiting. The team was incredibly kind.",
     accent: "#FF6B54",
   },
   {
     img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
-    name: "Priya Sharma",
+    name: "Priya Patel",
     role: "Parent",
-    text: "The pediatric nurse who visited was wonderful with my daughter. Medikold makes stressful situations feel manageable.",
+    text: "The nurse who visited was wonderful with my daughter. Medikold makes stressful situations feel really manageable.",
     accent: "#16a34a",
   },
 ];
