@@ -50,10 +50,23 @@ export default function AppointmentPage() {
                                                 <div className="contact__select mb-20">
                                                     <select>
                                                         <option value="">Select Service</option>
-                                                        <option value="Nursing Home Care">Nursing Home Care</option>
-                                                        <option value="Doctor Home Visit">Doctor Home Visit</option>
-                                                        <option value="ECG at Home">ECG at Home</option>
-                                                        <option value="Pharmacy">Pharmacy</option>
+                                                        <option>Injections at home</option>
+                                                        <option>Dressing at home</option>
+                                                        <option>Post OP dressing at home</option>
+                                                        <option>Wound care</option>
+                                                        <option>Fracture care</option>
+                                                        <option>Stroke/ Paralysis care</option>
+                                                        <option>Cardiac care</option>
+                                                        <option>Cancer/ oncology care</option>
+                                                        <option>Rules tube feeding care</option>
+                                                        <option>Eye care</option>
+                                                        <option>Burn care</option>
+                                                        <option>Post transplant care</option>
+                                                        <option>Urinary catheter care, changing, new placement</option>
+                                                        <option>Post knee replacement care</option>
+                                                        <option>Colostomy care</option>
+                                                        <option>Urostomy care</option>
+                                                        <option>Diabetic care</option>
                                                     </select>
                                                 </div>
                                             </div>

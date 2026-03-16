@@ -104,9 +104,23 @@ export default function ContactPage() {
                                             <input type="tel" placeholder="Phone Number" className="w-full h-[65px] px-6 rounded-2xl border-none outline-none focus:ring-2 ring-theme-primary bg-white shadow-sm" />
                                             <select className="w-full h-[65px] px-6 rounded-2xl border-none outline-none focus:ring-2 ring-theme-primary bg-white shadow-sm text-text-body appearance-none">
                                                 <option value="">Select Service</option>
-                                                <option value="Home Care">Home Care</option>
-                                                <option value="Doctor Visit">Doctor Visit</option>
-                                                <option value="Pharmacy">Pharmacy</option>
+                                                <option>Injections at home</option>
+                                                <option>Dressing at home</option>
+                                                <option>Post OP dressing at home</option>
+                                                <option>Wound care</option>
+                                                <option>Fracture care</option>
+                                                <option>Stroke/ Paralysis care</option>
+                                                <option>Cardiac care</option>
+                                                <option>Cancer/ oncology care</option>
+                                                <option>Rules tube feeding care</option>
+                                                <option>Eye care</option>
+                                                <option>Burn care</option>
+                                                <option>Post transplant care</option>
+                                                <option>Urinary catheter care, changing, new placement</option>
+                                                <option>Post knee replacement care</option>
+                                                <option>Colostomy care</option>
+                                                <option>Urostomy care</option>
+                                                <option>Diabetic care</option>
                                             </select>
                                         </div>
                                         <textarea placeholder="How can we help you?" className="w-full h-[180px] p-6 rounded-2xl border-none outline-none focus:ring-2 ring-theme-primary bg-white shadow-sm resize-none"></textarea>

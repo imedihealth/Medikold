@@ -370,10 +370,23 @@ export default function AppointmentFormSection() {
                           onChange={set("service")}
                         >
                           <option value="">Select Service</option>
-                          <option>Nursing Home Care</option>
-                          <option>Doctor Home Visit</option>
-                          <option>ECG at Home</option>
-                          <option>Pharmacy</option>
+                          <option>Injections at home</option>
+                          <option>Dressing at home</option>
+                          <option>Post OP dressing at home</option>
+                          <option>Wound care</option>
+                          <option>Fracture care</option>
+                          <option>Stroke/ Paralysis care</option>
+                          <option>Cardiac care</option>
+                          <option>Cancer/ oncology care</option>
+                          <option>Rules tube feeding care</option>
+                          <option>Eye care</option>
+                          <option>Burn care</option>
+                          <option>Post transplant care</option>
+                          <option>Urinary catheter care, changing, new placement</option>
+                          <option>Post knee replacement care</option>
+                          <option>Colostomy care</option>
+                          <option>Urostomy care</option>
+                          <option>Diabetic care</option>
                         </select>
                       </div>
                       <div className="mka2-full">

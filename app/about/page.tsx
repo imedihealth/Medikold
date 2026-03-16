@@ -76,22 +76,22 @@ export default function AboutPage() {
                         </div>
                         <div className="mk-service-grid mb-16">
                             {[
-                                {
-                                    img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=900&auto=format&fit=crop",
-                                    title: "Immediate Care",
-                                    desc: "Fast assessment and treatment for minor injuries, fever, infection, and sudden health concerns.",
-                                },
-                                {
-                                    img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=900&auto=format&fit=crop",
-                                    title: "Diagnostic Center",
-                                    desc: "Accurate imaging and lab support with quick reporting to help your doctor make timely decisions.",
-                                },
-                                {
-                                    img: "https://images.unsplash.com/photo-1583324113626-70df0f4deaab?q=80&w=900&auto=format&fit=crop",
-                                    title: "Pediatric Services",
-                                    desc: "Compassionate care for infants and children, including preventive checks and illness management.",
-                                },
-                            ].map((s, i) => (
+    {
+        img: "https://www.testing.com/wp-content/uploads/2022/09/shutterstock_255595165-scaled-e1664308199471-722x477.jpg",
+        title: "Lab Tests",
+        desc: "Comprehensive diagnostic testing with state-of-the-art technology for accurate, fast results you can trust.",
+    },
+    {
+        img: "https://cdn.expresspharma.in/wp-content/uploads/2019/12/31171312/Policy-750x400.jpg",
+        title: "Online Pharmacy",
+        desc: "Secure prescription fulfillment and over-the-counter medicine delivered directly to your doorstep with care.",
+    },
+    {
+        img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=900&auto=format&fit=crop",
+        title: "Home Care",
+        desc: "Professional nursing and medical assistance provided in the comfort and privacy of your own home.",
+    },
+].map((s, i) => (
                                 <article className="mk-service-card" key={i}>
                                     <Link href="/service-details" className="mk-service-media">
                                         <img src={s.img} alt={s.title} />
@@ -109,10 +109,7 @@ export default function AboutPage() {
                         </div>
                         <div className="text-center">
                             <Link href="/service" className="fill-btn">
-                                <span className="fill-btn-inner">
-                                    <span className="fill-btn-normal">View More<i className="fa-regular fa-angle-right ml-2"></i></span>
-                                    <span className="fill-btn-hover">View More<i className="fa-regular fa-angle-right ml-2"></i></span>
-                                </span>
+                               
                             </Link>
                         </div>
                     </div>
