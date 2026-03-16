@@ -6,7 +6,7 @@ export default function AppointmentCTASection() {
       {/* Left-half image — positioned at section level to avoid z-index stacking issues */}
       <div className="absolute inset-y-0 left-0 right-1/2 hidden lg:block">
         <img
-          src="/assets/imgs/appointment/appointment.jpg"
+          src="/assets/imgs/Know More/Know More.jpg"
           alt=""
           className="w-full h-full object-cover"
         />
@@ -30,10 +30,10 @@ export default function AppointmentCTASection() {
           <div className="py-28 lg:py-[150px] lg:pl-16 relative">
             <div
               className="absolute inset-0 bg-cover bg-left shadow-2xl z-[-1]"
-              style={{ backgroundImage: "url('/assets/imgs/bg/appointment-bg.png')" }}
+              style={{ backgroundImage: "url('/assets/imgs/bg/Know More-bg.png')" }}
             />
             <div className="relative z-10 sm:p-8">
-              <span className="hs-label text-white">Appointment</span>
+              <span className="hs-label text-white">Know More</span>
               <h2 className="text-white text-4xl md:text-5xl lg:text-[56px] font-bold leading-tight mb-6">
                 Ready to bring healthcare home?
               </h2>
@@ -42,15 +42,15 @@ export default function AppointmentCTASection() {
               </p>
               <div className="flex flex-wrap items-center gap-10">
                 <Link
-                  href="/appointment"
+                  href="/Know More"
                   className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
                 >
                   <span className="fill-btn-inner">
                     <span className="fill-btn-normal">
-                      appointment<i className="fa-regular fa-angle-right ml-2"></i>
+                      Know More<i className="fa-regular fa-angle-right ml-2"></i>
                     </span>
                     <span className="fill-btn-hover">
-                      appointment<i className="fa-regular fa-angle-right ml-2 text-white"></i>
+                      Know More<i className="fa-regular fa-angle-right ml-2 text-white"></i>
                     </span>
                   </span>
                 </Link>

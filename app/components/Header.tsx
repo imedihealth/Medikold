@@ -52,7 +52,7 @@ const desktopMenu: MenuItem[] = [
     key: "resources",
     children: [
       { label: "Blog", href: "/blog" },
-      { label: "Know More", href: "/appointment" },
+      { label: "Know More", href: "/Know More" },
       { label: "Contact Us", href: "/contact" },
     ],
   },
@@ -207,7 +207,7 @@ export default function Header({ variant = "solid" }: HeaderProps) {
 
               {variant === "transparent" && (
                 <div className="hidden xl:block">
-                  <Link href="/appointment" className="fill-btn">
+                  <Link href="/Know More" className="fill-btn">
                     <span className="fill-btn-inner">
                       <span className="fill-btn-normal">Enquire Now</span>
                       <span className="fill-btn-hover">Enquire Now</span>

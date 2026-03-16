@@ -462,7 +462,7 @@ export default function HomecarePage() {
                 Qualified, registered nurses and trained caregivers — available 24/7 for post-surgical recovery, elder care, chronic illness and more.
               </p>
               <div className="hc-hero-btns">
-                <Link href="/appointment" className="hc-btn-primary">
+                <Link href="/Know More" className="hc-btn-primary">
                   Request Care
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -530,7 +530,7 @@ export default function HomecarePage() {
                 <p>
                   Our 24/7 nursing services ensure that professional medical assistance is always within reach — reducing stress for both the patient and their loved ones, while maintaining the comfort and dignity of home.
                 </p>
-                <Link href="/appointment" className="hc-btn-primary" style={{ display: "inline-flex" }}>
+                <Link href="/Know More" className="hc-btn-primary" style={{ display: "inline-flex" }}>
                   Request Care
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -567,7 +567,7 @@ export default function HomecarePage() {
                     </div>
                     <div className="hc-svc-body">
                       <p className="hc-svc-desc">{svc.desc}</p>
-                      <Link href="/appointment" className="hc-svc-link">
+                      <Link href="/Know More" className="hc-svc-link">
                         Request this service
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                           <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -653,7 +653,7 @@ export default function HomecarePage() {
                   We&apos;ll assess your needs and have a qualified nurse with you within 24–48 hours. No waiting rooms, no commutes.
                 </p>
               </div>
-              <Link href="/appointment" className="hc-cta-btn">
+              <Link href="/Know More" className="hc-cta-btn">
                 Request Care Now
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

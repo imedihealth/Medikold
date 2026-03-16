@@ -302,10 +302,10 @@ export default function AppointmentFormSection() {
                   <div className="mka2-success">
                     <div className="mka2-success-icon">✓</div>
                     <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "24px", color: "#111118", margin: "0 0 8px", fontWeight: 400 }}>
-                      Appointment Booked!
+                      Know More Booked!
                     </h3>
                     <p style={{ fontSize: "14px", color: "#6B6B7B", margin: "0 0 20px" }}>
-                      We'll confirm your appointment shortly. Expect a call within 5 minutes.
+                      We'll confirm your Know More shortly. Expect a call within 5 minutes.
                     </p>
                     <button
                       className="mka2-submit"

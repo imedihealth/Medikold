@@ -231,6 +231,20 @@ export default function MedikoldHero() {
           </div>
         </section>
 
+        <style>{`
+          @keyframes marquee-slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .animate-marquee-slide {
+            display: flex;
+            width: max-content;
+            animation: marquee-slide 30s linear infinite;
+          }
+          .animate-marquee-slide:hover {
+            animation-play-state: paused;
+          }
+        `}</style>
         {/* CHANNEL PARTNERS */}
         <section className="py-8 md:py-10 bg-white relative z-20 overflow-hidden border-t border-gray-100">
           <div className="container mx-auto px-4 max-w-7xl">
@@ -238,23 +252,39 @@ export default function MedikoldHero() {
                 <h3 className="text-3xl md:text-4xl font-extrabold text-common-heading">Our Channel Partners</h3>
                 <p className="text-text-body mt-4 max-w-2xl mx-auto text-lg">We collaborate with global leaders in medical technology and diagnostics to bring you world-class healthcare solutions.</p>
             </div>
-            <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-10 md:gap-16 lg:gap-24 opacity-60 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-700">
+          </div>
+          
+          {/* Marquee Container Container */}
+          <div className="relative flex overflow-hidden group w-full mb-10">
+            {/* Edge fading gradients */}
+            <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+            <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+            
+            <div className="animate-marquee-slide items-center gap-x-12 md:gap-x-24">
               {[
-                { name: "BTL", logo: "https://www.btlnet.com/btl-logo.png" },
+                { name: "BTL", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRq9kDE5pQ96b5QOpMCvKn2UAwa5cWBKtnpQ&s" },
                 { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
                 { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
-                { name: "EMA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
+                { name: "EMA Aesthetics", logo: "https://emaaesthetics.com/wp-content/uploads/2021/04/logo.png" },
+                { name: "BTL", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRq9kDE5pQ96b5QOpMCvKn2UAwa5cWBKtnpQ&s" },
+                { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+                { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+                { name: "EMA Aesthetics", logo: "https://emaaesthetics.com/wp-content/uploads/2021/04/logo.png" },
+                { name: "BTL", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRq9kDE5pQ96b5QOpMCvKn2UAwa5cWBKtnpQ&s" },
+                { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+                { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+                { name: "EMA Aesthetics", logo: "https://emaaesthetics.com/wp-content/uploads/2021/04/logo.png" },
+                { name: "BTL", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRq9kDE5pQ96b5QOpMCvKn2UAwa5cWBKtnpQ&s" },
+                { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+                { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+                { name: "EMA Aesthetics", logo: "https://emaaesthetics.com/wp-content/uploads/2021/04/logo.png" }
               ].map((brand, i) => (
-                <motion.div
-                  key={brand.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 * i }}
-                  className="flex items-center justify-center hover:drop-shadow-xl hover:-translate-y-2 transform duration-300 p-6 bg-white rounded-2xl border border-transparent hover:border-gray-100"
+                <div
+                  key={`${brand.name}-${i}`}
+                  className="flex items-center justify-center p-6 bg-white shrink-0"
                 >
-                  <img src={brand.logo} alt={brand.name} className="max-w-[120px] md:max-w-[160px] h-12 md:h-16 object-contain mix-blend-multiply" />
-                </motion.div>
+                  <img src={brand.logo} alt={brand.name} className="max-w-[120px] md:max-w-[160px] h-12 md:h-16 object-contain mix-blend-multiply flex-shrink-0" />
+                </div>
               ))}
             </div>
           </div>

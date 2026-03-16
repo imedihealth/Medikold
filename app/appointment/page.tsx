@@ -2,28 +2,28 @@ import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
-export default function AppointmentPage() {
+export default function Know MorePage() {
     return (
         <PageShell>
             <main>
                 <Breadcrumb
-                    title="Appointment"
+                    title="Know More"
                     items={[
                         { label: "Home", href: "/" },
-                        { label: "Appointment" },
+                        { label: "Know More" },
                     ]}
                     bgImage="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1920&auto=format&fit=crop"
                 />
 
-                {/* Appointment area start */}
+                {/* Know More area start */}
                 <div
-                    className="appointment-area-start include-bg section-space"
-                    style={{ backgroundImage: "url('/assets/imgs/bg/appointment-bg.jpg')" }}
+                    className="Know More-area-start include-bg section-space"
+                    style={{ backgroundImage: "url('/assets/imgs/bg/Know More-bg.jpg')" }}
                 >
                     <div className="container">
                         <div className="row">
                             <div className="col-xxl-6 col-xl-6 col-lg-6">
-                                <div className="appointment-input-wrapper-2">
+                                <div className="Know More-input-wrapper-2">
                                     <form action="#">
                                         <div className="row">
                                             <div className="col-lg-6">
@@ -90,7 +90,7 @@ export default function AppointmentPage() {
                         </div>
                     </div>
                 </div>
-                {/* Appointment area end */}
+                {/* Know More area end */}
 
                 <Newsletter />
             </main>

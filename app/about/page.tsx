@@ -107,11 +107,7 @@ export default function AboutPage() {
                                 </article>
                             ))}
                         </div>
-                        <div className="text-center">
-                            <Link href="/service" className="fill-btn">
-                               
-                            </Link>
-                        </div>
+                        
                     </div>
                 </section>
                 {/* Service area end */}

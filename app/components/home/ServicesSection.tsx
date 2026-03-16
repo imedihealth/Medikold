@@ -39,7 +39,7 @@ const services = [
     pill: "#e6f5ed",
     pillText: "#0f5e3a",
     num: "03",
-    href: "/appointment",
+    href: "/Know More",
   },
 ];
 

@@ -30,20 +30,11 @@ export default function ContactPage() {
                             </h1>
                             <p className="text-xl text-white/90 mb-8 max-w-xl leading-relaxed">
                                 Our dedicated team is standing by to assist with your medical inquiries, 
-                                appointment scheduling, and urgent healthcare needs.
+                                Know More scheduling, and urgent healthcare needs.
                             </p>
                             
                             {/* Integrated Breadcrumb with Glass effect */}
-                            <div className="inline-block bg-white/10 backdrop-blur-md border border-white/20 px-6 py-3 rounded-2xl">
-                                <Breadcrumb
-                                    title="" // Title hidden here as it's in the H1 above
-                                    items={[
-                                        { label: "Home", href: "/" },
-                                        { label: "Contact Us" },
-                                    ]}
-                                    className="text-white m-0"
-                                />
-                            </div>
+                            
                         </div>
                     </div>
                 </section>

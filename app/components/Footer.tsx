@@ -15,8 +15,8 @@ const quickLinks = [
 ];
 
 const supportLinks = [
-  { label: "Upload Prescription", href: "/appointment" },
-  { label: "Lab Tests", href: "/appointment" },
+  { label: "Upload Prescription", href: "/Know More" },
+  { label: "Lab Tests", href: "/Know More" },
   { label: "Terms & Conditions", href: "https://medikold.com/terms-and-conditions/" },
   { label: "Return & Refund", href: "https://medikold.com/return-and-refund/" },
   { label: "Privacy Policy", href: "https://medikold.com/privacy-policy/" },

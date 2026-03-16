@@ -5079,40 +5079,40 @@ body {
 }
 
 /*----------------------------------------*/
-/* appointment CSS START
+/* Know More CSS START
 /*----------------------------------------*/
-.appointment-content {
+.Know More-content {
   padding: 120px 0;
   padding-left: 90px;
 }
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .appointment-content {
+  .Know More-content {
     padding-left: 60px;
   }
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
-  .appointment-content {
+  .Know More-content {
     padding: 100px 0;
     padding-left: 30px;
   }
 }
 @media only screen and (min-width: 768px) and (max-width: 991px) {
-  .appointment-content {
+  .Know More-content {
     padding: 100px 0 0;
   }
 }
 @media only screen and (min-width: 576px) and (max-width: 767px) {
-  .appointment-content {
+  .Know More-content {
     padding: 80px 0 0;
   }
 }
 @media (max-width: 575px) {
-  .appointment-content {
+  .Know More-content {
     padding: 70px 0 0;
   }
 }
 
-.appointment-thumb-box {
+.Know More-thumb-box {
   position: absolute;
   top: 0;
   height: 100%;
@@ -5120,13 +5120,13 @@ body {
   left: 0;
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px), only screen and (min-width: 768px) and (max-width: 991px) {
-  .appointment-thumb-box {
+  .Know More-thumb-box {
     position: relative;
     width: 100%;
   }
 }
 
-.appointment-thumb {
+.Know More-thumb {
   position: absolute;
   top: 0;
   height: 100%;
@@ -5134,12 +5134,12 @@ body {
   left: 0;
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px), only screen and (min-width: 768px) and (max-width: 991px) {
-  .appointment-thumb {
+  .Know More-thumb {
     position: inherit;
   }
 }
 
-.appointment-video-shape {
+.Know More-video-shape {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
@@ -5148,7 +5148,7 @@ body {
   border-radius: 50%;
 }
 
-.appointment-thumb-2 {
+.Know More-thumb-2 {
   position: absolute;
   top: 0;
   height: 100%;
@@ -5156,14 +5156,14 @@ body {
   left: 0;
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px), only screen and (min-width: 768px) and (max-width: 991px) {
-  .appointment-thumb-2 {
+  .Know More-thumb-2 {
     position: inherit;
     width: 100%;
     padding-top: 100px;
   }
 }
 
-.appointment-bg {
+.Know More-bg {
   position: absolute;
   height: 100%;
   width: 100%;
@@ -5175,11 +5175,11 @@ body {
   z-index: -1;
 }
 
-.appointment-input-wrapper {
+.Know More-input-wrapper {
   padding-left: 30px;
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 992px) and (max-width: 1199px) {
-  .appointment-input-wrapper {
+  .Know More-input-wrapper {
     padding-left: 0;
   }
 }
@@ -5261,7 +5261,7 @@ body {
   display: none;
 }
 
-.appointment-input-wrapper .contact__from-input textarea {
+.Know More-input-wrapper .contact__from-input textarea {
   min-height: 160px;
 }
 
@@ -5318,43 +5318,43 @@ body {
   }
 }
 
-.appointment-input-wrapper-3 {
+.Know More-input-wrapper-3 {
   background: #EDF9FD;
   padding: 40px 30px;
   margin-right: 60px;
 }
 @media only screen and (min-width: 1200px) and (max-width: 1399px) {
-  .appointment-input-wrapper-3 {
+  .Know More-input-wrapper-3 {
     margin-right: 30px;
   }
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 992px) and (max-width: 1199px) {
-  .appointment-input-wrapper-3 {
+  .Know More-input-wrapper-3 {
     margin-right: 0px;
   }
 }
 
-.appointment-input-title {
+.Know More-input-title {
   margin-bottom: 25px;
 }
 
-.appointment-content-3 > p {
+.Know More-content-3 > p {
   margin-bottom: 30px;
 }
 
-.appointment-contact {
+.Know More-contact {
   display: grid;
   grid-template-columns: auto auto;
   gap: 30px 30px;
   margin-bottom: 30px;
 }
 @media (max-width: 575px), only screen and (min-width: 576px) and (max-width: 767px) {
-  .appointment-contact {
+  .Know More-contact {
     grid-template-columns: auto;
   }
 }
 
-.appointment-contact-icon span {
+.Know More-contact-icon span {
   font-size: 26px;
   width: 60px;
   height: 60px;
@@ -5367,16 +5367,16 @@ body {
   margin-bottom: 20px;
 }
 
-.appointment-contact-info {
+.Know More-contact-info {
   background: rgba(2, 175, 229, 0.05);
   text-align: center;
   padding: 20px;
 }
-.appointment-contact-info h6 {
+.Know More-contact-info h6 {
   font-size: 16px;
 }
 
-.appointment-map iframe {
+.Know More-map iframe {
   height: 275px;
   width: 100%;
   filter: grayscale(1);

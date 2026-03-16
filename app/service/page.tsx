@@ -16,7 +16,7 @@ export default function ServicePage() {
     ];
 
     const faqs = [
-        { id: "One", q: "How do I book an appointment?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
+        { id: "One", q: "How do I book an Know More?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
         { id: "Two", q: "How quickly can home care start?", a: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
         { id: "Three", q: "What should I bring for my first visit?", a: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
         { id: "Four", q: "Can I consult a specialist online?", a: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
@@ -85,7 +85,7 @@ export default function ServicePage() {
                                     Get healthcare at home in Jodhpur with one trusted platform
                                 </h2>
                                 <Link
-                                    href="/appointment"
+                                    href="/Know More"
                                     className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
                                 >
                                     <span className="fill-btn-inner">
@@ -114,7 +114,7 @@ export default function ServicePage() {
                                     Common Questions &amp; Answers
                                 </h2>
                                 <p className="mk-font-ui text-xl text-gray-500 mb-8 leading-relaxed">
-                                    Find answers to frequently asked questions about our medical services, appointments, and billing.
+                                    Find answers to frequently asked questions about our medical services, Know Mores, and billing.
                                 </p>
                                 <Link
                                     href="/contact"
