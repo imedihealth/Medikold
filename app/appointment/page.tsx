@@ -2,7 +2,7 @@ import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
-export default function Know MorePage() {
+export default function KnowMorePage() {
     return (
         <PageShell>
             <main>

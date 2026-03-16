@@ -29,7 +29,7 @@ function VitalsMockup() {
   );
 }
 
-function Know MoreMockup() {
+function KnowMoreMockup() {
   return (
     <div style={{ background: "white", borderRadius: "16px", padding: "16px", boxShadow: "0 8px 24px rgba(255, 107, 84, 0.06)", border: "1px solid #EDEDF5" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
@@ -97,7 +97,7 @@ const features = [
     bg: "#FFF9F8",
     tagColor: "#C94B35",
     tagBg: "#FFF0EE",
-    Mockup: Know MoreMockup,
+    Mockup: KnowMoreMockup,
   },
   {
     tag: "Diagnostics",
