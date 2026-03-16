@@ -259,14 +259,6 @@ export default function AppointmentFormSection() {
             />
             <div className="mka2-scrim" />
 
-            {/* Info badge */}
-            <div className="mka2-badge">
-              <div className="mka2-badge-icon">🩺</div>
-              <div>
-                <p style={{ margin: 0, fontWeight: 700, fontSize: "13px", color: "#111118", lineHeight: 1 }}>Book in 60 sec</p>
-                <p style={{ margin: "2px 0 0", fontSize: "11px", color: "#9090A8" }}>Doctor at door in 15 min</p>
-              </div>
-            </div>
 
             {/* Thumbnail grid — bottom left */}
             <div className="mka2-thumbs">

@@ -231,12 +231,32 @@ export default function MedikoldHero() {
           </div>
         </section>
 
-        {/* PARTNERS */}
-        <section style={{ background: '#fff', padding: '40px 20px', position: 'relative', zIndex: 20 }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '40px', opacity: 0.4 }}>
-            {["BTL", "InBody", "Excobio","EMA AESTHETICS"].map(p => (
-              <span key={p} style={{ fontWeight: 800, fontSize: '18px', color: '#64748B' }}>{p}</span>
-            ))}
+        {/* CHANNEL PARTNERS */}
+        <section className="py-8 md:py-10 bg-white relative z-20 overflow-hidden border-t border-gray-100">
+          <div className="container mx-auto px-4 max-w-7xl">
+            <div className="text-center mb-10 md:mb-14">
+                <h3 className="text-3xl md:text-4xl font-extrabold text-common-heading">Our Channel Partners</h3>
+                <p className="text-text-body mt-4 max-w-2xl mx-auto text-lg">We collaborate with global leaders in medical technology and diagnostics to bring you world-class healthcare solutions.</p>
+            </div>
+            <div className="flex flex-wrap justify-center items-center gap-x-12 gap-y-10 md:gap-16 lg:gap-24 opacity-60 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-700">
+              {[
+                { name: "BTL", logo: "https://www.btlnet.com/btl-logo.png" },
+                { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+                { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+                { name: "EMA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
+              ].map((brand, i) => (
+                <motion.div
+                  key={brand.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 * i }}
+                  className="flex items-center justify-center hover:drop-shadow-xl hover:-translate-y-2 transform duration-300 p-6 bg-white rounded-2xl border border-transparent hover:border-gray-100"
+                >
+                  <img src={brand.logo} alt={brand.name} className="max-w-[120px] md:max-w-[160px] h-12 md:h-16 object-contain mix-blend-multiply" />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </section>
       </div>
