@@ -23,7 +23,6 @@ export default function Home() {
        
        
         <WhyChooseSection />
-        <BrandsSection />
         <TestimonialsSection />
        
         

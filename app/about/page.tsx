@@ -193,9 +193,14 @@ export default function AboutPage() {
                 <div className="py-20 border-b border-gray-200">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div className="flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
-                            {[1, 2, 3, 4, 5].map((n) => (
-                                <div className="w-1/3 md:w-auto flex justify-center hover:opacity-100 transition-opacity" key={n}>
-                                    <img src={`/assets/imgs/brand/brand-0${n}.png`} alt="" className="max-w-[120px] md:max-w-full" />
+                            {[
+                                { name: "BTL", logo: "https://www.btlnet.com/btl-logo.png" },
+                                { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+                                { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+                                { name: "EMA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
+                            ].map((brand, i) => (
+                                <div className="w-1/3 md:w-auto flex justify-center hover:opacity-100 transition-opacity" key={i}>
+                                    <img src={brand.logo} alt={brand.name} className="max-w-[120px] md:max-w-[150px] object-contain mix-blend-multiply" />
                                 </div>
                             ))}
                         </div>

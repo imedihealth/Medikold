@@ -54,10 +54,10 @@ export default function SkillSection() {
             <Link href="/appointment" className="fill-btn">
               <span className="fill-btn-inner">
                 <span className="fill-btn-normal">
-                  book appointment<i className="fa-regular fa-angle-right ml-2"></i>
+                  Know More<i className="fa-regular fa-angle-right ml-2"></i>
                 </span>
                 <span className="fill-btn-hover">
-                  book appointment<i className="fa-regular fa-angle-right ml-2"></i>
+                  Know More<i className="fa-regular fa-angle-right ml-2"></i>
                 </span>
               </span>
             </Link>

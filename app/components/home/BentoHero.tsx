@@ -205,7 +205,7 @@ export default function MedikoldHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Book Appointment
+                  Know More
                 </a>
               </motion.div>
             </div>
@@ -234,7 +234,7 @@ export default function MedikoldHero() {
         {/* PARTNERS */}
         <section style={{ background: '#fff', padding: '40px 20px', position: 'relative', zIndex: 20 }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '40px', opacity: 0.4 }}>
-            {["BTL", "InBody", "Excobio", "Lumenis", "EMA"].map(p => (
+            {["BTL", "InBody", "Excobio","EMA AESTHETICS"].map(p => (
               <span key={p} style={{ fontWeight: 800, fontSize: '18px', color: '#64748B' }}>{p}</span>
             ))}
           </div>

@@ -89,8 +89,8 @@ export default function ServicePage() {
                                     className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
                                 >
                                     <span className="fill-btn-inner">
-                                        <span className="fill-btn-normal">Book Appointment <i className="fa-regular fa-angle-right ml-1"></i></span>
-                                        <span className="fill-btn-hover">Book Appointment <i className="fa-regular fa-angle-right ml-1"></i></span>
+                                        <span className="fill-btn-normal">Know More <i className="fa-regular fa-angle-right ml-1"></i></span>
+                                        <span className="fill-btn-hover">Know More <i className="fa-regular fa-angle-right ml-1"></i></span>
                                     </span>
                                 </Link>
                             </div>

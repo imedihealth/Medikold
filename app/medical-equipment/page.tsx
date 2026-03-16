@@ -15,9 +15,8 @@ const stats = [
 const partners = [
   { name: "BTL", logo: "https://www.btlnet.com/btl-logo.png" },
   { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
-  { name: "Lumenis", logo: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Lumenis_Logo.png" },
   { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
-  { name: "MA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" },
+  { name: "EMA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" },
 ];
 
 const equipmentCategories = [

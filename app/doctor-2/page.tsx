@@ -68,10 +68,15 @@ export default function Doctor2Page() {
                 <div className="brand-area section-space-bottom">
                     <div className="container">
                         <div className="brand-grid">
-                            {[1, 2, 3, 4, 5].map((n) => (
-                                <div className="brand-item" key={n}>
+                            {[
+                                { name: "BTL", logo: "https://www.btlnet.com/btl-logo.png" },
+                                { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
+                                { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
+                                { name: "EMA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
+                            ].map((brand, i) => (
+                                <div className="brand-item" key={i}>
                                     <div className="brand-thumb">
-                                        <img src={`/assets/imgs/brand/brand-0${n}.png`} alt="" />
+                                        <img src={brand.logo} alt={brand.name} className="max-w-[120px] object-contain" />
                                     </div>
                                 </div>
                             ))}

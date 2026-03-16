@@ -110,8 +110,8 @@ export default function DoctorDetailsPage() {
                                     <div className="appointment-btn mt-40">
                                         <a href="/appointment" className="fill-btn">
                                             <span className="fill-btn-inner">
-                                                <span className="fill-btn-normal">Book Appointment<i className="fa-regular fa-angle-right"></i></span>
-                                                <span className="fill-btn-hover">Book Appointment<i className="fa-regular fa-angle-right"></i></span>
+                                                <span className="fill-btn-normal">Know More<i className="fa-regular fa-angle-right"></i></span>
+                                                <span className="fill-btn-hover">Know More<i className="fa-regular fa-angle-right"></i></span>
                                             </span>
                                         </a>
                                     </div>

@@ -52,7 +52,7 @@ const desktopMenu: MenuItem[] = [
     key: "resources",
     children: [
       { label: "Blog", href: "/blog" },
-      { label: "Book Appointment", href: "/appointment" },
+      { label: "Know More", href: "/appointment" },
       { label: "Contact Us", href: "/contact" },
     ],
   },

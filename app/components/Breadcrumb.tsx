@@ -12,9 +12,10 @@ interface BreadcrumbProps {
     title: string;
     items: BreadcrumbItem[];
     bgImage?: string;
+    className?: string;
 }
 
-export default function Breadcrumb({ title, items, bgImage }: BreadcrumbProps) {
+export default function Breadcrumb({ title, items, bgImage, className = "" }: BreadcrumbProps) {
     const defaultBg = "/assets/imgs/bg/breadcrumb-bg.jpg";
     const src = bgImage || defaultBg;
     const bgStatus = useBgImageLoader(src);
@@ -27,7 +28,7 @@ export default function Breadcrumb({ title, items, bgImage }: BreadcrumbProps) {
                 className={`absolute inset-0 z-[-1] bg-cover bg-center bg-no-repeat opacity-[0.2] ${bgClass}`}
                 style={{ backgroundImage: `url('${src}')` }}
             ></div>
-            <div className="container mx-auto px-4 max-w-7xl">
+            <div className={`container mx-auto px-4 max-w-7xl ${className}`}>
                 <div className="flex justify-center">
                     <div className="w-full text-center">
                         <h2 className="text-white text-5xl font-bold mb-4">{title}</h2>

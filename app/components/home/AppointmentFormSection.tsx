@@ -386,7 +386,7 @@ export default function AppointmentFormSection() {
                       </div>
                       <div className="mka2-full">
                         <button className="mka2-submit" type="submit">
-                          Book Appointment →
+                          Know More →
                         </button>
                       </div>
                     </div>

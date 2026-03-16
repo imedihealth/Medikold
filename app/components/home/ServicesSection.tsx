@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 
 const services = [
   {
-    img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-3.jpg",
+    img: "https://media.istockphoto.com/id/1036131854/photo/facing-her-clients-with-a-quality-focused-mindset.jpg?s=612x612&w=0&k=20&c=2-MX2_FBJUERu9PKTwZMNFGTzokaeOAQPDVtDYWso5k=",
     title: "Pharmacy",
     subtitle: "Online Medicine Orders",
     desc: "Jodhpur's reliable pharmacy with affordable medicines, digital ordering, and prompt doorstep delivery support.",
@@ -18,7 +18,7 @@ const services = [
     href: "/pharmacy",
   },
   {
-    img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-2-1.jpg",
+    img: "https://cityhomecare.in/wp-content/uploads/2025/03/psychology-1.jpg",
     title: "Home Care",
     subtitle: "Get Healthcare @ Home",
     desc: "From nursing attendants and injections to post-operative dressing, we bring clinical care directly to your home.",
@@ -506,12 +506,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <span className="sv-footer-note">Serving Jodhpur & surrounding areas</span>
-            <Link href="/service" className="sv-btn">
-              All Services
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
+            
           </motion.div>
 
         </div>
