@@ -187,10 +187,10 @@ export default function AboutPage() {
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div className="flex flex-wrap justify-center md:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
                             {[
-                                { name: "BTL", logo: "https://www.btlnet.com/btl-logo.png" },
+                                { name: "BTL", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRq9kDE5pQ96b5QOpMCvKn2UAwa5cWBKtnpQ&s" },
                                 { name: "InBody", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEci7n_ERKFFySx5152KpnLBMPeuVN2Jj1w&s" },
                                 { name: "Excobio", logo: "https://exosome-rna.com/wp-content/uploads/2022/05/excobio-logo.jpg" },
-                                { name: "EMA Aesthetics", logo: "https://a.mktgcdn.com/p/kOemiEWzfkfLGBlRk-iIDjIud-rWSsixJpzT6YcVXEc/308x308.jpg" }
+                                { name: "EMA Aesthetics", logo: "https://emaaesthetics.com/wp-content/uploads/2021/04/logo.png" }
                             ].map((brand, i) => (
                                 <div className="w-1/3 md:w-auto flex justify-center hover:opacity-100 transition-opacity" key={i}>
                                     <img src={brand.logo} alt={brand.name} className="max-w-[120px] md:max-w-[150px] object-contain mix-blend-multiply" />
