@@ -22,10 +22,11 @@ export default function MedikoldHero() {
       title: "Lab Tests", 
       desc: "NABL certified home sample collection.", 
       icon: "🔬", 
-      img: "https://media.istockphoto.com/id/1400640027/vector/blood-test-icon-simple-illustration-from-medical-equipment-collection-creative-blood-test.jpg?s=612x612&w=0&k=20&c=eqA1Ac-AYhBR1SmNCT0yzTPNSxBh0dwdkTDdbmVN7js=",
-    },
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZZTR2IejXlsWsDbX9FUgj-A9L4pGHw6SzKg&s"}
+      ,
     { 
       title: "Homecare", 
+
       desc: "24/7 ICU & Nursing care at your home.", 
       icon: "🏠", 
       img: "https://media.istockphoto.com/id/1365830421/vector/hands-holding-house-symbol-with-heart-shape-thick-line-icon-with-pointed-corners-and-edges.jpg?s=612x612&w=0&k=20&c=OcBjtznQ1DKxk07kYzVxH-UC9-QC6HtKlRU5cNGcmfM=",
