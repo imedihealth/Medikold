@@ -273,7 +273,7 @@ export default function Footer() {
                   {/* Logo Image Container */}
                   <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                     <img 
-                      src="https://medikold.com/wp-content/uploads/2020/10/medikold.png" 
+                      src="/medikold-2.png" 
                       alt="Medikold Logo" 
                       className="w-full h-full object-contain"
                     />

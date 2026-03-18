@@ -89,7 +89,7 @@ export function ModernNavbar() {
   {/* Logo Image Container */}
   <div className="relative w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
     <img 
-      src="https://medikold.com/wp-content/uploads/2020/10/medikold.png" 
+      src="/medikold-2.png" 
       alt="Medikold Logo" 
       className="w-full h-full object-contain drop-shadow-sm"
     />
