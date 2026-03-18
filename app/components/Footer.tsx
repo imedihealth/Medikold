@@ -15,11 +15,11 @@ const quickLinks = [
 ];
 
 const supportLinks = [
-  { label: "Upload Prescription", href: "/Know More" },
-  { label: "Lab Tests", href: "/Know More" },
-  { label: "Terms & Conditions", href: "https://medikold.com/terms-and-conditions/" },
-  { label: "Return & Refund", href: "https://medikold.com/return-and-refund/" },
-  { label: "Privacy Policy", href: "https://medikold.com/privacy-policy/" },
+  { label: "Upload Prescription", href: "#" },
+  { label: "Lab Tests", href: "#" },
+  { label: "Terms & Conditions", href: "#" },
+  { label: "Return & Refund", href: "#" },
+  { label: "Privacy Policy", href: "#" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -413,9 +413,9 @@ export default function Footer() {
                 © {new Date().getFullYear()} <Link href="/">Medikold</Link>. All rights reserved.
               </p>
               <div className="mkf-bottom-links">
-                <a href="https://medikold.com/privacy-policy/">Privacy Policy</a>
-                <a href="https://medikold.com/terms-and-conditions/">Terms & Conditions</a>
-                <a href="https://medikold.com/return-and-refund/">Return & Refund</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Return & Refund</a>
               </div>
             </div>
 
