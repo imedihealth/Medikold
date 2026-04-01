@@ -4,8 +4,8 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const cartItems = [
-    { name: "Digital Stethoscope Pro", price: 129.99, qty: 1, img: "blog-01.jpg" },
-    { name: "Blood Pressure Monitor", price: 89.99, qty: 2, img: "blog-02.jpg" },
+    { slug: "digital-stethoscope-pro", name: "Digital Stethoscope Pro", price: 129.99, qty: 1, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" },
+    { slug: "blood-pressure-monitor", name: "Blood Pressure Monitor", price: 89.99, qty: 2, img: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?q=80&w=800&auto=format&fit=crop" },
 ];
 
 export default function CartPage() {
@@ -43,10 +43,10 @@ export default function CartPage() {
                                                 <tr key={i}>
                                                     <td>
                                                         <div className="cart-thumb">
-                                                            <img src={`/assets/imgs/blog/${item.img}`} alt={item.name} />
+                                                            <img src={item.img} alt={item.name} />
                                                         </div>
                                                     </td>
-                                                    <td><a href="/product-details">{item.name}</a></td>
+                                                    <td><a href={`/product/${item.slug}`}>{item.name}</a></td>
                                                     <td>${item.price.toFixed(2)}</td>
                                                     <td>
                                                         <div className="quantity-wrapper d-flex align-items-center">

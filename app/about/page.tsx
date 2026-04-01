@@ -25,7 +25,7 @@ export default function AboutPage() {
                                     <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop" alt="Modern clinic" className="w-full object-cover aspect-[4/5] lg:aspect-auto" />
                                 </div>
                                 <div className="absolute -top-10 -left-10 z-0 animate-[spin_10s_linear_infinite] opacity-50 hidden md:block">
-                                    <img src="/assets/imgs/about/dot.svg" alt="" className="w-32" />
+                                    <img src="/assets/imgs/about/dot.svg" alt="Decorative dotted shape" className="w-32" />
                                 </div>
                                 <div className="absolute -bottom-8 -right-8 z-20 bg-theme-secondary  p-8 lg:p-10 rounded-2xl shadow-xl hidden md:block">
                                     <p className="text-xl lg:text-3xl font-bold m-0 leading-tight text-white">5+ years <br /> Serving Jodhpur</p>
@@ -58,7 +58,7 @@ export default function AboutPage() {
                                         </div>
                                     </div>
                                     <div className="opacity-50 filter grayscale">
-                                        <img src="/assets/imgs/about/signature.png" alt="" className="h-12" />
+                                        <img src="/assets/imgs/about/signature.png" alt="Founder signature mark" className="h-12" />
                                     </div>
                                 </div>
                             </div>
@@ -77,29 +77,32 @@ export default function AboutPage() {
                         <div className="mk-service-grid mb-16">
                             {[
     {
+        slug: "lab-services",
         img: "https://www.testing.com/wp-content/uploads/2022/09/shutterstock_255595165-scaled-e1664308199471-722x477.jpg",
         title: "Lab Tests",
         desc: "Comprehensive diagnostic testing with state-of-the-art technology for accurate, fast results you can trust.",
     },
     {
+        slug: "pharmacy-services",
         img: "https://cdn.expresspharma.in/wp-content/uploads/2019/12/31171312/Policy-750x400.jpg",
         title: "Online Pharmacy",
         desc: "Secure prescription fulfillment and over-the-counter medicine delivered directly to your doorstep with care.",
     },
     {
+        slug: "nursing-home-care",
         img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=900&auto=format&fit=crop",
         title: "Home Care",
         desc: "Professional nursing and medical assistance provided in the comfort and privacy of your own home.",
     },
 ].map((s, i) => (
                                 <article className="mk-service-card" key={i}>
-                                    <Link href="/service-details" className="mk-service-media">
+                                    <Link href={`/service/${s.slug}`} className="mk-service-media">
                                         <img src={s.img} alt={s.title} />
                                         <h4 className="mk-service-title">{s.title}</h4>
                                     </Link>
                                     <div className="mk-service-body">
                                         <p className="mk-service-copy">{s.desc}</p>
-                                        <Link href="/service-details" className="mk-service-cta">
+                                        <Link href={`/service/${s.slug}`} className="mk-service-cta">
                                             Request this service
                                             <i className="fa-regular fa-arrow-right"></i>
                                         </Link>
@@ -123,7 +126,7 @@ export default function AboutPage() {
                                     {[1, 2].map((_, i) => (
                                         <div className="bg-white p-10 lg:p-12 rounded-2xl shadow-xl border border-gray-100 relative" key={i}>
                                             <div className="absolute top-10 right-10 opacity-10 w-12">
-                                                <img src="/assets/imgs/icons/quote-blue.png" alt="" className="w-full" />
+                                                <img src="/assets/imgs/icons/quote-blue.png" alt="Quote icon" className="w-full" />
                                             </div>
                                             <p className="text-lg text-text-body font-medium italic leading-relaxed mb-10 relative z-10">&ldquo;Medikold arranged a nurse for my mother within hours of our call. The care was professional, warm, and everything we hoped for. Having this level of service at home in Jodhpur is truly remarkable.&rdquo;</p>
                                             <div className="flex items-center justify-between border-t border-gray-100 pt-6">
@@ -166,7 +169,7 @@ export default function AboutPage() {
                                 ].map((w, i) => (
                                     <div className="text-center relative group" key={i}>
                                         <div className="w-[120px] h-[120px] mx-auto rounded-full bg-white flex items-center justify-center mb-8 shadow-lg border-4 border-bg-1 relative z-10 group-hover:-translate-y-2 transition-transform duration-300">
-                                            <img src={`/assets/imgs/work/${w.icon}`} alt="" className="w-14 transition-transform duration-300 group-hover:scale-110" />
+                                            <img src={`/assets/imgs/work/${w.icon}`} alt={`${w.title} icon`} className="w-14 transition-transform duration-300 group-hover:scale-110" />
                                             {/* Step number badge */}
                                             <div className="absolute top-0 right-0 w-8 h-8 rounded-full bg-theme-primary text-white font-bold flex items-center justify-center text-sm shadow-md">
                                                 {i + 1}

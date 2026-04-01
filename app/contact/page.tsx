@@ -124,7 +124,7 @@ export default function ContactPage() {
                                 {/* Map Overlay */}
                                 <div className="order-1 xl:order-2 h-full min-h-[500px] rounded-[40px] overflow-hidden shadow-2xl border-[12px] border-white relative group">
                                     <iframe
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15356.541334690412!2d-47.9292!3d-15.7801!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3bb94086433b%3A0x67399f9111867180!2sBras%C3%ADlia%2C%20Federal%20District%2C%20Brazil!5e0!3m2!1sen!2sus!4v1700000000000"
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3577.325931769209!2d72.98921587613283!3d26.28353197702764!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418e800c3a5efd%3A0xeccef2724e214890!2sMEDIKOLD%20-%20Home%20Care%20Jodhpur!5e0!3m2!1sen!2sin!4v1775024070797!5m2!1sen!2sin"
                                         className="w-full h-full grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700"
                                         loading="lazy"
                                         allowFullScreen

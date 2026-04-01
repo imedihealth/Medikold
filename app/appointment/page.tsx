@@ -18,7 +18,7 @@ export default function KnowMorePage() {
                 {/* Know More area start */}
                 <div
                     className="Know More-area-start include-bg section-space"
-                    style={{ backgroundImage: "url('/assets/imgs/bg/Know More-bg.jpg')" }}
+                    style={{ backgroundImage: "url('/assets/imgs/bg/about-bg.jpg')" }}
                 >
                     <div className="container">
                         <div className="row">

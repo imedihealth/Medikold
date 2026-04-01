@@ -14,7 +14,7 @@ export default function SkillSection() {
           {/* Image column */}
           <div className="relative z-10">
             <div className="relative rounded-t-full rounded-b-2xl overflow-hidden aspect-[4/5] lg:aspect-auto lg:h-[700px] border-[15px] border-white shadow-xl">
-              <img src="/assets/imgs/skill/skill-01.png" alt="" className="w-full h-full object-cover" />
+              <img src="/assets/imgs/skill/skill-01.png" alt="Home healthcare professional assisting a patient" className="w-full h-full object-cover" />
             </div>
             <div className="absolute bottom-10 -left-10 md:bottom-20 md:-left-16 w-40 h-40 md:w-48 md:h-48 rounded-full bg-theme-primary flex items-center justify-center p-4 border-[10px] border-white shadow-xl animate-[pulse_4s_infinite]">
               <h6 className="text-white text-center text-lg md:text-xl font-bold leading-tight m-0">
@@ -51,7 +51,7 @@ export default function SkillSection() {
               ))}
             </div>
 
-            <Link href="/Know More" className="fill-btn">
+            <Link href="/about" className="fill-btn">
               <span className="fill-btn-inner">
                 <span className="fill-btn-normal">
                   Know More<i className="fa-regular fa-angle-right ml-2"></i>

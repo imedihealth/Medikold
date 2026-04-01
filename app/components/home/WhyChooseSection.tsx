@@ -227,7 +227,7 @@ export default function WhyChooseSection() {
                   Healthcare shouldn't be a waiting game. We've redesigned the medical experience around your living room.
                 </p>
 
-                <Link href="/Know More" className="group relative inline-flex items-center gap-3 bg-[#1a1a1e] text-white px-8 py-4 rounded-full text-sm font-semibold overflow-hidden transition-all hover:bg-[#2d35c9] mb-12 lg:mb-20">
+                <Link href="/about" className="group relative inline-flex items-center gap-3 bg-[#1a1a1e] text-white px-8 py-4 rounded-full text-sm font-semibold overflow-hidden transition-all hover:bg-[#2d35c9] mb-12 lg:mb-20">
                   <span className="relative z-10">Start Your Care</span>
                   <svg className="relative z-10 group-hover:translate-x-1 transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M5 12h14M12 5l7 7-7 7" />

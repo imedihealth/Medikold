@@ -7,12 +7,12 @@ import Link from "next/link";
 
 export default function ServicePage() {
     const services = [
-        { img: "service-01.jpg", icon: "service-icon-1.svg", name: "Nursing Home Care", desc: "Expert nursing care from qualified professionals in the comfort of your home." },
-        { img: "service-02.jpg", icon: "service-icon-2.svg", name: "Doctor Home Visit", desc: "Get diagnosed and treated by vetted doctors without the hassle of visiting a clinic." },
-        { img: "service-03.jpg", icon: "service-icon-3.svg", name: "ECG at Home", desc: "Certified technicians perform safe and precise ECG tests with instant digital reports." },
-        { img: "service-01.jpg", icon: "service-icon-4.svg", name: "Pharmacy Services", desc: "Order your medicines online and get them delivered to your doorstep quickly." },
-        { img: "service-02.jpg", icon: "service-icon-5.svg", name: "Lab Services", desc: "Hassle-free sample collection from your home for a wide range of diagnostic tests." },
-        { img: "service-03.jpg", icon: "service-icon-6.svg", name: "Rehabilitation", desc: "Customized physiotherapy and rehabilitation programs to help you recover faster." },
+        { slug: "nursing-home-care", img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-1.svg", name: "Nursing Home Care", desc: "Expert nursing care from qualified professionals in the comfort of your home." },
+        { slug: "doctor-home-visit", img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-2.svg", name: "Doctor Home Visit", desc: "Get diagnosed and treated by vetted doctors without the hassle of visiting a clinic." },
+        { slug: "ecg-at-home", img: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-3.svg", name: "ECG at Home", desc: "Certified technicians perform safe and precise ECG tests with instant digital reports." },
+        { slug: "pharmacy-services", img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-4.svg", name: "Pharmacy Services", desc: "Order your medicines online and get them delivered to your doorstep quickly." },
+        { slug: "lab-services", img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-5.svg", name: "Lab Services", desc: "Hassle-free sample collection from your home for a wide range of diagnostic tests." },
+        { slug: "rehabilitation", img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-6.svg", name: "Rehabilitation", desc: "Customized physiotherapy and rehabilitation programs to help you recover faster." },
     ];
 
     const faqs = [
@@ -46,13 +46,13 @@ export default function ServicePage() {
                         <div className="mk-service-grid mb-16">
                             {services.map((s, i) => (
                                 <article className="mk-service-card" key={i}>
-                                    <Link href="/service-details" className="mk-service-media">
+                                    <Link href={`/service/${s.slug}`} className="mk-service-media">
                                         <img src={s.img} alt={s.name} />
                                         <h4 className="mk-service-title">{s.name}</h4>
                                     </Link>
                                     <div className="mk-service-body">
                                         <p className="mk-service-copy">{s.desc}</p>
-                                        <Link href="/service-details" className="mk-service-cta">
+                                        <Link href={`/service/${s.slug}`} className="mk-service-cta">
                                             Request this service
                                             <i className="fa-regular fa-arrow-right"></i>
                                         </Link>
@@ -61,7 +61,7 @@ export default function ServicePage() {
                             ))}
                         </div>
                         <div className="text-center">
-                            <Link href="/service-details" className="fill-btn">
+                            <Link href="/service/nursing-home-care" className="fill-btn">
                                 <span className="fill-btn-inner">
                                     <span className="fill-btn-normal">View More <i className="fa-regular fa-angle-right ml-1"></i></span>
                                     <span className="fill-btn-hover">View More <i className="fa-regular fa-angle-right ml-1"></i></span>
@@ -85,7 +85,7 @@ export default function ServicePage() {
                                     Get healthcare at home in Jodhpur with one trusted platform
                                 </h2>
                                 <Link
-                                    href="/Know More"
+                                    href="/about"
                                     className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
                                 >
                                     <span className="fill-btn-inner">

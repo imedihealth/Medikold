@@ -101,7 +101,7 @@ export default function MedicalEquipmentPage() {
               <div>
                 <h1 className="hero-h1">Clinical Grade <span>Gear</span> for Home Care.</h1>
                 <p className="hero-p">Skip the hospital stress. Rent or buy professional equipment delivered and installed in under 12 hours.</p>
-                <Link href="/Know More" className="btn-primary">
+                <Link href="/about" className="btn-primary">
                   Start Browsing <ShoppingBag size={22} />
                 </Link>
               </div>
@@ -147,7 +147,7 @@ export default function MedicalEquipmentPage() {
                         </li>
                       ))}
                     </ul>
-                    <Link href="/Know More" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#2563EB', fontWeight: 700, textDecoration: 'none', fontSize: '16px' }}>
+                    <Link href="/about" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#2563EB', fontWeight: 700, textDecoration: 'none', fontSize: '16px' }}>
                       Request Setup <ArrowRight size={20} />
                     </Link>
                   </div>

@@ -3,11 +3,11 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const posts = [
-    { img: "blog-01.jpg", date: "15 Jan, 2024", cat: "Health", title: "Best Practices for Mental Wellness in Healthcare" },
-    { img: "blog-02.jpg", date: "18 Jan, 2024", cat: "Surgery", title: "Advances in Minimally Invasive Surgery" },
-    { img: "blog-03.jpg", date: "22 Jan, 2024", cat: "Cardiology", title: "Understanding Heart Disease Prevention Strategies" },
-    { img: "blog-01.jpg", date: "28 Jan, 2024", cat: "Pediatrics", title: "Childhood Vaccination: What Parents Need to Know" },
-    { img: "blog-02.jpg", date: "02 Feb, 2024", cat: "Nutrition", title: "The Role of Diet in Managing Chronic Diseases" },
+    { slug: "mental-wellness-in-healthcare", img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop", date: "15 Jan, 2024", cat: "Health", title: "Best Practices for Mental Wellness in Healthcare" },
+    { slug: "minimally-invasive-surgery-advances", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop", date: "18 Jan, 2024", cat: "Surgery", title: "Advances in Minimally Invasive Surgery" },
+    { slug: "heart-disease-prevention-strategies", img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop", date: "22 Jan, 2024", cat: "Cardiology", title: "Understanding Heart Disease Prevention Strategies" },
+    { slug: "childhood-vaccination-guide", img: "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop", date: "28 Jan, 2024", cat: "Pediatrics", title: "Childhood Vaccination: What Parents Need to Know" },
+    { slug: "diet-and-chronic-disease-management", img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200&auto=format&fit=crop", date: "02 Feb, 2024", cat: "Nutrition", title: "The Role of Diet in Managing Chronic Diseases" },
 ];
 
 export default function BlogPage() {
@@ -31,8 +31,8 @@ export default function BlogPage() {
                                 {posts.map((post, i) => (
                                     <div className="blog-item mb-40" key={i}>
                                         <div className="blog-thumb w-img">
-                                            <a href="/blog-details">
-                                                <img src={`/assets/imgs/blog/${post.img}`} alt="" />
+                                            <a href={`/blog/${post.slug}`}>
+                                                <img src={post.img} alt={`${post.title} cover image`} />
                                             </a>
                                         </div>
                                         <div className="blog-content">
@@ -40,9 +40,9 @@ export default function BlogPage() {
                                                 <span><i className="fa-regular fa-calendar"></i> {post.date}</span>
                                                 <span><i className="fa-regular fa-tag"></i> {post.cat}</span>
                                             </div>
-                                            <h4><a href="/blog-details">{post.title}</a></h4>
+                                            <h4><a href={`/blog/${post.slug}`}>{post.title}</a></h4>
                                             <p>Discover the latest advancements in telehealth, mental wellness strategies, and preventive medicine designed to keep your family healthy year-round.</p>
-                                            <a href="/blog-details" className="blog-link">
+                                            <a href={`/blog/${post.slug}`} className="blog-link">
                                                 Read More <i className="fa-regular fa-angle-right"></i>
                                             </a>
                                         </div>
@@ -90,11 +90,11 @@ export default function BlogPage() {
                                         {posts.slice(0, 3).map((post, i) => (
                                             <div className="recent-post-item d-flex align-items-center gap-3 mb-20" key={i}>
                                                 <div className="recent-post-thumb">
-                                                    <a href="/blog-details"><img src={`/assets/imgs/blog/${post.img}`} alt="" /></a>
+                                                        <a href={`/blog/${post.slug}`}><img src={post.img} alt={`${post.title} thumbnail`} /></a>
                                                 </div>
                                                 <div className="recent-post-content">
                                                     <span>{post.date}</span>
-                                                    <h6><a href="/blog-details">{post.title.substring(0, 40)}...</a></h6>
+                                                    <h6><a href={`/blog/${post.slug}`}>{post.title.substring(0, 40)}...</a></h6>
                                                 </div>
                                             </div>
                                         ))}

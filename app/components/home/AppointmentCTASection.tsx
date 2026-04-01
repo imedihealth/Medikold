@@ -6,8 +6,8 @@ export default function AppointmentCTASection() {
       {/* Left-half image — positioned at section level to avoid z-index stacking issues */}
       <div className="absolute inset-y-0 left-0 right-1/2 hidden lg:block">
         <img
-          src="/assets/imgs/Know More/Know More.jpg"
-          alt=""
+          src="/assets/imgs/about/about.jpg"
+          alt="Healthcare consultation at home"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 flex items-center justify-center">
@@ -30,7 +30,7 @@ export default function AppointmentCTASection() {
           <div className="py-28 lg:py-[150px] lg:pl-16 relative">
             <div
               className="absolute inset-0 bg-cover bg-left shadow-2xl z-[-1]"
-              style={{ backgroundImage: "url('/assets/imgs/bg/Know More-bg.png')" }}
+              style={{ backgroundImage: "url('/assets/imgs/bg/about-bg.png')" }}
             />
             <div className="relative z-10 sm:p-8">
               <span className="hs-label text-white">Know More</span>
@@ -42,7 +42,7 @@ export default function AppointmentCTASection() {
               </p>
               <div className="flex flex-wrap items-center gap-10">
                 <Link
-                  href="/Know More"
+                  href="/about"
                   className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
                 >
                   <span className="fill-btn-inner">
@@ -56,7 +56,7 @@ export default function AppointmentCTASection() {
                 </Link>
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center">
-                    <img src="/assets/imgs/icons/call-white.png" alt="" className="w-5" />
+                    <img src="/assets/imgs/icons/call-white.png" alt="Call icon" className="w-5" />
                   </div>
                   <a
                     href="tel:+919116146665"

@@ -34,7 +34,7 @@ function KnowMoreMockup() {
     <div style={{ background: "white", borderRadius: "16px", padding: "16px", boxShadow: "0 8px 24px rgba(255, 107, 84, 0.06)", border: "1px solid #EDEDF5" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
         <div style={{ width: "36px", height: "36px", borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
-          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=200" style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="" />
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=200" style={{ width: "100%", height: "100%", objectFit: "cover" }} alt="Physician profile" />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{ margin: 0, fontWeight: 700, fontSize: "12px", color: "#111118", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Dr. Priya Mehra</p>

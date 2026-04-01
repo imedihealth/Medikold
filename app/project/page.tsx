@@ -3,12 +3,12 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const projects = [
-    { img: "blog-01.jpg", cat: "Cardiology", title: "Advanced Heart Surgery Center" },
-    { img: "blog-02.jpg", cat: "Technology", title: "MRI & Diagnostic Imaging Lab" },
-    { img: "blog-03.jpg", cat: "Pediatrics", title: "Children&apos;s Wellness Center" },
-    { img: "blog-01.jpg", cat: "Neurology", title: "Brain & Spine Institute" },
-    { img: "blog-02.jpg", cat: "Oncology", title: "Cancer Treatment Center" },
-    { img: "blog-03.jpg", cat: "Rehabilitation", title: "Physical Therapy & Rehab" },
+    { slug: "advanced-heart-surgery-center", img: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?q=80&w=1200&auto=format&fit=crop", cat: "Cardiology", title: "Advanced Heart Surgery Center" },
+    { slug: "mri-diagnostic-imaging-lab", img: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1200&auto=format&fit=crop", cat: "Technology", title: "MRI & Diagnostic Imaging Lab" },
+    { slug: "childrens-wellness-center", img: "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop", cat: "Pediatrics", title: "Children&apos;s Wellness Center" },
+    { slug: "brain-and-spine-institute", img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop", cat: "Neurology", title: "Brain & Spine Institute" },
+    { slug: "cancer-treatment-center", img: "https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=1200&auto=format&fit=crop", cat: "Oncology", title: "Cancer Treatment Center" },
+    { slug: "physical-therapy-and-rehab", img: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?q=80&w=1200&auto=format&fit=crop", cat: "Rehabilitation", title: "Physical Therapy & Rehab" },
 ];
 
 export default function ProjectPage() {
@@ -39,18 +39,18 @@ export default function ProjectPage() {
                                 <div className="col-xxl-4 col-xl-4 col-lg-4 col-md-6" key={i}>
                                     <div className="project-item">
                                         <div className="project-thumb w-img">
-                                            <a href="/project-details">
-                                                <img src={`/assets/imgs/blog/${p.img}`} alt="" />
+                                            <a href={`/project/${p.slug}`}>
+                                                <img src={p.img} alt={`${p.title.replace(/&apos;/g, "'")} project preview`} />
                                             </a>
                                             <div className="project-overlay">
-                                                <a href="/project-details" className="project-link">
+                                                <a href={`/project/${p.slug}`} className="project-link">
                                                     <i className="fa-regular fa-angle-right"></i>
                                                 </a>
                                             </div>
                                         </div>
                                         <div className="project-content">
                                             <span className="project-cat">{p.cat}</span>
-                                            <h4><a href="/project-details" dangerouslySetInnerHTML={{ __html: p.title }}></a></h4>
+                                            <h4><a href={`/project/${p.slug}`} dangerouslySetInnerHTML={{ __html: p.title }}></a></h4>
                                         </div>
                                     </div>
                                 </div>

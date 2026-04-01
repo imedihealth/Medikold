@@ -3,16 +3,19 @@ import type { BlogPost } from "./types";
 
 const posts: BlogPost[] = [
   {
+    slug: "home-nursing-visit-guide",
     img: "blog/grid/blog-1.jpg",
     cat: "Home Care",
     title: "What to Expect from a Home Nursing Visit: A Complete Guide for Families",
   },
   {
+    slug: "safe-prescription-delivery-jodhpur",
     img: "blog/grid/blog-6.jpg",
     cat: "Pharmacy",
     title: "How to Order Prescription Medicines Safely for Delivery in Jodhpur",
   },
   {
+    slug: "managing-diabetes-at-home",
     img: "blog/grid/blog-5.jpg",
     cat: "Health",
     title: "Managing Diabetes at Home: Equipment, Medication, and Daily Care Tips",
@@ -31,7 +34,7 @@ export default function BlogSection() {
           {posts.map((b, i) => (
             <div className="bg-white rounded-2xl overflow-hidden group hover:shadow-2xl transition-shadow" key={i}>
               <div className="relative overflow-hidden aspect-[4/3] lg:aspect-[16/10]">
-                <Link href="/blog-details">
+                <Link href={`/blog/${b.slug}`}>
                   <img
                     src={`/assets/imgs/${b.img}`}
                     alt=""
@@ -54,12 +57,12 @@ export default function BlogSection() {
                   </span>
                 </div>
                 <h4 className="text-xl font-bold mb-6 line-clamp-2">
-                  <Link href="/blog-details" className="hover:text-theme-primary transition-colors">
+                  <Link href={`/blog/${b.slug}`} className="hover:text-theme-primary transition-colors">
                     {b.title}
                   </Link>
                 </h4>
                 <Link
-                  href="/blog-details"
+                  href={`/blog/${b.slug}`}
                   className="inline-flex items-center gap-2 text-common-heading font-bold hover:text-theme-primary transition-colors uppercase tracking-[1px] text-sm group/link"
                 >
                   Read More

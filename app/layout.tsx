@@ -6,7 +6,11 @@ export const metadata: Metadata = {
   title: "Medikold | Home Care in Jodhpur",
   description: "Medikold brings home nursing, doctor at home, ECG at home, pharmacy, lab tests, and medical equipment services across Jodhpur.",
   icons: {
-    icon: "https://medikold.com/wp-content/uploads/2020/10/cropped-medikold-32x32.png",
+    icon: [
+      { url: "/medikold-2.png", type: "image/png" },
+    ],
+    shortcut: "/medikold-2.png",
+    apple: "/medikold-2.png",
   },
 };
 

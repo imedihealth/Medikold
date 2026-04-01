@@ -30,7 +30,7 @@ const desktopMenu: MenuItem[] = [
     children: [
       { label: "Home Nursing Care", href: "/homecare" },
       { label: "Doctor at Home", href: "/doctor" },
-      { label: "ECG & Clinical Care", href: "/service-details" },
+      { label: "ECG & Clinical Care", href: "/service/ecg-at-home" },
       { label: "Medical Equipment", href: "/medical-equipment" },
       { label: "Pharmacy", href: "/pharmacy" },
     ],
@@ -52,7 +52,7 @@ const desktopMenu: MenuItem[] = [
     key: "resources",
     children: [
       { label: "Blog", href: "/blog" },
-      { label: "Know More", href: "/Know More" },
+      { label: "Know More", href: "/about" },
       { label: "Contact Us", href: "/contact" },
     ],
   },
@@ -207,7 +207,7 @@ export default function Header({ variant = "solid" }: HeaderProps) {
 
               {variant === "transparent" && (
                 <div className="hidden xl:block">
-                  <Link href="/Know More" className="fill-btn">
+                  <Link href="/about" className="fill-btn">
                     <span className="fill-btn-inner">
                       <span className="fill-btn-normal">Enquire Now</span>
                       <span className="fill-btn-hover">Enquire Now</span>

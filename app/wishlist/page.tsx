@@ -4,9 +4,9 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 
 const wishlistItems = [
-    { name: "Digital Stethoscope Pro", price: "$129.99", img: "blog-01.jpg" },
-    { name: "Blood Pressure Monitor", price: "$89.99", img: "blog-02.jpg" },
-    { name: "Pulse Oximeter", price: "$39.99", img: "blog-03.jpg" },
+    { slug: "digital-stethoscope-pro", name: "Digital Stethoscope Pro", price: "$129.99", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" },
+    { slug: "blood-pressure-monitor", name: "Blood Pressure Monitor", price: "$89.99", img: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?q=80&w=800&auto=format&fit=crop" },
+    { slug: "pulse-oximeter", name: "Pulse Oximeter", price: "$39.99", img: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?q=80&w=800&auto=format&fit=crop" },
 ];
 
 export default function WishlistPage() {
@@ -38,10 +38,10 @@ export default function WishlistPage() {
                                         <tr key={i}>
                                             <td>
                                                 <div className="wishlist-thumb">
-                                                    <img src={`/assets/imgs/blog/${item.img}`} alt={item.name} />
+                                                    <img src={item.img} alt={item.name} />
                                                 </div>
                                             </td>
-                                            <td><a href="/product-details">{item.name}</a></td>
+                                            <td><a href={`/product/${item.slug}`}>{item.name}</a></td>
                                             <td>{item.price}</td>
                                             <td><span className="in-stock">In Stock</span></td>
                                             <td>

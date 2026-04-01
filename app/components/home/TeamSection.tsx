@@ -301,7 +301,7 @@ export default function TeamSection() {
 
                 {/* Bottom */}
                 <div className="mktm-card-bottom">
-                  <Link href="/doctor-details" className="mktm-card-name">{m.name}</Link>
+                  <Link href={`/doctor/${m.name.toLowerCase().replace(/\./g, "").replace(/\s+/g, "-")}`} className="mktm-card-name">{m.name}</Link>
                   <p className="mktm-card-role">{m.role} · Jodhpur</p>
 
                   {/* Socials */}

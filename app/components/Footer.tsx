@@ -11,6 +11,7 @@ const quickLinks = [
   { label: "Pharmacy", href: "/pharmacy" },
   { label: "Medical Equipment", href: "/medical-equipment" },
   { label: "Blog", href: "/blog" },
+  { label: "Services", href: "/service" },
   { label: "Contact", href: "/contact" },
 ];
 

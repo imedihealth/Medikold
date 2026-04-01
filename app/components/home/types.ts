@@ -40,6 +40,7 @@ export interface TeamMember {
 }
 
 export interface BlogPost {
+  slug: string;
   img: string;
   cat: string;
   title: string;

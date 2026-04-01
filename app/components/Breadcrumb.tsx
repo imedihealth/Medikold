@@ -31,7 +31,7 @@ export default function Breadcrumb({ title, items, bgImage, className = "" }: Br
             <div className={`container mx-auto px-4 max-w-7xl ${className}`}>
                 <div className="flex justify-center">
                     <div className="w-full text-center">
-                        <h2 className="text-white text-5xl font-bold mb-4">{title}</h2>
+                                <h1 className="text-white text-5xl font-bold mb-4">{title}</h1>
                         <div>
                             <nav>
                                 <ul className="flex items-center justify-center gap-2 flex-wrap">
