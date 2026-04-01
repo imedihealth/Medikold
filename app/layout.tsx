@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
 import Scripts from "./components/Scripts";
+import { SchemaScript } from "./components/SchemaScript";
+import {
+  generateOrganizationSchema,
+  generateMedicalBusinessSchema,
+} from "@/lib/schema";
+import {
+  businessConfig,
+  BUSINESS_SOCIAL_LINKS,
+} from "@/lib/business-config";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +28,39 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Generate Organization Schema
+  const organizationSchema = generateOrganizationSchema({
+    name: businessConfig.name,
+    url: businessConfig.url,
+    logo: businessConfig.logo,
+    image: businessConfig.image,
+    description: businessConfig.description,
+    address: businessConfig.address,
+    telephone: businessConfig.phone,
+    email: businessConfig.email,
+    sameAs: BUSINESS_SOCIAL_LINKS,
+  });
+
+  // Generate Medical Business Schema
+  const medicalBusinessSchema = generateMedicalBusinessSchema({
+    name: businessConfig.name,
+    url: businessConfig.url,
+    logo: businessConfig.logo,
+    image: businessConfig.image,
+    description: businessConfig.description,
+    address: businessConfig.address,
+    geo: businessConfig.geo,
+    telephone: businessConfig.phone,
+    email: businessConfig.email,
+    contactPoints: businessConfig.contactPoints,
+    openingHours: businessConfig.openingHours,
+    areaServed: businessConfig.areaServed,
+    services: businessConfig.services,
+    rating: businessConfig.rating,
+    priceRange: businessConfig.priceRange,
+    sameAs: BUSINESS_SOCIAL_LINKS,
+  });
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -35,6 +77,12 @@ export default function RootLayout({
         <link rel="stylesheet" href="/assets/css/fontawesome-pro.css" />
         <link rel="stylesheet" href="/assets/css/spacing.css" />
         <link rel="stylesheet" href="/assets/css/main.css" />
+
+        {/* JSON-LD Schema for SEO */}
+        <SchemaScript
+          schema={[organizationSchema, medicalBusinessSchema]}
+          id="business-schema"
+        />
       </head>
       <body>
         {children}

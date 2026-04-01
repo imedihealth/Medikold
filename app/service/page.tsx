@@ -4,6 +4,12 @@ import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 import Link from "next/link";
+import { SchemaScript } from "../components/SchemaScript";
+import {
+  generateFAQSchema,
+  generateBreadcrumbSchema,
+} from "@/lib/schema";
+import type { FAQItem, BreadcrumbItem } from "@/lib/schema";
 
 export default function ServicePage() {
     const services = [
@@ -15,6 +21,25 @@ export default function ServicePage() {
         { slug: "rehabilitation", img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-6.svg", name: "Rehabilitation", desc: "Customized physiotherapy and rehabilitation programs to help you recover faster." },
     ];
 
+    // FAQ data in schema-ready format
+    const servicePageFAQs: FAQItem[] = [
+        { question: "How do I book an Know More?", answer: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
+        { question: "How quickly can home care start?", answer: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
+        { question: "What should I bring for my first visit?", answer: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
+        { question: "Can I consult a specialist online?", answer: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
+    ];
+
+    // Breadcrumb for navigation schema
+    const breadcrumbItems: BreadcrumbItem[] = [
+        { label: "Home", url: "https://medikold.com" },
+        { label: "Services", url: "https://medikold.com/service" },
+    ];
+
+    // Generate schemas (server-side)
+    const faqSchema = generateFAQSchema(servicePageFAQs);
+    const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbItems);
+
+    // Legacy format for display state management
     const faqs = [
         { id: "One", q: "How do I book an Know More?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
         { id: "Two", q: "How quickly can home care start?", a: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
@@ -31,6 +56,12 @@ export default function ServicePage() {
     return (
         <PageShell>
             <main>
+                {/* Inject SEO schemas into page head */}
+                <SchemaScript
+                    schema={[faqSchema, breadcrumbSchema]}
+                    id="service-page-schema"
+                />
+
                 <Breadcrumb
                     title="Service"
                     items={[

@@ -30,7 +30,7 @@ const services = [
     href: "/homecare",
   },
   {
-    img: "https://medikold.com/wp-content/uploads/2023/03/Home-Nursing-care-in-Jodhpur.jpg",
+    img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop",
     title: "Lab Tests",
     subtitle: "Book Tests & Checkups",
     desc: "Book home diagnostics and preventive packages with timely sample collection and trusted reporting in Jodhpur.",
