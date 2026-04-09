@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
@@ -7,6 +9,25 @@ type DoctorSlugPageProps = {
         slug: string;
     };
 };
+
+const DOCTOR_ENTRIES = [
+    { slug: "dr-rajan-mehta", name: "Dr. Rajan Mehta" },
+    { slug: "dr-priya-sharma", name: "Dr. Priya Sharma" },
+    { slug: "dr-arvind-kumar", name: "Dr. Arvind Kumar" },
+    { slug: "dr-kavya-iyer", name: "Dr. Kavya Iyer" },
+    { slug: "dr-sunita-rathore", name: "Dr. Sunita Rathore" },
+    { slug: "dr-harpreet-singh", name: "Dr. Harpreet Singh" },
+];
+
+const DOCTOR_BY_SLUG = new Map(
+    DOCTOR_ENTRIES.map((entry) => [entry.slug, entry])
+);
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return DOCTOR_ENTRIES.map((entry) => ({ slug: entry.slug }));
+}
 
 function formatDoctorName(slug: string) {
     const cleaned = decodeURIComponent(slug)
@@ -18,8 +39,39 @@ function formatDoctorName(slug: string) {
     return cleaned.startsWith("Dr ") ? cleaned.replace("Dr ", "Dr. ") : cleaned;
 }
 
+export function generateMetadata({ params }: DoctorSlugPageProps): Metadata {
+    const matchedDoctor = DOCTOR_BY_SLUG.get(params.slug);
+    const doctorName = matchedDoctor?.name ?? formatDoctorName(params.slug);
+    const description = `${doctorName} is available for trusted at-home medical consultation through Medikold in Jodhpur.`;
+
+    return {
+        title: doctorName,
+        description,
+        alternates: {
+            canonical: `/doctor/${params.slug}`,
+        },
+        openGraph: {
+            title: doctorName,
+            description,
+            url: `/doctor/${params.slug}`,
+            type: "profile",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: doctorName,
+            description,
+        },
+    };
+}
+
 export default function DoctorSlugPage({ params }: DoctorSlugPageProps) {
-    const doctorName = formatDoctorName(params.slug);
+    const matchedDoctor = DOCTOR_BY_SLUG.get(params.slug);
+
+    if (!matchedDoctor) {
+        notFound();
+    }
+
+    const doctorName = matchedDoctor.name;
 
     return (
         <PageShell>

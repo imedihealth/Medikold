@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+
+export const metadata: Metadata = {
+    title: "Doctors",
+    description:
+        "Explore Medikold's doctor network for at-home consultations and specialist support in Jodhpur.",
+    alternates: {
+        canonical: "/doctor",
+    },
+    openGraph: {
+        title: "Doctors",
+        description:
+            "Explore Medikold's doctor network for at-home consultations and specialist support in Jodhpur.",
+        url: "/doctor",
+        type: "website",
+    },
+};
 
 const doctors = [
     { slug: "dr-rajan-mehta", name: "Dr. Rajan Mehta", role: "Cardiologist", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" },

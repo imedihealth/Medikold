@@ -1,15 +1,31 @@
-"use client";
-import { useState } from "react";
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 import Link from "next/link";
+import ServiceFaq from "./ServiceFaq";
 import { SchemaScript } from "../components/SchemaScript";
 import {
   generateFAQSchema,
   generateBreadcrumbSchema,
 } from "@/lib/schema";
 import type { FAQItem, BreadcrumbItem } from "@/lib/schema";
+
+export const metadata: Metadata = {
+    title: "Services",
+    description:
+        "Explore Medikold services including home nursing, doctor visits, ECG, diagnostics, rehabilitation, and pharmacy support in Jodhpur.",
+    alternates: {
+        canonical: "/service",
+    },
+    openGraph: {
+        title: "Services",
+        description:
+            "Explore Medikold services including home nursing, doctor visits, ECG, diagnostics, rehabilitation, and pharmacy support in Jodhpur.",
+        url: "/service",
+        type: "website",
+    },
+};
 
 export default function ServicePage() {
     const services = [
@@ -23,7 +39,7 @@ export default function ServicePage() {
 
     // FAQ data in schema-ready format
     const servicePageFAQs: FAQItem[] = [
-        { question: "How do I book an Know More?", answer: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
+        { question: "How do I book an appointment?", answer: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
         { question: "How quickly can home care start?", answer: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
         { question: "What should I bring for my first visit?", answer: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
         { question: "Can I consult a specialist online?", answer: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
@@ -41,17 +57,11 @@ export default function ServicePage() {
 
     // Legacy format for display state management
     const faqs = [
-        { id: "One", q: "How do I book an Know More?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
+        { id: "One", q: "How do I book an appointment?", a: "You can book through our online form or call our support team. We will confirm your preferred date, doctor availability, and required documents before your visit." },
         { id: "Two", q: "How quickly can home care start?", a: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible." },
         { id: "Three", q: "What should I bring for my first visit?", a: "Please carry a valid ID, previous prescriptions or reports, and your insurance details if applicable. This helps our team create a faster and more accurate care plan." },
         { id: "Four", q: "Can I consult a specialist online?", a: "Yes, selected specialties offer tele-consultation. After booking, you will receive a secure meeting link and guidance for sharing your reports in advance." },
     ];
-
-    const [openFaq, setOpenFaq] = useState("One");
-
-    const toggleFaq = (id: string) => {
-        setOpenFaq(openFaq === id ? "" : id);
-    };
 
     return (
         <PageShell>
@@ -158,39 +168,7 @@ export default function ServicePage() {
 
                             {/* Accordion */}
                             <div className="lg:col-span-7 xl:col-span-8">
-                                <div className="space-y-4">
-                                    {faqs.map((item, index) => {
-                                        const isOpen = openFaq === item.id;
-                                        return (
-                                            <div
-                                                key={item.id}
-                                                className={`rounded-2xl border transition-all duration-300 ${isOpen
-                                                    ? "border-theme-primary/25 shadow-lg"
-                                                    : "border-gray-100 shadow-sm hover:border-gray-200 hover:shadow-md"
-                                                    }`}
-                                            >
-                                                <button
-                                                    type="button"
-                                                    onClick={() => toggleFaq(item.id)}
-                                                    className="w-full text-left px-6 py-5 md:px-8 md:py-6 flex justify-between items-center gap-4 group"
-                                                >
-                                                    <span className={`mk-font-ui text-xl md:text-2xl font-bold leading-snug transition-colors duration-200 ${isOpen ? "text-theme-primary" : "text-gray-900 group-hover:text-theme-primary"}`}>
-                                                        {index + 1}. {item.q}
-                                                    </span>
-                                                    <span className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${isOpen ? "bg-theme-primary text-white" : "bg-gray-100 text-gray-400 group-hover:bg-theme-primary/10 group-hover:text-theme-primary"}`}>
-                                                        <i className={`fa-regular ${isOpen ? "fa-minus" : "fa-plus"} text-sm`}></i>
-                                                    </span>
-                                                </button>
-
-                                                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}>
-                                                    <p className="mk-font-ui px-6 pb-6 md:px-8 md:pb-7 text-gray-500 leading-relaxed text-xl">
-                                                        {item.a}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
+                                <ServiceFaq initialOpenId="One" items={faqs} />
                             </div>
 
                         </div>

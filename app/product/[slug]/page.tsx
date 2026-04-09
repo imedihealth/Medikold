@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
@@ -8,6 +10,25 @@ type ProductSlugPageProps = {
     };
 };
 
+const PRODUCT_ENTRIES = [
+    { slug: "digital-stethoscope-pro", name: "Digital Stethoscope Pro" },
+    { slug: "blood-pressure-monitor", name: "Blood Pressure Monitor" },
+    { slug: "pulse-oximeter", name: "Pulse Oximeter" },
+    { slug: "medical-thermometer", name: "Medical Thermometer" },
+    { slug: "glucometer-kit", name: "Glucometer Kit" },
+    { slug: "first-aid-kit", name: "First Aid Kit" },
+];
+
+const PRODUCT_BY_SLUG = new Map(
+    PRODUCT_ENTRIES.map((entry) => [entry.slug, entry])
+);
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return PRODUCT_ENTRIES.map((entry) => ({ slug: entry.slug }));
+}
+
 function formatSlug(slug: string) {
     return decodeURIComponent(slug)
         .split("-")
@@ -16,8 +37,39 @@ function formatSlug(slug: string) {
         .join(" ");
 }
 
+export function generateMetadata({ params }: ProductSlugPageProps): Metadata {
+    const matchedProduct = PRODUCT_BY_SLUG.get(params.slug);
+    const productName = matchedProduct?.name ?? formatSlug(params.slug);
+    const description = `${productName} is available through Medikold for dependable home healthcare and diagnostics support.`;
+
+    return {
+        title: productName,
+        description,
+        alternates: {
+            canonical: `/product/${params.slug}`,
+        },
+        openGraph: {
+            title: productName,
+            description,
+            url: `/product/${params.slug}`,
+            type: "website",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: productName,
+            description,
+        },
+    };
+}
+
 export default function ProductSlugPage({ params }: ProductSlugPageProps) {
-    const productName = formatSlug(params.slug);
+    const matchedProduct = PRODUCT_BY_SLUG.get(params.slug);
+
+    if (!matchedProduct) {
+        notFound();
+    }
+
+    const productName = matchedProduct.name;
 
     return (
         <PageShell>

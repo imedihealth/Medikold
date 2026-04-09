@@ -1,54 +1,73 @@
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
-import Script from "next/script";
+import { SchemaScript } from "../components/SchemaScript";
+import type { LDJsonSchema } from "@/lib/schema";
+
+const CONTACT_EMAIL = "contact@medikold.com";
+const CONTACT_PHONE_DISPLAY = "+91 91161 46665";
+const CONTACT_PHONE_LINK = "+919116146665";
+const CONTACT_ADDRESS =
+  "A-46A, U.I.T Colony, Pratap Nagar, Jodhpur, Rajasthan 342003";
+const CONTACT_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=26.283535,72.9918069";
+
+export const metadata: Metadata = {
+  title: "Contact Medikold",
+  description:
+    "Contact Medikold for home healthcare services in Jodhpur including nursing care, doctor visits, diagnostics, and medical support.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: "Contact Medikold",
+    description:
+      "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
+    url: "/contact",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Medikold",
+    description:
+      "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
+  },
+};
 
 export default function ContactPage() {
-  const schema = {
+  const schema: LDJsonSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "url": "https://medikold.com/contact",
     "name": "Contact Medikold",
     "description":
-      "Get in touch with Medikold for home healthcare services, nursing care, and 24/7 medical support.",
+      "Get in touch with Medikold for home healthcare services, nursing care, and medical support.",
     "mainEntity": {
       "@type": "MedicalBusiness",
       "name": "Medikold",
       "url": "https://medikold.com",
-      "logo": "https://medikold.com/logo.png",
-      "image": "https://medikold.com/og-image.jpg",
-      "email": [
-        "contact@medikold.com",
-        "support@medikold.com"
-      ],
-      "telephone": [
-        "+919876543210",
-        "+919876543211"
-      ],
+      "logo": "https://medikold.com/medikold-2.png",
+      "image": "https://medikold.com/medikold-2.png",
+      "email": CONTACT_EMAIL,
+      "telephone": CONTACT_PHONE_DISPLAY,
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Your Actual Address Here",
+        "streetAddress": "A-46A, U.I.T Colony, Pratap Nagar",
         "addressLocality": "Jodhpur",
         "addressRegion": "Rajasthan",
-        "postalCode": "342001",
+        "postalCode": "342003",
         "addressCountry": "IN"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 26.2835,
-        "longitude": 72.9892
+        "latitude": 26.283535,
+        "longitude": 72.9918069
       },
       "contactPoint": [
         {
           "@type": "ContactPoint",
-          "telephone": "+919876543210",
+          "telephone": CONTACT_PHONE_DISPLAY,
           "contactType": "customer support",
-          "areaServed": "IN",
-          "availableLanguage": ["English", "Hindi"]
-        },
-        {
-          "@type": "ContactPoint",
-          "telephone": "+919876543211",
-          "contactType": "emergency",
           "areaServed": "IN",
           "availableLanguage": ["English", "Hindi"]
         }
@@ -63,8 +82,8 @@ export default function ContactPage() {
           "dayOfWeek": [
             "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
           ],
-          "opens": "00:00",
-          "closes": "23:59"
+          "opens": "10:00",
+          "closes": "22:30"
         }
       ],
       "availableService": [
@@ -79,20 +98,18 @@ export default function ContactPage() {
         { "@type": "MedicalTherapy", "name": "Diabetic care" }
       ],
       "sameAs": [
-        "https://www.facebook.com/",
-        "https://www.instagram.com/"
+        "https://www.facebook.com/PHARMACYJODHPUR/",
+        "https://www.instagram.com/medikold_diagnosticcentre/",
+        "https://twitter.com/medikold",
+        "https://www.linkedin.com/company/medikold/"
       ]
     }
   };
 
   return (
     <PageShell>
-      {/* ✅ JSON-LD Schema */}
-      <Script
-        id="contact-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {/* JSON-LD Schema */}
+      <SchemaScript id="contact-schema" schema={schema} />
 
       <main className="bg-white">
 
@@ -128,19 +145,34 @@ export default function ContactPage() {
 
             <div className="p-8 shadow-xl rounded-2xl text-center">
               <h3 className="text-xl font-bold mb-3">Location</h3>
-              <p>Jodhpur, Rajasthan, India</p>
+              <a
+                href={CONTACT_MAPS_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-theme-secondary hover:underline"
+              >
+                {CONTACT_ADDRESS}
+              </a>
             </div>
 
             <div className="p-8 shadow-xl rounded-2xl text-center">
               <h3 className="text-xl font-bold mb-3">Email</h3>
-              <p>contact@medikold.com</p>
-              <p>support@medikold.com</p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="text-theme-secondary hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>
             </div>
 
             <div className="p-8 shadow-xl rounded-2xl text-center">
               <h3 className="text-xl font-bold mb-3">Phone</h3>
-              <p>+91 98765 43210</p>
-              <p>+91 98765 43211</p>
+              <a
+                href={`tel:${CONTACT_PHONE_LINK}`}
+                className="text-theme-secondary hover:underline"
+              >
+                {CONTACT_PHONE_DISPLAY}
+              </a>
             </div>
 
           </div>

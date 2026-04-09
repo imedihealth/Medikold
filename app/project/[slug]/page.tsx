@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
@@ -8,6 +10,25 @@ type ProjectSlugPageProps = {
     };
 };
 
+const PROJECT_ENTRIES = [
+    { slug: "advanced-heart-surgery-center", name: "Advanced Heart Surgery Center" },
+    { slug: "mri-diagnostic-imaging-lab", name: "MRI & Diagnostic Imaging Lab" },
+    { slug: "childrens-wellness-center", name: "Children's Wellness Center" },
+    { slug: "brain-and-spine-institute", name: "Brain & Spine Institute" },
+    { slug: "cancer-treatment-center", name: "Cancer Treatment Center" },
+    { slug: "physical-therapy-and-rehab", name: "Physical Therapy & Rehab" },
+];
+
+const PROJECT_BY_SLUG = new Map(
+    PROJECT_ENTRIES.map((entry) => [entry.slug, entry])
+);
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return PROJECT_ENTRIES.map((entry) => ({ slug: entry.slug }));
+}
+
 function formatSlug(slug: string) {
     return decodeURIComponent(slug)
         .split("-")
@@ -16,8 +37,39 @@ function formatSlug(slug: string) {
         .join(" ");
 }
 
+export function generateMetadata({ params }: ProjectSlugPageProps): Metadata {
+    const matchedProject = PROJECT_BY_SLUG.get(params.slug);
+    const projectName = matchedProject?.name ?? formatSlug(params.slug);
+    const description = `Explore ${projectName} and how Medikold delivers practical healthcare impact for families in Jodhpur.`;
+
+    return {
+        title: projectName,
+        description,
+        alternates: {
+            canonical: `/project/${params.slug}`,
+        },
+        openGraph: {
+            title: projectName,
+            description,
+            url: `/project/${params.slug}`,
+            type: "article",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: projectName,
+            description,
+        },
+    };
+}
+
 export default function ProjectSlugPage({ params }: ProjectSlugPageProps) {
-    const projectName = formatSlug(params.slug);
+    const matchedProject = PROJECT_BY_SLUG.get(params.slug);
+
+    if (!matchedProject) {
+        notFound();
+    }
+
+    const projectName = matchedProject.name;
 
     return (
         <PageShell>

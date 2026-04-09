@@ -1,12 +1,8 @@
 /**
  * Reusable Schema Component
- * Used to inject JSON-LD markup into pages via next/script
+ * Used to inject JSON-LD markup directly into server-rendered HTML
  */
-
-"use client";
-
 import type { ReactElement } from "react";
-import Script from "next/script";
 import { LDJsonSchema, serializeSchema } from "@/lib/schema";
 
 interface SchemaScriptProps {
@@ -21,7 +17,7 @@ interface SchemaScriptProps {
 }
 
 /**
- * Renders JSON-LD schema markup using next/script
+ * Renders JSON-LD schema markup using a plain <script> tag
  * Supports single or multiple schemas
  * @example
  * <SchemaScript schema={organizationSchema} id="org-schema" />
@@ -57,13 +53,12 @@ export function SchemaScript({ schema, id }: SchemaScriptProps): ReactElement {
   const jsonString = serializeSchema(jsonLd as LDJsonSchema);
 
   return (
-    <Script
-      id={id || `schema-${Date.now()}`}
+    <script
+      id={id || "seo-schema"}
       type="application/ld+json"
       dangerouslySetInnerHTML={{
         __html: jsonString,
       }}
-      strategy="afterInteractive"
     />
   );
 }

@@ -1,7 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+
+export const metadata: Metadata = {
+    title: "Checkout",
+    robots: {
+        index: false,
+        follow: false,
+        googleBot: {
+            index: false,
+            follow: false,
+            noimageindex: true,
+        },
+    },
+    alternates: {
+        canonical: "/checkout",
+    },
+};
 
 export default function CheckoutPage() {
     return (

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
@@ -8,6 +10,51 @@ type BlogSlugPageProps = {
     };
 };
 
+const BLOG_ENTRIES = [
+    {
+        slug: "mental-wellness-in-healthcare",
+        title: "Best Practices for Mental Wellness in Healthcare",
+    },
+    {
+        slug: "minimally-invasive-surgery-advances",
+        title: "Advances in Minimally Invasive Surgery",
+    },
+    {
+        slug: "heart-disease-prevention-strategies",
+        title: "Understanding Heart Disease Prevention Strategies",
+    },
+    {
+        slug: "childhood-vaccination-guide",
+        title: "Childhood Vaccination: What Parents Need to Know",
+    },
+    {
+        slug: "diet-and-chronic-disease-management",
+        title: "The Role of Diet in Managing Chronic Diseases",
+    },
+    {
+        slug: "home-nursing-visit-guide",
+        title: "Home Nursing Visit Guide",
+    },
+    {
+        slug: "safe-prescription-delivery-jodhpur",
+        title: "Safe Prescription Delivery in Jodhpur",
+    },
+    {
+        slug: "managing-diabetes-at-home",
+        title: "Managing Diabetes at Home",
+    },
+];
+
+const BLOG_ENTRY_BY_SLUG = new Map(
+    BLOG_ENTRIES.map((entry) => [entry.slug, entry])
+);
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return BLOG_ENTRIES.map((entry) => ({ slug: entry.slug }));
+}
+
 function formatSlug(slug: string) {
     return decodeURIComponent(slug)
         .split("-")
@@ -16,8 +63,39 @@ function formatSlug(slug: string) {
         .join(" ");
 }
 
+export function generateMetadata({ params }: BlogSlugPageProps): Metadata {
+    const matchedEntry = BLOG_ENTRY_BY_SLUG.get(params.slug);
+    const articleTitle = matchedEntry?.title ?? formatSlug(params.slug);
+    const description = `Read ${articleTitle} on Medikold's blog for practical healthcare guidance and home care insights.`;
+
+    return {
+        title: articleTitle,
+        description,
+        alternates: {
+            canonical: `/blog/${params.slug}`,
+        },
+        openGraph: {
+            title: articleTitle,
+            description,
+            url: `/blog/${params.slug}`,
+            type: "article",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: articleTitle,
+            description,
+        },
+    };
+}
+
 export default function BlogSlugPage({ params }: BlogSlugPageProps) {
-    const articleTitle = formatSlug(params.slug);
+    const matchedEntry = BLOG_ENTRY_BY_SLUG.get(params.slug);
+
+    if (!matchedEntry) {
+        notFound();
+    }
+
+    const articleTitle = matchedEntry.title;
 
     return (
         <PageShell>

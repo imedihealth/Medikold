@@ -1,7 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+
+export const metadata: Metadata = {
+    title: "Cart",
+    robots: {
+        index: false,
+        follow: false,
+        googleBot: {
+            index: false,
+            follow: false,
+            noimageindex: true,
+        },
+    },
+    alternates: {
+        canonical: "/cart",
+    },
+};
 
 const cartItems = [
     { slug: "digital-stethoscope-pro", name: "Digital Stethoscope Pro", price: 129.99, qty: 1, img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" },

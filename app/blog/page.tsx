@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+
+export const metadata: Metadata = {
+    title: "Healthcare Blog",
+    description:
+        "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.",
+    alternates: {
+        canonical: "/blog",
+    },
+    openGraph: {
+        title: "Healthcare Blog",
+        description:
+            "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.",
+        url: "/blog",
+        type: "website",
+    },
+};
 
 const posts = [
     { slug: "mental-wellness-in-healthcare", img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop", date: "15 Jan, 2024", cat: "Health", title: "Best Practices for Mental Wellness in Healthcare" },

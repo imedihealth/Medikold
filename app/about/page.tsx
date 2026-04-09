@@ -1,7 +1,24 @@
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+    title: "About Medikold",
+    description:
+        "Learn about Medikold's home healthcare mission, service quality standards, and trusted medical support across Jodhpur.",
+    alternates: {
+        canonical: "/about",
+    },
+    openGraph: {
+        title: "About Medikold",
+        description:
+            "Learn about Medikold's home healthcare mission, service quality standards, and trusted medical support across Jodhpur.",
+        url: "/about",
+        type: "website",
+    },
+};
 
 export default function AboutPage() {
     return (

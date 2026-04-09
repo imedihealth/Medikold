@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+
+export const metadata: Metadata = {
+    title: "Medical Products",
+    description:
+        "Browse Medikold medical products and home healthcare supplies including monitoring devices and essential kits.",
+    alternates: {
+        canonical: "/product",
+    },
+    openGraph: {
+        title: "Medical Products",
+        description:
+            "Browse Medikold medical products and home healthcare supplies including monitoring devices and essential kits.",
+        url: "/product",
+        type: "website",
+    },
+};
 
 const products = [
     { slug: "digital-stethoscope-pro", name: "Digital Stethoscope Pro", price: "$129.99", oldPrice: "$159.99", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop" },

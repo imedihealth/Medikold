@@ -1,0 +1,125 @@
+import type { MetadataRoute } from "next";
+import { BUSINESS_URL } from "@/lib/business-config";
+
+const BASE_URL = BUSINESS_URL.replace(/\/$/, "");
+
+const STATIC_ROUTES: Array<{
+  path: string;
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+  priority: number;
+}> = [
+  { path: "/", changeFrequency: "daily", priority: 1 },
+  { path: "/about", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/appointment", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/contact", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/doctor", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/homecare", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/medical-equipment", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/pharmacy", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/product", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/project", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/service", changeFrequency: "weekly", priority: 0.9 },
+];
+
+const BLOG_SLUGS = [
+  "mental-wellness-in-healthcare",
+  "minimally-invasive-surgery-advances",
+  "heart-disease-prevention-strategies",
+  "childhood-vaccination-guide",
+  "diet-and-chronic-disease-management",
+  "home-nursing-visit-guide",
+  "safe-prescription-delivery-jodhpur",
+  "managing-diabetes-at-home",
+];
+
+const DOCTOR_SLUGS = [
+  "dr-rajan-mehta",
+  "dr-priya-sharma",
+  "dr-arvind-kumar",
+  "dr-kavya-iyer",
+  "dr-sunita-rathore",
+  "dr-harpreet-singh",
+];
+
+const SERVICE_SLUGS = [
+  "nursing-home-care",
+  "doctor-home-visit",
+  "ecg-at-home",
+  "pharmacy-services",
+  "lab-services",
+  "rehabilitation",
+];
+
+const PRODUCT_SLUGS = [
+  "digital-stethoscope-pro",
+  "blood-pressure-monitor",
+  "pulse-oximeter",
+  "medical-thermometer",
+  "glucometer-kit",
+  "first-aid-kit",
+];
+
+const PROJECT_SLUGS = [
+  "advanced-heart-surgery-center",
+  "mri-diagnostic-imaging-lab",
+  "childrens-wellness-center",
+  "brain-and-spine-institute",
+  "cancer-treatment-center",
+  "physical-therapy-and-rehab",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
+    url: `${BASE_URL}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
+
+  const blogEntries: MetadataRoute.Sitemap = BLOG_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/blog/${slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const doctorEntries: MetadataRoute.Sitemap = DOCTOR_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/doctor/${slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const serviceEntries: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/service/${slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const productEntries: MetadataRoute.Sitemap = PRODUCT_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/product/${slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const projectEntries: MetadataRoute.Sitemap = PROJECT_SLUGS.map((slug) => ({
+    url: `${BASE_URL}/project/${slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [
+    ...staticEntries,
+    ...doctorEntries,
+    ...blogEntries,
+    ...serviceEntries,
+    ...productEntries,
+    ...projectEntries,
+  ];
+}

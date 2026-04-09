@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
@@ -10,6 +12,25 @@ type ServiceSlugPageProps = {
     };
 };
 
+const SERVICE_ENTRIES = [
+    { slug: "nursing-home-care", name: "Nursing Home Care" },
+    { slug: "doctor-home-visit", name: "Doctor Home Visit" },
+    { slug: "ecg-at-home", name: "ECG at Home" },
+    { slug: "pharmacy-services", name: "Pharmacy Services" },
+    { slug: "lab-services", name: "Lab Services" },
+    { slug: "rehabilitation", name: "Rehabilitation" },
+];
+
+const SERVICE_BY_SLUG = new Map(
+    SERVICE_ENTRIES.map((entry) => [entry.slug, entry])
+);
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return SERVICE_ENTRIES.map((entry) => ({ slug: entry.slug }));
+}
+
 function formatSlug(slug: string) {
     return decodeURIComponent(slug)
         .split("-")
@@ -18,8 +39,39 @@ function formatSlug(slug: string) {
         .join(" ");
 }
 
+export function generateMetadata({ params }: ServiceSlugPageProps): Metadata {
+    const matchedService = SERVICE_BY_SLUG.get(params.slug);
+    const serviceName = matchedService?.name ?? formatSlug(params.slug);
+    const description = `Learn about ${serviceName.toLowerCase()} with Medikold and request home healthcare support in Jodhpur.`;
+
+    return {
+        title: serviceName,
+        description,
+        alternates: {
+            canonical: `/service/${params.slug}`,
+        },
+        openGraph: {
+            title: serviceName,
+            description,
+            url: `/service/${params.slug}`,
+            type: "article",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: serviceName,
+            description,
+        },
+    };
+}
+
 export default function ServiceSlugPage({ params }: ServiceSlugPageProps) {
-    const serviceName = formatSlug(params.slug);
+    const matchedService = SERVICE_BY_SLUG.get(params.slug);
+
+    if (!matchedService) {
+        notFound();
+    }
+
+    const serviceName = matchedService.name;
 
     return (
         <PageShell>
