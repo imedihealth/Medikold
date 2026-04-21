@@ -1,5 +1,10 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS_URL } from "@/lib/business-config";
+import {
+  BLOG_POSTS_PER_PAGE,
+  fetchAllBlogSlugs,
+  fetchBlogPosts,
+} from "@/lib/blog-seo";
 
 const BASE_URL = BUSINESS_URL.replace(/\/$/, "");
 
@@ -20,17 +25,6 @@ const STATIC_ROUTES: Array<{
   { path: "/product", changeFrequency: "weekly", priority: 0.8 },
   { path: "/project", changeFrequency: "weekly", priority: 0.7 },
   { path: "/service", changeFrequency: "weekly", priority: 0.9 },
-];
-
-const BLOG_SLUGS = [
-  "mental-wellness-in-healthcare",
-  "minimally-invasive-surgery-advances",
-  "heart-disease-prevention-strategies",
-  "childhood-vaccination-guide",
-  "diet-and-chronic-disease-management",
-  "home-nursing-visit-guide",
-  "safe-prescription-delivery-jodhpur",
-  "managing-diabetes-at-home",
 ];
 
 const DOCTOR_SLUGS = [
@@ -69,8 +63,15 @@ const PROJECT_SLUGS = [
   "physical-therapy-and-rehab",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
+
+  const [blogSlugs, blogMeta] = await Promise.all([
+    fetchAllBlogSlugs(),
+    fetchBlogPosts({ page: 1, limit: BLOG_POSTS_PER_PAGE }),
+  ]);
+
+  const totalBlogPages = Math.max(1, blogMeta.totalPages || 1);
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
@@ -79,12 +80,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const blogEntries: MetadataRoute.Sitemap = BLOG_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/blog/${slug}`,
+  const blogEntries: MetadataRoute.Sitemap = blogSlugs.map((entry) => ({
+    url: `${BASE_URL}/blog/${entry.slug}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
+
+  const blogPaginationEntries: MetadataRoute.Sitemap = Array.from(
+    { length: Math.max(0, totalBlogPages - 1) },
+    (_, index) => ({
+      url: `${BASE_URL}/blog/page/${index + 2}`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    })
+  );
 
   const doctorEntries: MetadataRoute.Sitemap = DOCTOR_SLUGS.map((slug) => ({
     url: `${BASE_URL}/doctor/${slug}`,
@@ -118,6 +129,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticEntries,
     ...doctorEntries,
     ...blogEntries,
+    ...blogPaginationEntries,
     ...serviceEntries,
     ...productEntries,
     ...projectEntries,

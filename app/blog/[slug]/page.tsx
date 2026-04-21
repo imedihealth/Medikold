@@ -1,105 +1,142 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
+import {
+    buildBlogPostPath,
+    buildCanonicalUrl,
+    buildBlogPostingSchema,
+    buildBreadcrumbSchema,
+    calculateReadingTime,
+    extractFaqItems,
+    fetchAllBlogSlugs,
+    fetchBlogBySlug,
+    fetchBlogPosts,
+    formatDisplayDate,
+    processBlogHtml,
+} from "@/lib/blog-seo";
+
+export const revalidate = 60;
 
 type BlogSlugPageProps = {
-    params: {
-        slug: string;
-    };
+    params: Promise<{ slug: string }>;
 };
 
-const BLOG_ENTRIES = [
-    {
-        slug: "mental-wellness-in-healthcare",
-        title: "Best Practices for Mental Wellness in Healthcare",
-    },
-    {
-        slug: "minimally-invasive-surgery-advances",
-        title: "Advances in Minimally Invasive Surgery",
-    },
-    {
-        slug: "heart-disease-prevention-strategies",
-        title: "Understanding Heart Disease Prevention Strategies",
-    },
-    {
-        slug: "childhood-vaccination-guide",
-        title: "Childhood Vaccination: What Parents Need to Know",
-    },
-    {
-        slug: "diet-and-chronic-disease-management",
-        title: "The Role of Diet in Managing Chronic Diseases",
-    },
-    {
-        slug: "home-nursing-visit-guide",
-        title: "Home Nursing Visit Guide",
-    },
-    {
-        slug: "safe-prescription-delivery-jodhpur",
-        title: "Safe Prescription Delivery in Jodhpur",
-    },
-    {
-        slug: "managing-diabetes-at-home",
-        title: "Managing Diabetes at Home",
-    },
-];
-
-const BLOG_ENTRY_BY_SLUG = new Map(
-    BLOG_ENTRIES.map((entry) => [entry.slug, entry])
-);
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-    return BLOG_ENTRIES.map((entry) => ({ slug: entry.slug }));
+export async function generateStaticParams() {
+    const slugs = await fetchAllBlogSlugs();
+    return slugs.map((entry) => ({ slug: entry.slug }));
 }
 
-function formatSlug(slug: string) {
-    return decodeURIComponent(slug)
-        .split("-")
-        .filter(Boolean)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(" ");
-}
+export async function generateMetadata({ params }: BlogSlugPageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const response = await fetchBlogBySlug({ slug });
 
-export function generateMetadata({ params }: BlogSlugPageProps): Metadata {
-    const matchedEntry = BLOG_ENTRY_BY_SLUG.get(params.slug);
-    const articleTitle = matchedEntry?.title ?? formatSlug(params.slug);
-    const description = `Read ${articleTitle} on Medikold's blog for practical healthcare guidance and home care insights.`;
+    if (!response.success || !response.data) {
+        return {
+            title: "Blog Post Not Found",
+            description: "The requested blog post could not be found.",
+            robots: {
+                index: false,
+                follow: false,
+            },
+        };
+    }
+
+    const post = response.data;
+    const articleTitle = post.metaTitle || post.title;
+    const description = post.metaDescription || post.excerpt || `Read ${articleTitle} on Medikold's blog.`;
+    const canonicalPath = buildBlogPostPath(slug);
+    const canonicalUrl = buildCanonicalUrl(canonicalPath);
+    const keywords = Array.isArray(post.keywords)
+        ? post.keywords.join(", ")
+        : typeof post.keywords === "string"
+            ? post.keywords
+            : undefined;
+    const imageUrl = post.coverImage || post.image || post.featuredImage;
 
     return {
         title: articleTitle,
         description,
+        keywords,
         alternates: {
-            canonical: `/blog/${params.slug}`,
+            canonical: canonicalUrl,
         },
         openGraph: {
             title: articleTitle,
             description,
-            url: `/blog/${params.slug}`,
+            url: canonicalUrl,
             type: "article",
+            images: imageUrl
+                ? [
+                    {
+                        url: imageUrl,
+                        alt: articleTitle,
+                    },
+                ]
+                : undefined,
         },
         twitter: {
             card: "summary_large_image",
             title: articleTitle,
             description,
+            images: imageUrl ? [imageUrl] : undefined,
         },
     };
 }
 
-export default function BlogSlugPage({ params }: BlogSlugPageProps) {
-    const matchedEntry = BLOG_ENTRY_BY_SLUG.get(params.slug);
+export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
+    const { slug } = await params;
+    const response = await fetchBlogBySlug({ slug });
 
-    if (!matchedEntry) {
+    if (!response.success || !response.data) {
         notFound();
     }
 
-    const articleTitle = matchedEntry.title;
+    const post = response.data;
+    const articleTitle = post.title;
+    const { safeHtml } = processBlogHtml(post.content || "");
+    const readingTime = calculateReadingTime(safeHtml);
+    const faqItems = extractFaqItems(post, safeHtml);
+
+    const canonicalPath = buildBlogPostPath(slug);
+    const canonicalUrl = buildCanonicalUrl(canonicalPath);
+    const breadcrumbItems = [
+        { name: "Home", url: buildCanonicalUrl("/") },
+        { name: "Blog", url: buildCanonicalUrl("/blog") },
+        { name: articleTitle, url: canonicalUrl },
+    ];
+
+    const blogPostingSchema = buildBlogPostingSchema({ post, canonicalUrl });
+    const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+    const faqSchema = faqItems.length
+        ? {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqItems.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: item.answer,
+                },
+            })),
+        }
+        : null;
+
+    const relatedPostsResponse = await fetchBlogPosts({ page: 1, limit: 4 });
+    const relatedPosts = relatedPostsResponse.data.filter((entry) => entry.slug !== post.slug).slice(0, 3);
+
+    const featureImage = post.coverImage || post.image || post.featuredImage;
 
     return (
         <PageShell>
             <main>
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }} />
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+                {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
+
                 <Breadcrumb
                     title={articleTitle}
                     items={[
@@ -115,19 +152,56 @@ export default function BlogSlugPage({ params }: BlogSlugPageProps) {
                         <div className="row gy-50">
                             <div className="col-xxl-8 col-xl-8 col-lg-8">
                                 <div className="blog-details-wrapper">
-                                    <div className="blog-details-thumb w-img mb-40">
-                                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop" alt={`${articleTitle} cover image`} />
-                                    </div>
+                                    {featureImage && (
+                                        <div className="blog-details-thumb w-img mb-40">
+                                            <img src={featureImage} alt={`${articleTitle} cover image`} />
+                                        </div>
+                                    )}
                                     <div className="blog-details-content">
                                         <div className="blog-meta d-flex align-items-center gap-3 mb-20">
-                                            <span><i className="fa-regular fa-calendar"></i> January 15, 2024</span>
-                                            <span><i className="fa-regular fa-user"></i> Medikold Editorial Team</span>
-                                            <span><i className="fa-regular fa-tag"></i> Health</span>
+                                            <span><i className="fa-regular fa-calendar"></i> {formatDisplayDate(post.createdAt) || "Latest"}</span>
+                                            <span><i className="fa-regular fa-user"></i> {post.author || "Medikold Editorial Team"}</span>
+                                            <span><i className="fa-regular fa-tag"></i> {post.category || "Health"}</span>
+                                            <span><i className="fa-regular fa-clock"></i> {readingTime} min read</span>
                                         </div>
                                         <h2>{articleTitle}</h2>
-                                        <p className="mt-20">This article provides practical guidance from our care team to help families make safer and more informed healthcare decisions at home.</p>
-                                        <p>Every recommendation is designed to be simple to follow, clinically relevant, and useful for daily life in Jodhpur and surrounding areas.</p>
+                                        {post.excerpt && <p className="mt-20">{post.excerpt}</p>}
+                                        <div dangerouslySetInnerHTML={{ __html: safeHtml }} />
                                     </div>
+
+                                    {relatedPosts.length > 0 && (
+                                        <div className="mt-40">
+                                            <h4 className="mb-20">Related Articles</h4>
+                                            <div className="row gy-4">
+                                                {relatedPosts.map((entry) => (
+                                                    <div className="col-md-4" key={entry._id || entry.slug}>
+                                                        <div className="blog-item">
+                                                            <div className="blog-content">
+                                                                <h6>
+                                                                    <Link href={`/blog/${entry.slug}`}>{entry.title}</Link>
+                                                                </h6>
+                                                                <p>{entry.excerpt || entry.metaDescription || "Read this article"}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {faqItems.length > 0 && (
+                                        <section className="mt-40" aria-labelledby="faq-heading">
+                                            <h4 id="faq-heading" className="mb-20">Frequently Asked Questions</h4>
+                                            <div className="space-y-4">
+                                                {faqItems.map((item) => (
+                                                    <div key={item.question} className="mb-20">
+                                                        <h6>{item.question}</h6>
+                                                        <p>{item.answer}</p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </section>
+                                    )}
                                 </div>
                             </div>
                         </div>

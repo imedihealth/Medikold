@@ -1,33 +1,46 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import {
+    BLOG_POSTS_PER_PAGE,
+    buildBlogListPath,
+    buildCanonicalUrl,
+    fetchBlogPosts,
+    formatDisplayDate,
+} from "@/lib/blog-seo";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
     title: "Healthcare Blog",
     description:
         "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.",
     alternates: {
-        canonical: "/blog",
+        canonical: buildCanonicalUrl("/blog"),
     },
     openGraph: {
         title: "Healthcare Blog",
         description:
             "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.",
-        url: "/blog",
+        url: buildCanonicalUrl("/blog"),
         type: "website",
     },
 };
 
-const posts = [
-    { slug: "mental-wellness-in-healthcare", img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop", date: "15 Jan, 2024", cat: "Health", title: "Best Practices for Mental Wellness in Healthcare" },
-    { slug: "minimally-invasive-surgery-advances", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop", date: "18 Jan, 2024", cat: "Surgery", title: "Advances in Minimally Invasive Surgery" },
-    { slug: "heart-disease-prevention-strategies", img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop", date: "22 Jan, 2024", cat: "Cardiology", title: "Understanding Heart Disease Prevention Strategies" },
-    { slug: "childhood-vaccination-guide", img: "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop", date: "28 Jan, 2024", cat: "Pediatrics", title: "Childhood Vaccination: What Parents Need to Know" },
-    { slug: "diet-and-chronic-disease-management", img: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200&auto=format&fit=crop", date: "02 Feb, 2024", cat: "Nutrition", title: "The Role of Diet in Managing Chronic Diseases" },
-];
+export default async function BlogPage() {
+    const response = await fetchBlogPosts({ page: 1, limit: BLOG_POSTS_PER_PAGE });
+    const posts = response.data;
+    const totalPages = Math.max(1, response.totalPages || 1);
+    const categories = Array.from(
+        new Set(
+            posts
+                .map((post) => (post.category || "General").trim())
+                .filter(Boolean)
+        )
+    ).slice(0, 8);
 
-export default function BlogPage() {
     return (
         <PageShell>
             <main>
@@ -45,39 +58,65 @@ export default function BlogPage() {
                     <div className="container">
                         <div className="row gy-5">
                             <div className="col-xxl-8 col-xl-8 col-lg-8">
-                                {posts.map((post, i) => (
-                                    <div className="blog-item mb-40" key={i}>
+                                {posts.length === 0 && (
+                                    <div className="blog-item mb-40">
+                                        <div className="blog-content">
+                                            <h4>Blog articles are loading</h4>
+                                            <p>We could not fetch blog data right now. Please try again in a moment.</p>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {posts.map((post) => (
+                                    <div className="blog-item mb-40" key={post._id || post.slug}>
                                         <div className="blog-thumb w-img">
-                                            <a href={`/blog/${post.slug}`}>
-                                                <img src={post.img} alt={`${post.title} cover image`} />
-                                            </a>
+                                            <Link href={`/blog/${post.slug}`}>
+                                                <img
+                                                    src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop"}
+                                                    alt={`${post.title} cover image`}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                />
+                                            </Link>
                                         </div>
                                         <div className="blog-content">
                                             <div className="blog-meta d-flex align-items-center gap-3 mb-15">
-                                                <span><i className="fa-regular fa-calendar"></i> {post.date}</span>
-                                                <span><i className="fa-regular fa-tag"></i> {post.cat}</span>
+                                                <span><i className="fa-regular fa-calendar"></i> {formatDisplayDate(post.createdAt) || "Updated recently"}</span>
+                                                <span><i className="fa-regular fa-tag"></i> {post.category || "General"}</span>
                                             </div>
-                                            <h4><a href={`/blog/${post.slug}`}>{post.title}</a></h4>
-                                            <p>Discover the latest advancements in telehealth, mental wellness strategies, and preventive medicine designed to keep your family healthy year-round.</p>
-                                            <a href={`/blog/${post.slug}`} className="blog-link">
+                                            <h4><Link href={`/blog/${post.slug}`}>{post.title}</Link></h4>
+                                            <p>{post.excerpt || post.metaDescription || "Read practical healthcare insights and guidance from the Medikold team."}</p>
+                                            <Link href={`/blog/${post.slug}`} className="blog-link">
                                                 Read More <i className="fa-regular fa-angle-right"></i>
-                                            </a>
+                                            </Link>
                                         </div>
                                     </div>
                                 ))}
 
                                 {/* Pagination */}
-                                <div className="basic-pagination mt-10 mb-50">
-                                    <nav>
-                                        <ul>
-                                            <li><a href="#"><i className="fa-regular fa-angle-left"></i></a></li>
-                                            <li className="active"><a href="#">1</a></li>
-                                            <li><a href="#">2</a></li>
-                                            <li><a href="#">3</a></li>
-                                            <li><a href="#"><i className="fa-regular fa-angle-right"></i></a></li>
-                                        </ul>
-                                    </nav>
-                                </div>
+                                {totalPages > 1 && (
+                                    <div className="basic-pagination mt-10 mb-50">
+                                        <nav>
+                                            <ul>
+                                                <li>
+                                                    <Link href={buildBlogListPath(1)} aria-label="Go to first page">
+                                                        <i className="fa-regular fa-angle-left"></i>
+                                                    </Link>
+                                                </li>
+                                                {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => (
+                                                    <li key={pageNum} className={pageNum === 1 ? "active" : ""}>
+                                                        <Link href={buildBlogListPath(pageNum)}>{pageNum}</Link>
+                                                    </li>
+                                                ))}
+                                                <li>
+                                                    <Link href={buildBlogListPath(totalPages)} aria-label="Go to last page">
+                                                        <i className="fa-regular fa-angle-right"></i>
+                                                    </Link>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Sidebar */}
@@ -96,22 +135,22 @@ export default function BlogPage() {
                                     <div className="sidebar-widget sidebar-category mb-40">
                                         <div className="sidebar-widget-title"><h4>Categories</h4></div>
                                         <ul>
-                                            {["Cardiology (04)", "Neurology (06)", "Pediatrics (08)", "Surgery (03)", "Nutrition (05)"].map((c, i) => (
-                                                <li key={i}><a href="#">{c}</a></li>
+                                            {categories.map((category, i) => (
+                                                <li key={i}><span>{category}</span></li>
                                             ))}
                                         </ul>
                                     </div>
                                     {/* Recent Posts */}
                                     <div className="sidebar-widget sidebar-recent-post mb-40">
                                         <div className="sidebar-widget-title"><h4>Recent Post</h4></div>
-                                        {posts.slice(0, 3).map((post, i) => (
-                                            <div className="recent-post-item d-flex align-items-center gap-3 mb-20" key={i}>
+                                        {posts.slice(0, 3).map((post) => (
+                                            <div className="recent-post-item d-flex align-items-center gap-3 mb-20" key={post._id || post.slug}>
                                                 <div className="recent-post-thumb">
-                                                        <a href={`/blog/${post.slug}`}><img src={post.img} alt={`${post.title} thumbnail`} /></a>
+                                                        <Link href={`/blog/${post.slug}`}><img src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"} alt={`${post.title} thumbnail`} loading="lazy" decoding="async" /></Link>
                                                 </div>
                                                 <div className="recent-post-content">
-                                                    <span>{post.date}</span>
-                                                    <h6><a href={`/blog/${post.slug}`}>{post.title.substring(0, 40)}...</a></h6>
+                                                    <span>{formatDisplayDate(post.createdAt) || "Latest"}</span>
+                                                    <h6><Link href={`/blog/${post.slug}`}>{post.title.length > 42 ? `${post.title.substring(0, 42)}...` : post.title}</Link></h6>
                                                 </div>
                                             </div>
                                         ))}
@@ -120,8 +159,8 @@ export default function BlogPage() {
                                     <div className="sidebar-widget sidebar-tags">
                                         <div className="sidebar-widget-title"><h4>Popular Tags</h4></div>
                                         <div className="tagcloud">
-                                            {["Heart", "Surgery", "Pediatric", "Neurology", "Dental", "Eye Care", "Blood", "Cancer"].map((t, i) => (
-                                                <a href="#" key={i}>{t}</a>
+                                            {["Health", "Home Care", "Diagnostics", "Nursing", "Doctor Visit", "Wellness", "Preventive Care", "Medication"].map((t, i) => (
+                                                <span key={i}>{t}</span>
                                             ))}
                                         </div>
                                     </div>
