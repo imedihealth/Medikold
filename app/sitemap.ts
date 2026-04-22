@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS_URL } from "@/lib/business-config";
+import { DOCTOR_PROFILES } from "@/lib/doctors";
 import { SERVICE_PAGES } from "@/lib/services";
 import {
   BLOG_POSTS_PER_PAGE,
@@ -26,15 +27,6 @@ const STATIC_ROUTES: Array<{
   { path: "/product", changeFrequency: "weekly", priority: 0.8 },
   { path: "/project", changeFrequency: "weekly", priority: 0.7 },
   { path: "/service", changeFrequency: "weekly", priority: 0.9 },
-];
-
-const DOCTOR_SLUGS = [
-  "dr-rajan-mehta",
-  "dr-priya-sharma",
-  "dr-arvind-kumar",
-  "dr-kavya-iyer",
-  "dr-sunita-rathore",
-  "dr-harpreet-singh",
 ];
 
 const PRODUCT_SLUGS = [
@@ -89,8 +81,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  const doctorEntries: MetadataRoute.Sitemap = DOCTOR_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/doctor/${slug}`,
+  const doctorEntries: MetadataRoute.Sitemap = DOCTOR_PROFILES.map((doctor) => ({
+    url: `${BASE_URL}/doctor/${doctor.slug}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.7,

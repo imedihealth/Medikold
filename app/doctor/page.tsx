@@ -1,79 +1,69 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import { DOCTOR_PROFILES } from "@/lib/doctors";
 
 export const metadata: Metadata = {
-    title: "Doctors",
+    title: "Doctor Profile",
     description:
-        "Explore Medikold's doctor network for at-home consultations and specialist support in Jodhpur.",
+        "Explore the doctor profile available on Medikold for consultation support and specialist guidance.",
     alternates: {
         canonical: "/doctor",
     },
     openGraph: {
-        title: "Doctors",
+        title: "Doctor Profile",
         description:
-            "Explore Medikold's doctor network for at-home consultations and specialist support in Jodhpur.",
+            "View the available doctor profile and consultation details.",
         url: "/doctor",
         type: "website",
     },
 };
 
-const doctors = [
-    { slug: "dr-rajan-mehta", name: "Dr. Rajan Mehta", role: "Cardiologist", img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" },
-    { slug: "dr-priya-sharma", name: "Dr. Priya Sharma", role: "General Physician", img: "https://images.unsplash.com/photo-1594824432257-f679e95ce3a6?q=80&w=600&auto=format&fit=crop" },
-    { slug: "dr-arvind-kumar", name: "Dr. Arvind Kumar", role: "Orthopedic Surgeon", img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600&auto=format&fit=crop" },
-    { slug: "dr-kavya-iyer", name: "Dr. Kavya Iyer", role: "Pediatrician", img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600&auto=format&fit=crop" },
-    { slug: "dr-sunita-rathore", name: "Dr. Sunita Rathore", role: "Dermatologist", img: "https://images.unsplash.com/photo-1622902046580-2b47f47f5471?q=80&w=600&auto=format&fit=crop" },
-    { slug: "dr-harpreet-singh", name: "Dr. Harpreet Singh", role: "General Surgeon", img: "https://images.unsplash.com/photo-1612276529731-4b21494e6d71?q=80&w=600&auto=format&fit=crop" },
-];
-
 export default function DoctorPage() {
+    const doctor = DOCTOR_PROFILES[0];
+
     return (
         <PageShell>
             <main>
                 <Breadcrumb
-                    title="Our Doctors"
+                    title="Doctor Profile"
                     items={[
                         { label: "Home", href: "/" },
                         { label: "Doctor" },
                     ]}
-                    bgImage="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1920&auto=format&fit=crop"
+                    bgImage={doctor.coverImage}
                 />
 
                 {/* Team area start */}
                 <section className="team-area section-space">
                     <div className="container">
                         <div className="row section-title-spacing justify-content-center">
-                            <div className="col-xxl-5 col-xl-5 col-lg-6">
+                            <div className="col-xxl-7 col-xl-8 col-lg-8">
                                 <div className="section-title-wrapper-2 text-center">
-                                    <span className="section-subtitle-2 mb-15">Our Team</span>
-                                    <h2 className="section-title">Meet Our Expert Doctors</h2>
+                                    <span className="section-subtitle-2 mb-15">Doctor Profile</span>
+                                    <h2 className="section-title">Available Consultation Specialist</h2>
                                 </div>
                             </div>
                         </div>
-                        <div className="row gy-5">
-                            {doctors.map((doc, i) => (
-                                <div className="col-xxl-4 col-xl-4 col-lg-4 col-md-6" key={i}>
-                                    <div className="team-item">
-                                        <div className="team-thumb w-img">
-                                            <a href={`/doctor/${doc.slug}`}>
-                                                <img src={doc.img} alt={doc.name} />
-                                            </a>
-                                        </div>
-                                        <div className="team-content">
-                                            <h4><a href={`/doctor/${doc.slug}`}>{doc.name}</a></h4>
-                                            <span>{doc.role}</span>
-                                            <div className="team-social">
-                                                <a href="#"><i className="fa-brands fa-facebook-f"></i></a>
-                                                <a href="#"><i className="fa-brands fa-twitter"></i></a>
-                                                <a href="#"><i className="fa-brands fa-linkedin-in"></i></a>
-                                                <a href="#"><i className="fa-brands fa-instagram"></i></a>
-                                            </div>
-                                        </div>
+                        <div className="row gy-5 justify-content-center">
+                            <div className="col-xxl-5 col-xl-6 col-lg-7 col-md-10">
+                                <div className="team-item">
+                                    <div className="team-thumb w-img">
+                                        <Link href={`/doctor/${doctor.slug}`}>
+                                            <img src={doctor.image} alt={doctor.name} />
+                                        </Link>
+                                    </div>
+                                    <div className="team-content">
+                                        <h4>
+                                            <Link href={`/doctor/${doctor.slug}`}>{doctor.name}</Link>
+                                        </h4>
+                                        <span>{doctor.role}</span>
+                                        <p className="mt-3 mb-0">{doctor.credentials}</p>
                                     </div>
                                 </div>
-                            ))}
+                            </div>
                         </div>
                     </div>
                 </section>

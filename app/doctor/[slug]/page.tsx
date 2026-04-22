@@ -3,111 +3,182 @@ import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
+import { SchemaScript } from "../../components/SchemaScript";
+import { BUSINESS_URL } from "@/lib/business-config";
+import {
+  DOCTOR_PROFILES,
+  DOCTOR_PROFILE_BY_SLUG,
+  buildDoctorCanonicalUrl,
+} from "@/lib/doctors";
+import {
+  generateBreadcrumbSchema,
+} from "@/lib/schema";
+import type { BreadcrumbItem, LDJsonSchema } from "@/lib/schema";
 
 type DoctorSlugPageProps = {
-    params: {
-        slug: string;
-    };
+  params: Promise<{ slug: string }>;
 };
 
-const DOCTOR_ENTRIES = [
-    { slug: "dr-rajan-mehta", name: "Dr. Rajan Mehta" },
-    { slug: "dr-priya-sharma", name: "Dr. Priya Sharma" },
-    { slug: "dr-arvind-kumar", name: "Dr. Arvind Kumar" },
-    { slug: "dr-kavya-iyer", name: "Dr. Kavya Iyer" },
-    { slug: "dr-sunita-rathore", name: "Dr. Sunita Rathore" },
-    { slug: "dr-harpreet-singh", name: "Dr. Harpreet Singh" },
-];
-
-const DOCTOR_BY_SLUG = new Map(
-    DOCTOR_ENTRIES.map((entry) => [entry.slug, entry])
-);
-
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
-    return DOCTOR_ENTRIES.map((entry) => ({ slug: entry.slug }));
+  return DOCTOR_PROFILES.map((doctor) => ({ slug: doctor.slug }));
 }
 
-function formatDoctorName(slug: string) {
-    const cleaned = decodeURIComponent(slug)
-        .split("-")
-        .filter(Boolean)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(" ");
+export async function generateMetadata({ params }: DoctorSlugPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const doctor = DOCTOR_PROFILE_BY_SLUG.get(slug);
 
-    return cleaned.startsWith("Dr ") ? cleaned.replace("Dr ", "Dr. ") : cleaned;
-}
-
-export function generateMetadata({ params }: DoctorSlugPageProps): Metadata {
-    const matchedDoctor = DOCTOR_BY_SLUG.get(params.slug);
-    const doctorName = matchedDoctor?.name ?? formatDoctorName(params.slug);
-    const description = `${doctorName} is available for trusted at-home medical consultation through Medikold in Jodhpur.`;
-
+  if (!doctor) {
     return {
-        title: doctorName,
-        description,
-        alternates: {
-            canonical: `/doctor/${params.slug}`,
-        },
-        openGraph: {
-            title: doctorName,
-            description,
-            url: `/doctor/${params.slug}`,
-            type: "profile",
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: doctorName,
-            description,
-        },
+      title: "Doctor Profile Not Found",
+      description: "The requested doctor profile could not be found.",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
+  }
+
+  const canonicalUrl = buildDoctorCanonicalUrl(doctor.slug);
+  const title = `${doctor.name} | Doctor Profile`;
+
+  return {
+    title,
+    description: doctor.description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description: doctor.description,
+      url: canonicalUrl,
+      type: "profile",
+      images: [
+        {
+          url: doctor.image,
+          alt: doctor.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: doctor.description,
+      images: [doctor.image],
+    },
+  };
 }
 
-export default function DoctorSlugPage({ params }: DoctorSlugPageProps) {
-    const matchedDoctor = DOCTOR_BY_SLUG.get(params.slug);
+export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
+  const { slug } = await params;
+  const doctor = DOCTOR_PROFILE_BY_SLUG.get(slug);
 
-    if (!matchedDoctor) {
-        notFound();
-    }
+  if (!doctor) {
+    notFound();
+  }
 
-    const doctorName = matchedDoctor.name;
+  const canonicalUrl = buildDoctorCanonicalUrl(doctor.slug);
 
-    return (
-        <PageShell>
-            <main>
-                <Breadcrumb
-                    title={doctorName}
-                    items={[
-                        { label: "Home", href: "/" },
-                        { label: "Doctor", href: "/doctor" },
-                        { label: doctorName },
-                    ]}
-                    bgImage="https://images.unsplash.com/photo-1551076805-e1869043e560?q=80&w=1920&auto=format&fit=crop"
-                />
+  const breadcrumbItems: BreadcrumbItem[] = [
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Doctor", url: `${BUSINESS_URL}/doctor` },
+    { label: doctor.name, url: canonicalUrl },
+  ];
 
-                <section className="doctor-details-area section-space">
-                    <div className="container">
-                        <div className="row gy-50">
-                            <div className="col-xxl-4 col-xl-4 col-lg-4">
-                                <div className="doctor-details-thumb w-img">
-                                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=600&auto=format&fit=crop" alt={doctorName} className="w-full object-cover rounded-xl" />
-                                </div>
-                            </div>
-                            <div className="col-xxl-8 col-xl-8 col-lg-8">
-                                <div className="doctor-details-content">
-                                    <h2 className="doctor-name">{doctorName}</h2>
-                                    <span className="doctor-designation">Home Consultation Specialist</span>
-                                    <p className="mt-20">{doctorName} provides personalized, evidence-based care with a strong focus on patient education, preventive medicine, and continuity of treatment at home.</p>
-                                    <p>Appointments are available for both routine follow-up and urgent consultation based on case priority.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+  const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbItems);
 
-                <Newsletter />
-            </main>
-        </PageShell>
-    );
+  const physicianSchema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    name: doctor.name,
+    url: canonicalUrl,
+    image: doctor.image,
+    description: doctor.description,
+    medicalSpecialty: doctor.expertise,
+    worksFor: {
+      "@type": "MedicalBusiness",
+      name: "Medikold",
+      url: BUSINESS_URL,
+    },
+  };
+
+  return (
+    <PageShell>
+      <main>
+        <SchemaScript
+          schema={[breadcrumbSchema, physicianSchema]}
+          id="doctor-profile-schema"
+        />
+
+        <Breadcrumb
+          title={doctor.name}
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Doctor", href: "/doctor" },
+            { label: doctor.name },
+          ]}
+          bgImage={doctor.coverImage}
+        />
+
+        <section className="doctor-details-area section-space">
+          <div className="container">
+            <div className="row gy-50 align-items-center">
+              <div className="col-xxl-4 col-xl-4 col-lg-5">
+                <div className="doctor-details-thumb w-img">
+                  <img
+                    src={doctor.image}
+                    alt={doctor.name}
+                    className="w-full object-cover rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="col-xxl-8 col-xl-8 col-lg-7">
+                <div className="doctor-details-content">
+                  <h1 className="doctor-name">{doctor.name}</h1>
+                  <span className="doctor-designation">{doctor.role}</span>
+                  <p className="mt-20 mb-10">{doctor.credentials}</p>
+                  <p>{doctor.description}</p>
+                  <p className="mb-0"><strong>Experience:</strong> {doctor.experience}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="row gy-30 mt-10">
+              <div className="col-xxl-6 col-xl-6 col-lg-6">
+                <div className="about-content p-30 rounded-xl border border-[#e5e7eb] bg-white">
+                  <h4 className="mb-20">Key Expertise</h4>
+                  <ul className="list-disc pl-5 space-y-1">
+                    {doctor.expertise.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="col-xxl-6 col-xl-6 col-lg-6">
+                <div className="about-content p-30 rounded-xl border border-[#e5e7eb] bg-white">
+                  <h4 className="mb-20">Education & Locations</h4>
+                  <ul className="list-disc pl-5 space-y-1 mb-20">
+                    {doctor.education.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <ul className="list-disc pl-5 space-y-1">
+                    {doctor.locations.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Newsletter />
+      </main>
+    </PageShell>
+  );
 }
