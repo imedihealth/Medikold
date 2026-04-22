@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS_URL } from "@/lib/business-config";
+import { SERVICE_PAGES } from "@/lib/services";
 import {
   BLOG_POSTS_PER_PAGE,
   fetchAllBlogSlugs,
@@ -34,15 +35,6 @@ const DOCTOR_SLUGS = [
   "dr-kavya-iyer",
   "dr-sunita-rathore",
   "dr-harpreet-singh",
-];
-
-const SERVICE_SLUGS = [
-  "nursing-home-care",
-  "doctor-home-visit",
-  "ecg-at-home",
-  "pharmacy-services",
-  "lab-services",
-  "rehabilitation",
 ];
 
 const PRODUCT_SLUGS = [
@@ -104,8 +96,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const serviceEntries: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/service/${slug}`,
+  const serviceEntries: MetadataRoute.Sitemap = SERVICE_PAGES.map((service) => ({
+    url: `${BASE_URL}/service/${service.slug}`,
     lastModified,
     changeFrequency: "weekly",
     priority: 0.8,

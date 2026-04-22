@@ -5,6 +5,7 @@ import Newsletter from "../components/Newsletter";
 import Link from "next/link";
 import ServiceFaq from "./ServiceFaq";
 import { SchemaScript } from "../components/SchemaScript";
+import { SERVICE_PAGES } from "@/lib/services";
 import {
   generateFAQSchema,
   generateBreadcrumbSchema,
@@ -28,14 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default function ServicePage() {
-    const services = [
-        { slug: "nursing-home-care", img: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-1.svg", name: "Nursing Home Care", desc: "Expert nursing care from qualified professionals in the comfort of your home." },
-        { slug: "doctor-home-visit", img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-2.svg", name: "Doctor Home Visit", desc: "Get diagnosed and treated by vetted doctors without the hassle of visiting a clinic." },
-        { slug: "ecg-at-home", img: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-3.svg", name: "ECG at Home", desc: "Certified technicians perform safe and precise ECG tests with instant digital reports." },
-        { slug: "pharmacy-services", img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-4.svg", name: "Pharmacy Services", desc: "Order your medicines online and get them delivered to your doorstep quickly." },
-        { slug: "lab-services", img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-5.svg", name: "Lab Services", desc: "Hassle-free sample collection from your home for a wide range of diagnostic tests." },
-        { slug: "rehabilitation", img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop", icon: "service-icon-6.svg", name: "Rehabilitation", desc: "Customized physiotherapy and rehabilitation programs to help you recover faster." },
-    ];
+    const services = SERVICE_PAGES;
 
     // FAQ data in schema-ready format
     const servicePageFAQs: FAQItem[] = [
@@ -85,14 +79,14 @@ export default function ServicePage() {
                 <section className="bg-gray-50 py-24 md:py-32">
                     <div className="container mx-auto px-4 max-w-7xl">
                         <div className="mk-service-grid mb-16">
-                            {services.map((s, i) => (
-                                <article className="mk-service-card" key={i}>
+                            {services.map((s) => (
+                                <article className="mk-service-card" key={s.slug}>
                                     <Link href={`/service/${s.slug}`} className="mk-service-media">
-                                        <img src={s.img} alt={s.name} />
+                                        <img src={s.image} alt={s.name} />
                                         <h4 className="mk-service-title">{s.name}</h4>
                                     </Link>
                                     <div className="mk-service-body">
-                                        <p className="mk-service-copy">{s.desc}</p>
+                                        <p className="mk-service-copy">{s.shortDescription}</p>
                                         <Link href={`/service/${s.slug}`} className="mk-service-cta">
                                             Request this service
                                             <i className="fa-regular fa-arrow-right"></i>

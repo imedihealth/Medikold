@@ -2,58 +2,75 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { SERVICE_PAGES } from "@/lib/services";
 
-const serviceItems = [
-  {
-    title: "Nursing & Home Care",
-    desc: "Professional nursing care, delivered in your home.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-      </svg>
-    ),
-    color: "#E11D48",
-    bg: "#FFF1F2",
-    href: "/homecare",
-  },
-  {
-    title: "Pharmacy Delivery",
-    desc: "Medicines & wellness delivered in 60 mins.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="2" width="18" height="20" rx="2" ry="2" /><line x1="8" y1="10" x2="16" y2="10" /><line x1="12" y1="6" x2="12" y2="14" />
-      </svg>
-    ),
-    color: "#059669",
-    bg: "#ECFDF5",
-    href: "/pharmacy",
-  },
-  {
-    title: "Medical Equipment",
-    desc: "Rent or buy premium diagnostic equipment.",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" />
-      </svg>
-    ),
-    color: "#4B55FB",
-    bg: "#EEF2FF",
-    href: "/medical-equipment",
-  },
+const SERVICE_COLORS = [
+  { color: "#E11D48", bg: "#FFF1F2" },
+  { color: "#0EA5E9", bg: "#F0F9FF" },
+  { color: "#4B55FB", bg: "#EEF2FF" },
+  { color: "#059669", bg: "#ECFDF5" },
+  { color: "#D97706", bg: "#FFFBEB" },
+  { color: "#7C3AED", bg: "#F5F3FF" },
 ];
+
+const serviceItems = SERVICE_PAGES.map((service, index) => {
+  const accent = SERVICE_COLORS[index % SERVICE_COLORS.length];
+  const badge = service.name
+    .split(" ")
+    .map((word) => word.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  return {
+    title: service.name,
+    desc: service.shortDescription,
+    href: `/service/${service.slug}`,
+    color: accent.color,
+    bg: accent.bg,
+    badge,
+  };
+});
 
 export function ModernNavbar() {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeItem, setActiveItem] = useState<string | null>(null);
+  const servicesMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isServicesOpen) {
+      return;
+    }
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!servicesMenuRef.current?.contains(event.target as Node)) {
+        setIsServicesOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isServicesOpen]);
 
   return (
     <>
@@ -105,14 +122,18 @@ export function ModernNavbar() {
             <div className="hidden lg:flex items-center gap-1">
               {/* Services Trigger */}
               <div
-                className="relative"
+                ref={servicesMenuRef}
+                className="relative pb-3 -mb-3"
                 onMouseEnter={() => setIsServicesOpen(true)}
                 onMouseLeave={() => setIsServicesOpen(false)}
               >
                 <button
                   type="button"
                   onClick={() => setIsServicesOpen((open) => !open)}
+                  onFocus={() => setIsServicesOpen(true)}
                   className="mk-font-ui flex items-center gap-1.5 px-4 py-2 rounded-xl text-[14px] font-semibold transition-all duration-200"
+                  aria-expanded={isServicesOpen}
+                  aria-haspopup="menu"
                   style={{
                     color: isServicesOpen ? "#4B55FB" : "#475569",
                     background: isServicesOpen ? "#EEF2FF" : "transparent",
@@ -137,7 +158,7 @@ export function ModernNavbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.97 }}
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[500px] rounded-2xl p-4 z-[110]"
+                      className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[540px] rounded-2xl p-4 z-[110]"
                       style={{
                         background: "white",
                         border: "1px solid #F1F5F9",
@@ -145,10 +166,10 @@ export function ModernNavbar() {
                       }}
                     >
                       {/* Grid */}
-                      <div className="flex flex-col gap-1">
+                      <div className="grid grid-cols-1 gap-1">
                         {serviceItems.map((item) => (
                           <Link
-                            key={item.title}
+                            key={item.href}
                             href={item.href}
                             onMouseEnter={() => setActiveItem(item.title)}
                             onMouseLeave={() => setActiveItem(null)}
@@ -162,7 +183,7 @@ export function ModernNavbar() {
                               className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
                               style={{ background: item.bg, color: item.color }}
                             >
-                              {item.icon}
+                              <span className="mk-font-ui text-xs font-bold tracking-wide">{item.badge}</span>
                             </div>
                             <div className="pt-0.5">
                               <p
@@ -183,7 +204,7 @@ export function ModernNavbar() {
                       {/* Footer strip */}
                       <div className="mt-3 pt-3 border-t border-slate-50 flex items-center justify-between gap-4 px-2">
                         <p className="mk-font-ui text-[12px] text-slate-400 leading-snug">
-                          Comprehensive medical services delivered to your door.
+                          Explore all doorstep healthcare options available in Jodhpur.
                         </p>
                         <Link
                           href="/service"
@@ -285,7 +306,7 @@ export function ModernNavbar() {
               <p className="mk-font-ui text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-2">Services</p>
               {serviceItems.map((item) => (
                 <Link
-                  key={item.title}
+                  key={item.href}
                   href={item.href}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors"
                   onClick={() => setMobileOpen(false)}
@@ -294,9 +315,12 @@ export function ModernNavbar() {
                     className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                     style={{ background: item.bg, color: item.color }}
                   >
-                    {item.icon}
+                    <span className="mk-font-ui text-[11px] font-bold tracking-wide">{item.badge}</span>
                   </div>
-                  <span className="mk-font-ui text-[14px] font-semibold text-slate-800">{item.title}</span>
+                  <div>
+                    <p className="mk-font-ui text-[14px] font-semibold text-slate-800 leading-tight">{item.title}</p>
+                    <p className="mk-font-ui text-[12px] text-slate-500 leading-snug mt-0.5">{item.desc}</p>
+                  </div>
                 </Link>
               ))}
               <div className="my-2 border-t border-slate-100" />

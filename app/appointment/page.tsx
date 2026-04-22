@@ -1,96 +1,328 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import FaqAccordion from "../components/FaqAccordion";
+import { SchemaScript } from "../components/SchemaScript";
+import {
+    BUSINESS_EMAIL,
+    BUSINESS_NAME,
+    BUSINESS_PHONE,
+    BUSINESS_URL,
+} from "@/lib/business-config";
+import { SERVICE_PAGES } from "@/lib/services";
+import {
+    generateBreadcrumbSchema,
+    generateFAQSchema,
+} from "@/lib/schema";
+import type { BreadcrumbItem, FAQItem, LDJsonSchema } from "@/lib/schema";
 
-export default function KnowMorePage() {
+const APPOINTMENT_URL = `${BUSINESS_URL}/appointment`;
+const WHATSAPP_URL =
+    "https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20want%20to%20book%20an%20appointment";
+
+const appointmentFAQs: FAQItem[] = [
+    {
+        question: "How quickly can I get an appointment?",
+        answer:
+            "Most requests are confirmed the same day. For urgent care, our team prioritizes scheduling based on your condition and location.",
+    },
+    {
+        question: "Can I choose a specific service while booking?",
+        answer:
+            "Yes. You can select your required service in the form, and our coordinator will confirm details during the follow-up call.",
+    },
+    {
+        question: "Is home visit support available across Jodhpur?",
+        answer:
+            "We serve major residential areas in and around Jodhpur. Coverage is confirmed during booking.",
+    },
+    {
+        question: "What information should I keep ready?",
+        answer:
+            "Keep patient details, preferred date and time, previous prescriptions or reports, and your contact number ready for faster processing.",
+    },
+];
+
+export const metadata: Metadata = {
+    title: "Book Appointment",
+    description:
+        "Book a home healthcare appointment with Medikold in Jodhpur for nursing care, doctor visits, ECG, diagnostics, pharmacy, and rehabilitation services.",
+    alternates: {
+        canonical: "/appointment",
+    },
+    openGraph: {
+        title: "Book Home Healthcare Appointment | Medikold",
+        description:
+            "Schedule home healthcare appointments in Jodhpur for doctor consultation, nursing support, diagnostics, and rehabilitation.",
+        url: "/appointment",
+        type: "website",
+        images: [
+            {
+                url: "https://images.unsplash.com/photo-1612277795421-9bc7706a4a41?q=80&w=1600&auto=format&fit=crop",
+                alt: "Book appointment for home healthcare",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Book Home Healthcare Appointment | Medikold",
+        description:
+            "Schedule home healthcare appointments in Jodhpur for doctor consultation, nursing support, diagnostics, and rehabilitation.",
+        images: [
+            "https://images.unsplash.com/photo-1612277795421-9bc7706a4a41?q=80&w=1600&auto=format&fit=crop",
+        ],
+    },
+};
+
+export default function AppointmentPage() {
+    const breadcrumbItems: BreadcrumbItem[] = [
+        { label: "Home", url: BUSINESS_URL },
+        { label: "Appointment", url: APPOINTMENT_URL },
+    ];
+
+    const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbItems);
+    const faqSchema = generateFAQSchema(appointmentFAQs);
+
+    const appointmentPageSchema: LDJsonSchema = {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        name: "Book Home Healthcare Appointment",
+        description:
+            "Appointment booking page for Medikold home healthcare services in Jodhpur.",
+        url: APPOINTMENT_URL,
+        inLanguage: "en-IN",
+        isPartOf: {
+            "@type": "WebSite",
+            name: BUSINESS_NAME,
+            url: BUSINESS_URL,
+        },
+        about: {
+            "@type": "MedicalBusiness",
+            name: BUSINESS_NAME,
+            url: BUSINESS_URL,
+            telephone: BUSINESS_PHONE[0],
+            email: BUSINESS_EMAIL[0],
+            areaServed: "Jodhpur, Rajasthan",
+            availableService: SERVICE_PAGES.map((service) => ({
+                "@type": "MedicalBusiness",
+                name: service.name,
+                url: `${BUSINESS_URL}/service/${service.slug}`,
+            })),
+        },
+        potentialAction: {
+            "@type": "ReserveAction",
+            name: "Book Home Healthcare Appointment",
+            target: APPOINTMENT_URL,
+        },
+    };
+
+    const faqAccordionItems = appointmentFAQs.map((item, index) => ({
+        id: String(index + 1),
+        q: item.question,
+        a: item.answer,
+    }));
+
     return (
         <PageShell>
             <main>
+                <SchemaScript
+                    schema={[breadcrumbSchema, faqSchema, appointmentPageSchema]}
+                    id="appointment-page-schema"
+                />
+
                 <Breadcrumb
-                    title="Know More"
+                    title="Appointment"
                     items={[
                         { label: "Home", href: "/" },
-                        { label: "Know More" },
+                        { label: "Appointment" },
                     ]}
                     bgImage="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=1920&auto=format&fit=crop"
                 />
 
-                {/* Know More area start */}
-                <div
-                    className="Know More-area-start include-bg section-space"
-                    style={{ backgroundImage: "url('/assets/imgs/bg/about-bg.jpg')" }}
-                >
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-xxl-6 col-xl-6 col-lg-6">
-                                <div className="Know More-input-wrapper-2">
-                                    <form action="#">
-                                        <div className="row">
-                                            <div className="col-lg-6">
-                                                <div className="contact__from-input">
-                                                    <input type="text" placeholder="Full Name*" />
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-6">
-                                                <div className="contact__from-input">
-                                                    <input type="text" placeholder="Email Address*" />
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-6">
-                                                <div className="contact__from-input">
-                                                    <input type="tel" placeholder="Phone Number" />
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-6">
-                                                <div className="contact__from-input">
-                                                    <input type="date" />
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-12">
-                                                <div className="contact__select mb-20">
-                                                    <select>
-                                                        <option value="">Select Service</option>
-                                                        <option>Injections at home</option>
-                                                        <option>Dressing at home</option>
-                                                        <option>Post OP dressing at home</option>
-                                                        <option>Wound care</option>
-                                                        <option>Fracture care</option>
-                                                        <option>Stroke/ Paralysis care</option>
-                                                        <option>Cardiac care</option>
-                                                        <option>Cancer/ oncology care</option>
-                                                        <option>Rules tube feeding care</option>
-                                                        <option>Eye care</option>
-                                                        <option>Burn care</option>
-                                                        <option>Post transplant care</option>
-                                                        <option>Urinary catheter care, changing, new placement</option>
-                                                        <option>Post knee replacement care</option>
-                                                        <option>Colostomy care</option>
-                                                        <option>Urostomy care</option>
-                                                        <option>Diabetic care</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div className="col-lg-12">
-                                                <div className="contact__from-input">
-                                                    <textarea name="Message" placeholder="Your Message"></textarea>
-                                                </div>
-                                            </div>
-                                            <div className="col-12">
-                                                <button className="fill-btn" type="submit">
-                                                    <span className="fill-btn-inner">
-                                                        <span className="fill-btn-normal">submit now</span>
-                                                        <span className="fill-btn-hover">submit now</span>
-                                                    </span>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </form>
+                <section className="py-24 md:py-28">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+                            <div>
+                                <div className="mk-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-primary/10 text-theme-primary mb-5">
+                                    <i className="fa-regular fa-calendar-check text-xs"></i>
+                                    <span>Same-Day Availability</span>
                                 </div>
+                                <h1 className="mk-font-display text-4xl md:text-5xl lg:text-[60px] text-gray-900 leading-tight mb-5">
+                                    Book trusted healthcare visits at home
+                                </h1>
+                                <p className="mk-font-ui text-xl text-gray-500 leading-relaxed mb-8">
+                                    Schedule nursing, doctor visits, ECG, diagnostics, and rehabilitation support in minutes. Our care team confirms your request quickly and helps you with every next step.
+                                </p>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                                    <div className="rounded-2xl bg-white border border-gray-100 p-5 shadow-sm">
+                                        <p className="mk-font-ui text-sm text-gray-500 uppercase tracking-[0.08em] mb-2">Response Time</p>
+                                        <p className="mk-font-ui text-2xl font-bold text-gray-900 mb-1">Within 30 mins</p>
+                                        <p className="mk-font-ui text-gray-500 text-sm">Fast callback for booking confirmation.</p>
+                                    </div>
+                                    <div className="rounded-2xl bg-white border border-gray-100 p-5 shadow-sm">
+                                        <p className="mk-font-ui text-sm text-gray-500 uppercase tracking-[0.08em] mb-2">Coverage</p>
+                                        <p className="mk-font-ui text-2xl font-bold text-gray-900 mb-1">Across Jodhpur</p>
+                                        <p className="mk-font-ui text-gray-500 text-sm">Doorstep care in key localities.</p>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-4">
+                                    <a
+                                        href={`tel:${BUSINESS_PHONE[0].replace(/[^+\d]/g, "")}`}
+                                        className="mk-font-ui inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-theme-primary text-white text-lg font-semibold hover:bg-theme-secondary transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                                    >
+                                        Call {BUSINESS_PHONE[0]}
+                                        <i className="fa-regular fa-phone text-xs"></i>
+                                    </a>
+                                    <a
+                                        href={WHATSAPP_URL}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="mk-font-ui inline-flex items-center gap-2.5 h-12 px-7 rounded-full border border-theme-primary text-theme-primary text-lg font-semibold hover:bg-theme-primary hover:text-white transition-all duration-300"
+                                    >
+                                        WhatsApp Booking
+                                        <i className="fa-brands fa-whatsapp text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="rounded-[28px] bg-white border border-gray-100 shadow-[0_24px_70px_rgba(15,23,42,0.10)] p-6 md:p-8">
+                                <h2 className="mk-font-ui text-2xl md:text-3xl text-gray-900 font-bold mb-2">
+                                    Request an appointment
+                                </h2>
+                                <p className="mk-font-ui text-gray-500 mb-6">
+                                    Share your details and service need. Our coordinator will call you shortly.
+                                </p>
+
+                                <form className="grid grid-cols-1 md:grid-cols-2 gap-4" action="#" method="post">
+                                    <input type="text" name="fullName" placeholder="Full Name*" required />
+                                    <input type="tel" name="phone" placeholder="Phone Number*" required />
+                                    <input type="email" name="email" placeholder="Email Address" />
+                                    <input type="date" name="preferredDate" aria-label="Preferred date" />
+
+                                    <div className="md:col-span-2">
+                                        <select name="service" defaultValue="" required aria-label="Select service">
+                                            <option value="" disabled>
+                                                Select Service*
+                                            </option>
+                                            {SERVICE_PAGES.map((service) => (
+                                                <option key={service.slug} value={service.slug}>
+                                                    {service.name}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+
+                                    <div className="md:col-span-2">
+                                        <textarea
+                                            name="message"
+                                            placeholder="Tell us about the patient condition, age, and preferred time"
+                                        ></textarea>
+                                    </div>
+
+                                    <div className="md:col-span-2 mt-2">
+                                        <button className="fill-btn w-full md:w-auto" type="submit">
+                                            <span className="fill-btn-inner">
+                                                <span className="fill-btn-normal">
+                                                    Request Appointment <i className="fa-regular fa-angle-right ml-1"></i>
+                                                </span>
+                                                <span className="fill-btn-hover">
+                                                    Request Appointment <i className="fa-regular fa-angle-right ml-1"></i>
+                                                </span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <p className="mk-font-ui text-sm text-gray-500 mt-5 mb-0 leading-relaxed">
+                                    Need immediate support? Call
+                                    <a href={`tel:${BUSINESS_PHONE[0].replace(/[^+\d]/g, "")}`} className="text-theme-primary font-semibold ml-1 hover:text-theme-secondary">
+                                        {BUSINESS_PHONE[0]}
+                                    </a>
+                                    .
+                                </p>
                             </div>
                         </div>
                     </div>
-                </div>
-                {/* Know More area end */}
+                </section>
+
+                <section className="pb-24 md:pb-28">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="text-center max-w-3xl mx-auto mb-12">
+                            <div className="mk-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-secondary/10 text-theme-secondary mb-5">
+                                <i className="fa-regular fa-wave-pulse text-xs"></i>
+                                <span>Simple Process</span>
+                            </div>
+                            <h2 className="mk-font-display text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
+                                How appointment booking works
+                            </h2>
+                            <p className="mk-font-ui text-xl text-gray-500 leading-relaxed">
+                                A streamlined process to get healthcare at home with clear updates at every stage.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {[
+                                {
+                                    step: "01",
+                                    title: "Submit your request",
+                                    text: "Share patient details, preferred service, and convenient timing through the booking form.",
+                                },
+                                {
+                                    step: "02",
+                                    title: "Coordinator confirmation",
+                                    text: "Our team verifies your needs, confirms slot availability, and guides preparation before visit.",
+                                },
+                                {
+                                    step: "03",
+                                    title: "Care delivered at home",
+                                    text: "A trained professional visits your location and begins care as per clinical requirements.",
+                                },
+                            ].map((item) => (
+                                <article key={item.step} className="rounded-2xl bg-white border border-gray-100 shadow-sm p-7">
+                                    <p className="mk-font-ui text-sm uppercase tracking-[0.1em] text-theme-primary font-bold mb-3">
+                                        Step {item.step}
+                                    </p>
+                                    <h3 className="mk-font-ui text-2xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                                    <p className="mk-font-ui text-gray-500 leading-relaxed mb-0">{item.text}</p>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="pb-24 md:pb-28">
+                    <div className="container mx-auto px-4 max-w-7xl">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 lg:items-start">
+                            <div className="lg:col-span-5 lg:sticky lg:top-32">
+                                <div className="mk-eyebrow inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-theme-primary/10 text-theme-primary mb-5">
+                                    <i className="fa-solid fa-circle-question text-xs"></i>
+                                    <span>Appointment FAQ</span>
+                                </div>
+                                <h2 className="mk-font-display text-4xl md:text-5xl text-gray-900 leading-tight mb-5">
+                                    Common booking questions
+                                </h2>
+                                <p className="mk-font-ui text-xl text-gray-500 mb-8 leading-relaxed">
+                                    Quick answers about appointment timings, service selection, and visit preparation.
+                                </p>
+                                <Link
+                                    href="/service"
+                                    className="mk-font-ui inline-flex items-center gap-2.5 h-12 px-7 rounded-full bg-theme-primary text-white text-lg font-semibold hover:bg-theme-secondary transition-all duration-300"
+                                >
+                                    Explore Services
+                                    <i className="fa-regular fa-arrow-right text-xs"></i>
+                                </Link>
+                            </div>
+
+                            <div className="lg:col-span-7">
+                                <FaqAccordion initialOpenId="1" items={faqAccordionItems} />
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 <Newsletter />
             </main>
