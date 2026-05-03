@@ -515,41 +515,11 @@ export default function MedicalEquipmentPage() {
             </div>
           </div>
 
-<<<<<<< HEAD
-          <section className="bento-section">
-            <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-              <h2 style={{ fontFamily: 'Playfair Display', fontSize: '56px', letterSpacing: '-0.02em' }}>Essential Care</h2>
-              <p style={{ color: '#64748B', fontSize: '18px', marginTop: '10px' }}>Select a category to view available units for rent or purchase.</p>
-            </div>
-            
-            <div className="bento-grid">
-              {equipmentCategories.map((cat, i) => (
-                <div key={i} className="bento-card">
-                  <img src={cat.img} className="card-img" alt={cat.title} />
-                  <div className="card-content">
-                    <h3 style={{ fontSize: '28px', fontWeight: 700, marginBottom: '20px' }}>{cat.title}</h3>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 32px 0' }}>
-                      {cat.items.map((item, j) => (
-                        <li key={j} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px', color: '#475569', fontWeight: 500 }}>
-                          <CheckCircle2 size={18} color="#2563EB" /> {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link href="/about" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#2563EB', fontWeight: 700, textDecoration: 'none', fontSize: '16px' }}>
-                      Request Setup <ArrowRight size={20} />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-=======
           {/* Right — call to action */}
           <div className="flex flex-col justify-center px-[clamp(36px,6vw,88px)] py-[clamp(64px,8vw,112px)]">
             <p className="text-[clamp(15px,1.6vw,20px)] max-w-[380px] mb-[52px] leading-[1.55] font-light text-[#bbbbbb]">
               Inquire about integrating Meditek technologies into your clinical workflow.
             </p>
->>>>>>> 712f8f5 (feat: rebuild equipment showcase UI, add detailed specifications page, and add navbar link)
 
             <motion.div whileHover={{ x: 10 }} transition={{ type: "spring", stiffness: 400 }}>
               <Link
