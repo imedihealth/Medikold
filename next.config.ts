@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'encrypted-tbn0.gstatic.com' },
       { protocol: 'https', hostname: 'exosome-rna.com' },
       { protocol: 'https', hostname: 'endlessbeauty.clinic' },
+      { protocol: 'https', hostname: 'bodybybtl.com' },
+      { protocol: 'https', hostname: 'www.btlnet.co.in' },
+      { protocol: 'https', hostname: 'blogger.googleusercontent.com' },
+      { protocol: 'https', hostname: 'laboderm-skin.com' },
     ],
   },
 };
