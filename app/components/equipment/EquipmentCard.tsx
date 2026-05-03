@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface EquipmentCardProps {
   id: string;
@@ -76,18 +77,27 @@ export default function EquipmentCard({
       </div>
 
       <Link href={`/equipment/${id}`} className="overflow-hidden relative min-h-[400px] lg:min-h-[520px] block cursor-pointer">
-        <motion.img
-          src={image}
-          alt={name}
-          className="w-full h-full object-cover block grayscale-[15%] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
-        />
+        <motion.div
+          className="w-full h-full absolute inset-0 grayscale-[15%] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+        >
+          <Image
+            src={image}
+            alt={name}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </motion.div>
         
         <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-5 py-2.5 border-l-[3px] border-[#1c69d4]">
-          <img
-            src={logo}
-            alt={partner}
-            className="h-[18px] object-contain grayscale"
-          />
+          <div className="relative h-[18px] w-24">
+            <Image
+              src={logo}
+              alt={partner}
+              fill
+              className="object-contain object-left grayscale"
+            />
+          </div>
         </div>
       </Link>
     </motion.div>

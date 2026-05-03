@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import { equipmentMockData } from "../../data/equipment";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft, ArrowUpRight } from "lucide-react";
 
 interface EquipmentDetailPageProps {
@@ -58,11 +59,14 @@ export default async function EquipmentDetailPage({ params }: EquipmentDetailPag
               </div>
             </div>
             
-            <img
-              src={equipment.logo}
-              alt={equipment.partner}
-              className="h-8 object-contain grayscale mb-10 self-start"
-            />
+            <div className="relative h-8 w-32 mb-10 self-start">
+              <Image
+                src={equipment.logo}
+                alt={equipment.partner}
+                fill
+                className="object-contain object-left grayscale"
+              />
+            </div>
             
             <h1 className="font-light leading-[1.15] uppercase tracking-[0.01em] text-[clamp(40px,5vw,72px)] text-[#262626] mb-8">
               {equipment.name}
@@ -113,10 +117,13 @@ export default async function EquipmentDetailPage({ params }: EquipmentDetailPag
 
           {/* Image Panel */}
           <div className="relative min-h-[500px] lg:min-h-[800px]">
-            <img
+            <Image
               src={equipment.image}
               alt={equipment.name}
-              className="absolute inset-0 w-full h-full object-cover block grayscale-[15%] contrast-[1.06]"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover grayscale-[15%] contrast-[1.06]"
             />
           </div>
         </section>

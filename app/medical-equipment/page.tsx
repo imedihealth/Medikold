@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Cpu, Activity, Shield, ChevronRight } from "lucide-react";
 import { gsap } from "gsap";
@@ -171,10 +172,13 @@ export default function MedicalEquipmentPage() {
         >
           {/* Full-bleed background image with parallax */}
           <motion.div className="absolute inset-0" style={{ y: imgY }}>
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1600&q=90"
               alt="Medical Equipment Hero"
-              className="w-full h-[110%] object-cover block brightness-[0.35] contrast-110"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover block brightness-[0.35] contrast-110"
             />
           </motion.div>
 
@@ -308,22 +312,31 @@ export default function MedicalEquipmentPage() {
 
               {/* Image */}
               <div className="overflow-hidden relative min-h-[520px]">
-                <motion.img
+                <motion.div
                   key={partners[activePartner].image}
-                  src={partners[activePartner].image}
-                  alt={partners[activePartner].flagship}
                   initial={{ scale: 1.06 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  className="w-full h-full object-cover block grayscale-[15%] contrast-[1.06]"
-                />
+                  className="w-full h-full absolute inset-0 grayscale-[15%] contrast-[1.06]"
+                >
+                  <Image
+                    src={partners[activePartner].image}
+                    alt={partners[activePartner].flagship}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </motion.div>
                 {/* Logo badge */}
                 <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-5 py-2.5 border-l-[3px] border-[#1c69d4]">
-                  <img
-                    src={partners[activePartner].logo}
-                    alt={partners[activePartner].name}
-                    className="h-[18px] object-contain grayscale"
-                  />
+                  <div className="relative h-[18px] w-24">
+                    <Image
+                      src={partners[activePartner].logo}
+                      alt={partners[activePartner].name}
+                      fill
+                      className="object-contain object-left grayscale"
+                    />
+                  </div>
                 </div>
                 {/* Partner number overlay */}
                 <div className="absolute bottom-6 right-6 text-[72px] font-black text-white/[0.08] leading-none tracking-[-0.04em] pointer-events-none select-none">
@@ -338,23 +351,35 @@ export default function MedicalEquipmentPage() {
         <section className="grid grid-cols-1 lg:grid-cols-2 bg-[#141414] border-b border-white/[0.08]">
           {/* Image pair */}
           <div className="grid grid-cols-2 overflow-hidden min-h-[340px] lg:min-h-[560px]">
-            <div className="overflow-hidden border-r border-white/[0.08]">
-              <motion.img
+            <div className="overflow-hidden border-r border-white/[0.08] relative">
+              <motion.div
                 whileHover={{ scale: 1.04 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80"
-                className="w-full h-full object-cover block filter brightness-60 grayscale-[20%]"
-                alt="Clinical training"
-              />
+                className="w-full h-full absolute inset-0 filter brightness-60 grayscale-[20%]"
+              >
+                <Image
+                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80"
+                  alt="Clinical training"
+                  fill
+                  sizes="50vw"
+                  className="object-cover"
+                />
+              </motion.div>
             </div>
-            <div className="overflow-hidden self-end">
-              <motion.img
+            <div className="overflow-hidden self-end relative h-[80%] w-full">
+              <motion.div
                 whileHover={{ scale: 1.04 }}
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=800&q=80"
-                className="w-full h-[80%] object-cover block filter brightness-60 grayscale-[20%]"
-                alt="Scientific training"
-              />
+                className="w-full h-full absolute inset-0 filter brightness-60 grayscale-[20%]"
+              >
+                <Image
+                  src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=800&q=80"
+                  alt="Scientific training"
+                  fill
+                  sizes="50vw"
+                  className="object-cover"
+                />
+              </motion.div>
             </div>
           </div>
 
