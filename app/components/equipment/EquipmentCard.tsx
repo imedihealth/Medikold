@@ -1,0 +1,95 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
+import Link from "next/link";
+
+interface EquipmentCardProps {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+  partner: string;
+  logo: string;
+  onEnquire: () => void;
+  index: number;
+}
+
+export default function EquipmentCard({
+  id,
+  name,
+  tagline,
+  description,
+  image,
+  partner,
+  logo,
+  onEnquire,
+  index,
+}: EquipmentCardProps) {
+  return (
+    <motion.div
+      className="group grid grid-cols-1 lg:grid-cols-2 border-b border-[#262626]/[0.12]"
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#262626]/[0.12] px-[clamp(32px,6vw,64px)] py-[clamp(48px,8vw,80px)]">
+        <div className="flex items-center gap-4 mb-6">
+          <span className="text-[10px] font-bold tracking-[0.1em] text-[#bbbbbb]">
+            {id}
+          </span>
+          <div className="text-[11px] font-normal tracking-[0.14em] uppercase text-[#1c69d4] leading-[1.3]">
+            {tagline}
+          </div>
+        </div>
+        
+        <Link href={`/equipment/${id}`} className="group/title block">
+          <h3 className="font-light leading-[1.15] uppercase tracking-[0.01em] text-[clamp(28px,3.5vw,52px)] text-[#262626] mb-7 max-w-[380px] group-hover/title:text-[#1c69d4] transition-colors">
+            {name}
+          </h3>
+        </Link>
+        
+        <p className="text-[15px] leading-[1.75] text-[#757575] font-light max-w-[360px] mb-8">
+          {description}
+        </p>
+
+        <Link 
+          href={`/equipment/${id}`}
+          className="inline-flex items-center gap-[6px] text-[11px] font-bold tracking-[0.13em] uppercase text-[#262626] no-underline pb-[2px] transition-colors duration-200 rounded-none hover:text-[#1c69d4] mb-8"
+        >
+          View Full Specifications
+          <ChevronRight size={14} />
+        </Link>
+
+        <div className="mt-auto">
+          <button
+            onClick={onEnquire}
+            className="inline-flex items-center gap-[6px] text-[11px] font-bold tracking-[0.13em] uppercase text-[#1c69d4] no-underline border-b border-[#1c69d4] pb-[2px] transition-colors duration-200 rounded-none hover:text-[#0653b6] hover:border-[#0653b6]"
+          >
+            Enquire Now
+            <ArrowUpRight size={12} />
+          </button>
+        </div>
+      </div>
+
+      <Link href={`/equipment/${id}`} className="overflow-hidden relative min-h-[400px] lg:min-h-[520px] block cursor-pointer">
+        <motion.img
+          src={image}
+          alt={name}
+          className="w-full h-full object-cover block grayscale-[15%] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+        />
+        
+        <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-5 py-2.5 border-l-[3px] border-[#1c69d4]">
+          <img
+            src={logo}
+            alt={partner}
+            className="h-[18px] object-contain grayscale"
+          />
+        </div>
+      </Link>
+    </motion.div>
+  );
+}

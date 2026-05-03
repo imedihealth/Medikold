@@ -56,6 +56,7 @@ const desktopMenu: MenuItem[] = [
       { label: "Contact Us", href: "/contact" },
     ],
   },
+  { label: "Equipment", href: "/equipment", key: "equipment" },
   { label: "Contact", href: "/contact", key: "contact" },
 ];
 

@@ -223,6 +223,7 @@ export function ModernNavbar() {
               </div>
 
               {[
+                { label: "Equipment", href: "/equipment" },
                 { label: "About", href: "/about" },
                 { label: "Contact", href: "/contact" },
               ].map((item) => (
@@ -325,6 +326,7 @@ export function ModernNavbar() {
               ))}
               <div className="my-2 border-t border-slate-100" />
               {[
+                { label: "Equipment", href: "/equipment" },
                 { label: "About", href: "/about" },
                 { label: "Contact", href: "/contact" },
               ].map((item) => (

@@ -130,7 +130,7 @@ export default function RootLayout({
           id="business-schema"
         />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         {/* Scripts client component handles all JS loading with onLoad callbacks */}
         <Scripts />
