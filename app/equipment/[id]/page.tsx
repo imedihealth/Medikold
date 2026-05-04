@@ -341,7 +341,7 @@ export default async function EquipmentDetailPage({
               marginBottom: 28,
             }}
           >
-            Meditek © 2026
+            Medikold © 2026
           </div>
           <div style={{ display: "flex", justifyContent: "center", gap: 32, flexWrap: "wrap" }}>
             {["Instagram", "LinkedIn", "Vimeo"].map((link) => (
