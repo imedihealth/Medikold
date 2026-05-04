@@ -4,7 +4,7 @@ First, run the development serveer
 
 ```bash
 npm run dev
-# o
+# 
 yarn dev
 # or
 pnpm dev
