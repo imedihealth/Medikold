@@ -19,6 +19,7 @@ export default function Hero() {
       >
         <div className="relative w-full h-full scale-110"> {/* Scale prevents edge gaps during parallax */}
           <iframe
+            suppressHydrationWarning
             className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2"
             src="https://www.youtube.com/embed/9uoYBcnOF2c?autoplay=1&mute=1&controls=0&loop=1&playlist=9uoYBcnOF2c&rel=0&showinfo=0&iv_load_policy=3"
             title="YouTube video player"
@@ -40,7 +41,7 @@ export default function Hero() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="text-[11px] font-normal tracking-[0.14em] uppercase text-[#bbbbbb] leading-[1.3] mb-8">
-            MEDITEK — ELITE MEDICAL SYSTEMS
+            Medikold — ELITE MEDICAL SYSTEMS
           </div>
 
           <h1 className="font-light leading-[1.15] uppercase tracking-[-0.01em] text-[clamp(40px,6.5vw,96px)] text-white max-w-[900px] mb-10">
