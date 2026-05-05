@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import styles from "./blog.module.css";
 import {
     BLOG_POSTS_PER_PAGE,
     buildBlogListPath,
@@ -59,7 +60,7 @@ export default async function BlogPage() {
                         <div className="row gy-5">
                             <div className="col-xxl-8 col-xl-8 col-lg-8">
                                 {posts.length === 0 && (
-                                    <div className="blog-item mb-40">
+                                    <div className={`blog-item mb-40 ${styles.postCard}`}>
                                         <div className="blog-content">
                                             <h4>Blog articles are loading</h4>
                                             <p>We could not fetch blog data right now. Please try again in a moment.</p>
@@ -68,10 +69,11 @@ export default async function BlogPage() {
                                 )}
 
                                 {posts.map((post) => (
-                                    <div className="blog-item mb-40" key={post._id || post.slug}>
-                                        <div className="blog-thumb w-img">
+                                    <div className={`blog-item mb-40 ${styles.postCard}`} key={post._id || post.slug}>
+                                        <div className={`blog-thumb w-img ${styles.postThumb}`}>
                                             <Link href={`/blog/${post.slug}`}>
                                                 <img
+                                                    className={styles.postImage}
                                                     src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop"}
                                                     alt={`${post.title} cover image`}
                                                     loading="lazy"
@@ -121,50 +123,62 @@ export default async function BlogPage() {
 
                             {/* Sidebar */}
                             <div className="col-xxl-4 col-xl-4 col-lg-4">
-                                <div className="blog-sidebar">
+                                <aside className={`blog-sidebar ${styles.sidebar}`}>
                                     {/* Search */}
-                                    <div className="sidebar-widget sidebar-search mb-40">
-                                        <div className="sidebar-search-input">
+                                    <div className={`sidebar-widget sidebar-search mb-40 ${styles.sidebarCard}`}>
+                                        <div className={`sidebar-search-input ${styles.searchInput}`}>
                                             <form action="#">
-                                                <input type="text" placeholder="Search here..." />
-                                                <button type="submit"><i className="fa-regular fa-search"></i></button>
+                                                <input type="text" placeholder="Search here..." aria-label="Search blog posts" />
+                                                <button type="submit" aria-label="Submit search">
+                                                    <i className="fa-regular fa-search"></i>
+                                                </button>
                                             </form>
                                         </div>
                                     </div>
                                     {/* Categories */}
-                                    <div className="sidebar-widget sidebar-category mb-40">
+                                    <div className={`sidebar-widget sidebar-category mb-40 ${styles.sidebarCard}`}>
                                         <div className="sidebar-widget-title"><h4>Categories</h4></div>
-                                        <ul>
+                                        <ul className={styles.categoryList}>
                                             {categories.map((category, i) => (
                                                 <li key={i}><span>{category}</span></li>
                                             ))}
                                         </ul>
                                     </div>
                                     {/* Recent Posts */}
-                                    <div className="sidebar-widget sidebar-recent-post mb-40">
+                                    <div className={`sidebar-widget sidebar-recent-post mb-40 ${styles.sidebarCard}`}>
                                         <div className="sidebar-widget-title"><h4>Recent Post</h4></div>
-                                        {posts.slice(0, 3).map((post) => (
-                                            <div className="recent-post-item d-flex align-items-center gap-3 mb-20" key={post._id || post.slug}>
-                                                <div className="recent-post-thumb">
-                                                        <Link href={`/blog/${post.slug}`}><img src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"} alt={`${post.title} thumbnail`} loading="lazy" decoding="async" /></Link>
+                                        <div className={styles.recentList}>
+                                            {posts.slice(0, 3).map((post) => (
+                                                <div className="recent-post-item d-flex align-items-center gap-3" key={post._id || post.slug}>
+                                                    <div className={`recent-post-thumb ${styles.recentThumb}`}>
+                                                        <Link href={`/blog/${post.slug}`}>
+                                                            <img
+                                                                className={styles.recentImage}
+                                                                src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"}
+                                                                alt={`${post.title} thumbnail`}
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                            />
+                                                        </Link>
+                                                    </div>
+                                                    <div className="recent-post-content">
+                                                        <span>{formatDisplayDate(post.createdAt) || "Latest"}</span>
+                                                        <h6><Link href={`/blog/${post.slug}`}>{post.title.length > 42 ? `${post.title.substring(0, 42)}...` : post.title}</Link></h6>
+                                                    </div>
                                                 </div>
-                                                <div className="recent-post-content">
-                                                    <span>{formatDisplayDate(post.createdAt) || "Latest"}</span>
-                                                    <h6><Link href={`/blog/${post.slug}`}>{post.title.length > 42 ? `${post.title.substring(0, 42)}...` : post.title}</Link></h6>
-                                                </div>
-                                            </div>
-                                        ))}
+                                            ))}
+                                        </div>
                                     </div>
                                     {/* Tags */}
-                                    <div className="sidebar-widget sidebar-tags">
+                                    <div className={`sidebar-widget sidebar-tags ${styles.sidebarCard}`}>
                                         <div className="sidebar-widget-title"><h4>Popular Tags</h4></div>
-                                        <div className="tagcloud">
+                                        <div className={`tagcloud ${styles.tagCloud}`}>
                                             {["Health", "Home Care", "Diagnostics", "Nursing", "Doctor Visit", "Wellness", "Preventive Care", "Medication"].map((t, i) => (
                                                 <span key={i}>{t}</span>
                                             ))}
                                         </div>
                                     </div>
-                                </div>
+                                </aside>
                             </div>
                         </div>
                     </div>
