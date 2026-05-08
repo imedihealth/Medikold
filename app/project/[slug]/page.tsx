@@ -45,6 +45,10 @@ export function generateMetadata({ params }: ProjectSlugPageProps): Metadata {
     return {
         title: projectName,
         description,
+        robots: {
+            index: false,
+            follow: true,
+        },
         alternates: {
             canonical: `/project/${params.slug}`,
         },

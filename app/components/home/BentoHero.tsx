@@ -186,28 +186,26 @@ export default function MedikoldHero() {
             <div className="mk-text-content">
               <motion.div {...fadeUp(0)}>
                 <span style={{ color: '#4B55FB', fontWeight: 800, fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                  Jodhpur's Healthcare Leader
+                  Jodhpur&apos;s Healthcare Leader
                 </span>
               </motion.div>
               
               <motion.h1 {...fadeUp(0.1)} className="mk-title">
-                Royal Care, <br />
-                <span style={{ color: '#4B55FB' }}>Right at Home.</span>
+                Home Healthcare <br />
+                <span style={{ color: '#4B55FB' }}>Services in Jodhpur</span>
               </motion.h1>
 
               <motion.p {...fadeUp(0.2)} style={{ fontSize: '18px', color: '#334155', marginBottom: '32px', maxWidth: '480px', fontWeight: 500 }}>
-                Experience the convenience of professional medical services delivered to your doorstep with unmatched precision.
+                Book home nursing, doctor at home, online pharmacy, medicine delivery, lab tests, ECG, and patient-care support at your doorstep.
               </motion.p>
 
               <motion.div {...fadeUp(0.3)}>
-                <a 
-                  href="https://wa.me/919116146665?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." 
+                <Link 
+                  href="/jodhpur"
                   className="mk-btn-main"
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
-                  Know More
-                </a>
+                  View Jodhpur Services
+                </Link>
               </motion.div>
             </div>
 

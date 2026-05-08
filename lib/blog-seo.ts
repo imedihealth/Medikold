@@ -38,6 +38,75 @@ export type BlogPost = {
   faqs?: Array<{ question?: string; answer?: string; q?: string; a?: string }>;
 };
 
+const FALLBACK_BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "home-nursing-services-jodhpur-guide",
+    title: "Home Nursing Services in Jodhpur: When Families Should Book a Nurse",
+    excerpt:
+      "A practical guide for families considering home nursing services in Jodhpur for post-surgery care, elderly care, injections, and chronic patient support.",
+    metaTitle: "Home Nursing Services in Jodhpur Guide | Medikold",
+    metaDescription:
+      "Learn when to book home nursing services in Jodhpur for elderly patients, post-surgery recovery, injections, wound care, and daily patient support.",
+    keywords: [
+      "home nursing services jodhpur",
+      "nurse at home jodhpur",
+      "patient care at home jodhpur",
+    ],
+    category: "Home Nursing",
+    author: `${BUSINESS_NAME} Editorial Team`,
+    createdAt: "2026-05-01T00:00:00.000Z",
+    updatedAt: "2026-05-01T00:00:00.000Z",
+    coverImage:
+      "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?q=80&w=1200&auto=format&fit=crop",
+    content:
+      "<p>Home nursing services in Jodhpur are useful when a patient needs medical supervision but does not need to stay in a hospital. Families commonly book a nurse at home after surgery, for elderly care, for injections, for wound dressing, and for chronic condition monitoring.</p><h2>When home nursing helps most</h2><p>Home nursing is especially helpful for post-operative recovery, bedridden patient care, medication support, vitals monitoring, and caregiver relief. It also reduces repeated travel for patients who are weak, elderly, or recovering.</p><h2>What families should prepare</h2><p>Keep prescriptions, recent reports, medication lists, and doctor instructions ready before the visit. This helps the care team understand the patient condition faster.</p><h2>Related Medikold services</h2><p>Families often combine home nursing with doctor at home, lab tests at home, medicine delivery, injection at home, and wound dressing services in Jodhpur.</p>",
+  },
+  {
+    slug: "lab-tests-at-home-jodhpur-checklist",
+    title: "Lab Tests at Home in Jodhpur: Booking and Preparation Checklist",
+    excerpt:
+      "Use this checklist before booking blood tests and lab tests at home in Jodhpur, including fasting tests, senior care diagnostics, and report follow-up.",
+    metaTitle: "Lab Tests at Home in Jodhpur Checklist | Medikold",
+    metaDescription:
+      "Prepare for lab tests at home in Jodhpur with this checklist for blood sample collection, fasting tests, senior patients, and report follow-up.",
+    keywords: [
+      "lab tests at home jodhpur",
+      "blood test jodhpur",
+      "blood sample collection jodhpur",
+    ],
+    category: "Diagnostics",
+    author: `${BUSINESS_NAME} Editorial Team`,
+    createdAt: "2026-05-02T00:00:00.000Z",
+    updatedAt: "2026-05-02T00:00:00.000Z",
+    coverImage:
+      "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1200&auto=format&fit=crop",
+    content:
+      "<p>Lab tests at home in Jodhpur are useful for routine blood tests, fasting tests, senior citizens, chronic disease monitoring, and preventive health packages. Home sample collection saves travel time and helps patients complete diagnostics comfortably.</p><h2>Before the sample collection</h2><p>Confirm whether fasting is required, keep prescriptions ready if available, drink water unless advised otherwise, and share any ongoing medicines with the collection team.</p><h2>Common tests booked at home</h2><p>Common home diagnostics include CBC, thyroid profile, diabetes tests, lipid profile, liver profile, kidney profile, and full body checkup packages.</p><h2>After reports arrive</h2><p>Share abnormal results with your doctor. Medikold can help coordinate doctor at home, pharmacy delivery, and follow-up care where needed.</p>",
+  },
+  {
+    slug: "medicine-delivery-jodhpur-refill-guide",
+    title: "Medicine Delivery in Jodhpur: Refill Guide for Chronic Patients",
+    excerpt:
+      "A refill planning guide for families using medicine delivery in Jodhpur for diabetes, cardiac care, elderly care, and post-discharge prescriptions.",
+    metaTitle: "Medicine Delivery in Jodhpur Refill Guide | Medikold",
+    metaDescription:
+      "Plan medicine delivery in Jodhpur for chronic patients, elderly care, post-discharge prescriptions, and monthly refill needs.",
+    keywords: [
+      "medicine delivery jodhpur",
+      "online pharmacy jodhpur",
+      "pharmacy home delivery jodhpur",
+    ],
+    category: "Pharmacy",
+    author: `${BUSINESS_NAME} Editorial Team`,
+    createdAt: "2026-05-03T00:00:00.000Z",
+    updatedAt: "2026-05-03T00:00:00.000Z",
+    coverImage:
+      "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop",
+    content:
+      "<p>Medicine delivery in Jodhpur is most useful when families plan refills before medicines run out. Chronic patients, elderly patients, and post-discharge patients often need regular prescription support.</p><h2>How to plan refills</h2><p>Keep an updated prescription, note medicine quantities, check refill dates weekly, and order early for medicines that may need availability confirmation.</p><h2>When delivery is especially helpful</h2><p>Medicine home delivery helps patients who cannot travel, families managing multiple prescriptions, and caregivers arranging home nursing or doctor visits.</p><h2>Combine with care services</h2><p>Pharmacy delivery can be combined with home nursing, doctor at home, lab tests, injections, and senior citizen care in Jodhpur.</p>",
+  },
+];
+
 type BlogPostsResponse = {
   success: boolean;
   data: BlogPost[];
@@ -134,11 +203,11 @@ export const fetchBlogPosts = async ({
   const response = await fetchApi("/api/posts", { siteId, page, limit });
 
   return {
-    success: Boolean(response?.success),
-    data: Array.isArray(response?.data) ? response.data : [],
+    success: Boolean(response?.success) || FALLBACK_BLOG_POSTS.length > 0,
+    data: Array.isArray(response?.data) && response.data.length > 0 ? response.data : FALLBACK_BLOG_POSTS,
     totalPages: Number(response?.totalPages || 1),
     currentPage: Number(response?.currentPage || page),
-    totalPosts: Number(response?.totalPosts || 0),
+    totalPosts: Number(response?.totalPosts || FALLBACK_BLOG_POSTS.length),
     status: Number(response?.status || 0),
   };
 };
@@ -155,10 +224,11 @@ export const fetchBlogBySlug = async ({
   }
 
   const response = await fetchApi(`/api/posts/${encodeURIComponent(slug)}`, { siteId });
+  const fallbackPost = FALLBACK_BLOG_POSTS.find((post) => post.slug === slug) || null;
 
   return {
-    success: Boolean(response?.success),
-    data: response?.data || null,
+    success: Boolean(response?.success) || Boolean(fallbackPost),
+    data: response?.data || fallbackPost,
     status: Number(response?.status || 0),
   };
 };
@@ -169,15 +239,25 @@ export const fetchAllBlogSlugs = async (
   const response = await fetchApi("/api/posts", { siteId, page: 1, limit: 1000 });
 
   if (!response?.success || !Array.isArray(response?.data)) {
-    return [];
+    return FALLBACK_BLOG_POSTS.map((post) => ({
+      slug: post.slug,
+      updatedAt: post.updatedAt || post.createdAt || null,
+    }));
   }
 
-  return response.data
+  const remoteSlugs = response.data
     .filter((post: BlogPost) => post?.slug)
     .map((post: BlogPost) => ({
       slug: String(post.slug),
       updatedAt: post.updatedAt || post.createdAt || null,
     }));
+
+  return remoteSlugs.length > 0
+    ? remoteSlugs
+    : FALLBACK_BLOG_POSTS.map((post) => ({
+        slug: post.slug,
+        updatedAt: post.updatedAt || post.createdAt || null,
+      }));
 };
 
 export const buildCanonicalUrl = (path: string) => new URL(path, APP_ORIGIN).toString();

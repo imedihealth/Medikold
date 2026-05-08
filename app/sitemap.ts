@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { BUSINESS_URL } from "@/lib/business-config";
 import { DOCTOR_PROFILES } from "@/lib/doctors";
 import { SERVICE_PAGES } from "@/lib/services";
+import { JODHPUR_KEYWORD_PAGES } from "@/lib/jodhpur-keywords";
 import {
   BLOG_POSTS_PER_PAGE,
   fetchAllBlogSlugs,
@@ -22,6 +23,7 @@ const STATIC_ROUTES: Array<{
   { path: "/contact", changeFrequency: "weekly", priority: 0.8 },
   { path: "/doctor", changeFrequency: "weekly", priority: 0.8 },
   { path: "/homecare", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/jodhpur", changeFrequency: "weekly", priority: 0.95 },
   { path: "/medical-equipment", changeFrequency: "weekly", priority: 0.8 },
   { path: "/pharmacy", changeFrequency: "weekly", priority: 0.8 },
   { path: "/product", changeFrequency: "weekly", priority: 0.8 },
@@ -95,6 +97,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const jodhpurKeywordEntries: MetadataRoute.Sitemap = JODHPUR_KEYWORD_PAGES.map((page) => ({
+    url: `${BASE_URL}/jodhpur/${page.slug}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: page.priority === "High" ? 0.9 : 0.75,
+  }));
+
   const productEntries: MetadataRoute.Sitemap = PRODUCT_SLUGS.map((slug) => ({
     url: `${BASE_URL}/product/${slug}`,
     lastModified,
@@ -114,6 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...doctorEntries,
     ...blogEntries,
     ...blogPaginationEntries,
+    ...jodhpurKeywordEntries,
     ...serviceEntries,
     ...productEntries,
     ...projectEntries,

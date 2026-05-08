@@ -15,19 +15,19 @@ const services = [
     pill: "#e8e8f4",
     pillText: "#1a1a2e",
     num: "01",
-    href: "/pharmacy",
+    href: "/jodhpur/online-pharmacy",
   },
   {
     img: "https://cityhomecare.in/wp-content/uploads/2025/03/psychology-1.jpg",
-    title: "Home Care",
-    subtitle: "Get Healthcare @ Home",
-    desc: "From nursing attendants and injections to post-operative dressing, we bring clinical care directly to your home.",
+    title: "Home Nursing",
+    subtitle: "Nurse at Home Jodhpur",
+    desc: "From nursing attendants and injections to post-operative dressing, we bring clinical care directly to your home in Jodhpur.",
     tag: "24/7 Support",
     accent: "#b5440f",
     pill: "#fceee8",
     pillText: "#b5440f",
     num: "02",
-    href: "/homecare",
+    href: "/jodhpur/home-nursing-services",
   },
   {
     img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop",
@@ -39,7 +39,7 @@ const services = [
     pill: "#e6f5ed",
     pillText: "#0f5e3a",
     num: "03",
-    href: "/about",
+    href: "/jodhpur/lab-tests-jodhpur",
   },
 ];
 

@@ -45,6 +45,10 @@ export function generateMetadata({ params }: ProductSlugPageProps): Metadata {
     return {
         title: productName,
         description,
+        robots: {
+            index: false,
+            follow: true,
+        },
         alternates: {
             canonical: `/product/${params.slug}`,
         },

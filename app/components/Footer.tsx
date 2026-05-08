@@ -6,21 +6,21 @@ import { motion } from "framer-motion";
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Medikold", href: "/about" },
-  { label: "Home Nursing", href: "/homecare" },
-  { label: "Doctor at Home", href: "/doctor" },
-  { label: "Pharmacy", href: "/pharmacy" },
+  { label: "Jodhpur Services", href: "/jodhpur" },
+  { label: "Home Nursing Jodhpur", href: "/jodhpur/home-nursing-services" },
+  { label: "Doctor at Home", href: "/jodhpur/doctor-at-home" },
+  { label: "Online Pharmacy", href: "/jodhpur/online-pharmacy" },
   { label: "Medical Equipment", href: "/medical-equipment" },
   { label: "Blog", href: "/blog" },
-  { label: "Services", href: "/service" },
   { label: "Contact", href: "/contact" },
 ];
 
 const supportLinks = [
-  { label: "Upload Prescription", href: "#" },
-  { label: "Lab Tests", href: "#" },
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Return & Refund", href: "#" },
-  { label: "Privacy Policy", href: "#" },
+  { label: "Medicine Delivery", href: "/jodhpur/medicine-delivery-jodhpur" },
+  { label: "Lab Tests at Home", href: "/jodhpur/lab-tests-jodhpur" },
+  { label: "Blood Test Jodhpur", href: "/jodhpur/blood-test-jodhpur" },
+  { label: "ECG at Home", href: "/jodhpur/ecg-at-home" },
+  { label: "Physiotherapy", href: "/jodhpur/physiotherapy-jodhpur" },
   { label: "Contact Us", href: "/contact" },
 ];
 

@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     title: "Projects",
     description:
         "See Medikold's healthcare projects and initiative highlights focused on practical outcomes and safer care delivery.",
+    robots: {
+        index: false,
+        follow: true,
+    },
     alternates: {
         canonical: "/project",
     },

@@ -14,24 +14,26 @@ import AppointmentFormSection from "./components/home/AppointmentFormSection";
 import BlogSection from "./components/home/BlogSection";
 
 export const metadata: Metadata = {
-  title: "Home Care in Jodhpur",
+  title: "Home Healthcare Services in Jodhpur",
   description:
-    "Book nursing care, doctor visits, ECG, pharmacy delivery, diagnostics, and medical equipment services at home with Medikold.",
+    "Book home healthcare services in Jodhpur with Medikold including home nursing, doctor at home, online pharmacy, medicine delivery, lab tests, ECG, and patient-care support.",
+  keywords:
+    "home healthcare services in Jodhpur, home nursing services Jodhpur, doctor at home Jodhpur, online pharmacy Jodhpur, medicine delivery Jodhpur, lab tests at home Jodhpur",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Home Care in Jodhpur",
+    title: "Home Healthcare Services in Jodhpur",
     description:
-      "Book nursing care, doctor visits, ECG, pharmacy delivery, diagnostics, and medical equipment services at home with Medikold.",
+      "Book home nursing, doctor visits, ECG, pharmacy delivery, diagnostics, and patient-care services at home with Medikold.",
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Home Care in Jodhpur",
+    title: "Home Healthcare Services in Jodhpur",
     description:
-      "Book nursing care, doctor visits, ECG, pharmacy delivery, diagnostics, and medical equipment services at home with Medikold.",
+      "Book home nursing, doctor visits, ECG, pharmacy delivery, diagnostics, and patient-care services at home with Medikold.",
   },
 };
 

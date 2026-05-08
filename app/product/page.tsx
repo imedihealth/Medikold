@@ -7,6 +7,10 @@ export const metadata: Metadata = {
     title: "Medical Products",
     description:
         "Browse Medikold medical products and home healthcare supplies including monitoring devices and essential kits.",
+    robots: {
+        index: false,
+        follow: true,
+    },
     alternates: {
         canonical: "/product",
     },
