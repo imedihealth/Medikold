@@ -16,11 +16,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/urostomy-care-at-home",
-        destination: "/jodhpur/wound-care-jodhpur",
-        permanent: true,
-      },
-      {
         source: "/jodhpur/package/:path*",
         destination: "/jodhpur/lab-tests-jodhpur",
         permanent: true,

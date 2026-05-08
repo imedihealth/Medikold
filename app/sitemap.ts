@@ -3,6 +3,7 @@ import { BUSINESS_URL } from "@/lib/business-config";
 import { DOCTOR_PROFILES } from "@/lib/doctors";
 import { SERVICE_PAGES } from "@/lib/services";
 import { JODHPUR_KEYWORD_PAGES } from "@/lib/jodhpur-keywords";
+import { ROOT_CARE_PAGES } from "@/lib/root-care-pages";
 import {
   BLOG_POSTS_PER_PAGE,
   fetchAllBlogSlugs,
@@ -97,6 +98,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const rootCareEntries: MetadataRoute.Sitemap = ROOT_CARE_PAGES.map((page) => ({
+    url: `${BASE_URL}/${page.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.78,
+  }));
+
   const jodhpurKeywordEntries: MetadataRoute.Sitemap = JODHPUR_KEYWORD_PAGES.map((page) => ({
     url: `${BASE_URL}/jodhpur/${page.slug}`,
     lastModified,
@@ -123,6 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...doctorEntries,
     ...blogEntries,
     ...blogPaginationEntries,
+    ...rootCareEntries,
     ...jodhpurKeywordEntries,
     ...serviceEntries,
     ...productEntries,

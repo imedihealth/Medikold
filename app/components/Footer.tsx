@@ -21,6 +21,14 @@ const supportLinks = [
   { label: "Blood Test Jodhpur", href: "/jodhpur/blood-test-jodhpur" },
   { label: "ECG at Home", href: "/jodhpur/ecg-at-home" },
   { label: "Physiotherapy", href: "/jodhpur/physiotherapy-jodhpur" },
+  { label: "Burn Care", href: "/burn-care" },
+  { label: "Stroke Care", href: "/stroke-paralysis-care" },
+  { label: "Dressing at Home", href: "/dressing-at-home" },
+  { label: "Cancer Care Guide", href: "/cancer-care-at-home-what-to-ask-your-doctor" },
+  { label: "Knee Replacement Care", href: "/post-knee-replacement-care" },
+  { label: "Injection at Home", href: "/injection-at-home" },
+  { label: "Urostomy Care", href: "/urostomy-care-at-home" },
+  { label: "Injection Guide", href: "/why-should-you-get-injections-done-at-home" },
   { label: "Contact Us", href: "/contact" },
 ];
 

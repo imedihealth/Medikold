@@ -11,6 +11,7 @@ import {
   buildJodhpurCanonicalUrl,
   buildJodhpurPath,
 } from "@/lib/jodhpur-keywords";
+import { ROOT_CARE_PAGES, buildRootCarePath } from "@/lib/root-care-pages";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import type { LDJsonSchema } from "@/lib/schema";
 
@@ -206,6 +207,53 @@ export default function JodhpurHubPage() {
                   ))}
                 </div>
 
+              </div>
+            </section>
+
+            <section className="mt-16">
+              <div style={{ maxWidth: "720px", margin: "0 auto 40px", textAlign: "center" }}>
+                <span
+                  className="inline-block font-bold uppercase text-theme-primary mb-4"
+                  style={{ fontSize: "13px", letterSpacing: "0.12em" }}
+                >
+                  Specialized Care
+                </span>
+                <h2
+                  className="font-extrabold text-slate-900 mb-4"
+                  style={{ fontSize: "36px", lineHeight: "1.15" }}
+                >
+                  Care guides and recovery support pages
+                </h2>
+                <p
+                  className="text-slate-500"
+                  style={{ fontSize: "17px", lineHeight: "1.8" }}
+                >
+                  Helpful pages for specific home healthcare needs, recovery planning, and nursing support.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {ROOT_CARE_PAGES.map((page) => (
+                  <Link
+                    key={page.slug}
+                    href={buildRootCarePath(page.slug)}
+                    className="group rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:shadow-md transition-all"
+                    style={{ padding: "22px", textDecoration: "none" }}
+                  >
+                    <p
+                      className="font-bold uppercase text-theme-primary mb-3"
+                      style={{ fontSize: "11px", letterSpacing: "0.1em" }}
+                    >
+                      {page.intentLabel}
+                    </p>
+                    <h3
+                      className="font-bold text-slate-900 group-hover:text-theme-primary transition-colors"
+                      style={{ fontSize: "18px", lineHeight: "1.35" }}
+                    >
+                      {page.title}
+                    </h3>
+                  </Link>
+                ))}
               </div>
             </section>
 

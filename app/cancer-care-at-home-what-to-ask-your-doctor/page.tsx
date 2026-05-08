@@ -1,0 +1,10 @@
+import CarePageTemplate, { buildCarePageMetadata } from "../components/CarePageTemplate";
+import { ROOT_CARE_PAGE_BY_SLUG } from "@/lib/root-care-pages";
+
+const page = ROOT_CARE_PAGE_BY_SLUG.get("cancer-care-at-home-what-to-ask-your-doctor")!;
+
+export const metadata = buildCarePageMetadata(page);
+
+export default function CancerCareQuestionsPage() {
+  return <CarePageTemplate page={page} />;
+}
