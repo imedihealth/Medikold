@@ -116,12 +116,12 @@ export default function JodhpurHubPage() {
                     {page.metaDescription}
                   </p>
 
-                  {/* Learn more */}
+                  {/* Service link */}
                   <span
                     className="inline-flex items-center gap-1.5 font-bold text-theme-primary group-hover:gap-3 transition-all"
                     style={{ fontSize: "15px" }}
                   >
-                    Learn more
+                    View {page.title}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                       stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12h14M12 5l7 7-7 7" />

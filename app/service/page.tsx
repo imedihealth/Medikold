@@ -207,7 +207,7 @@ export default function ServicePage() {
                     className="inline-flex items-center gap-1.5 font-bold text-theme-primary group-hover:gap-3 transition-all"
                     style={{ fontSize: "14px" }}
                   >
-                    Learn more
+                    View {page.title}
                     <svg
                       width="13"
                       height="13"

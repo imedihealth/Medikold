@@ -16,6 +16,7 @@ const services = [
     pillText: "#1a1a2e",
     num: "01",
     href: "/jodhpur/online-pharmacy",
+    cta: "Explore online pharmacy in Jodhpur",
   },
   {
     img: "https://cityhomecare.in/wp-content/uploads/2025/03/psychology-1.jpg",
@@ -28,6 +29,7 @@ const services = [
     pillText: "#b5440f",
     num: "02",
     href: "/jodhpur/home-nursing-services",
+    cta: "Explore home nursing in Jodhpur",
   },
   {
     img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop",
@@ -40,6 +42,7 @@ const services = [
     pillText: "#0f5e3a",
     num: "03",
     href: "/jodhpur/lab-tests-jodhpur",
+    cta: "Explore lab tests at home in Jodhpur",
   },
 ];
 
@@ -541,7 +544,7 @@ function CardInner({ s }: { s: typeof services[0] }) {
         <p className="sv-desc">{s.desc}</p>
         <div className="sv-card-foot">
           <Link href={s.href} className="sv-link">
-            Learn more
+            {s.cta}
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
