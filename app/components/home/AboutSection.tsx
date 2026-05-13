@@ -74,8 +74,6 @@ export default function AboutSection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
-
         .mka {
           background: #fff;
           padding: clamp(40px, 8vw, 140px) clamp(20px, 5vw, 60px);

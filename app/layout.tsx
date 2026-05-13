@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import Scripts from "./components/Scripts";
 import { SchemaScript } from "./components/SchemaScript";
 import {
   generateOrganizationSchema,
@@ -94,17 +93,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta charSet="utf-8" />
-        <meta httpEquiv="x-ua-compatible" content="ie=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/medikold-2.png" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
 
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-YREVV9ZPNK"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -115,11 +111,6 @@ export default function RootLayout({
 
         {/* CSS */}
         <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="/assets/css/meanmenu.min.css" />
-        <link rel="stylesheet" href="/assets/css/animate.css" />
-        <link rel="stylesheet" href="/assets/css/swiper.min.css" />
-        <link rel="stylesheet" href="/assets/css/slick.css" />
-        <link rel="stylesheet" href="/assets/css/magnific-popup.css" />
         <link rel="stylesheet" href="/assets/css/fontawesome-pro.css" />
         <link rel="stylesheet" href="/assets/css/spacing.css" />
         <link rel="stylesheet" href="/assets/css/main.css" />
@@ -132,8 +123,6 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         {children}
-        {/* Scripts client component handles all JS loading with onLoad callbacks */}
-        <Scripts />
       </body>
     </html>
   );

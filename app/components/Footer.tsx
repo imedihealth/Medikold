@@ -43,8 +43,6 @@ export default function Footer() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap');
-
         .mkf-footer {
           font-family: 'DM Sans', sans-serif;
         }

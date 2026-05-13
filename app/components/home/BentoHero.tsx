@@ -42,10 +42,8 @@ export default function MedikoldHero() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
-
         .mk-root { 
-          font-family: 'Plus Jakarta Sans', sans-serif; 
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; 
           background: #fff; 
           overflow-x: hidden; 
         }
@@ -90,7 +88,7 @@ export default function MedikoldHero() {
         .mk-text-content { text-align: center; }
         
         .mk-title {
-          font-family: 'Playfair Display', serif;
+          font-family: Georgia, "Times New Roman", serif;
           font-size: clamp(40px, 8vw, 80px);
           color: #0F172A;
           line-height: 1.1;
@@ -176,7 +174,7 @@ export default function MedikoldHero() {
               alt="Jodhpur City"
               fill
               priority
-              unoptimized
+              sizes="100vw"
             />
           </div>
           <div className="mk-bg-overlay" />
@@ -220,9 +218,11 @@ export default function MedikoldHero() {
                   viewport={{ once: true }}
                   className="mk-service-card"
                 >
-                  <img 
-                    src={s.img} 
-                    alt={`${s.title} Icon`} 
+                  <Image
+                    src={s.img}
+                    alt={`${s.title} service`}
+                    fill
+                    sizes="(min-width: 768px) 190px, 50vw"
                   />
                 </motion.div>
               ))}
@@ -282,7 +282,15 @@ export default function MedikoldHero() {
                   key={`${brand.name}-${i}`}
                   className="flex items-center justify-center p-6 bg-white shrink-0"
                 >
-                  <img src={brand.logo} alt={brand.name} className="max-w-[120px] md:max-w-[160px] h-12 md:h-16 object-contain mix-blend-multiply flex-shrink-0" />
+                  <Image
+                    src={brand.logo}
+                    alt={brand.name}
+                    width={160}
+                    height={64}
+                    loading="lazy"
+                    sizes="(min-width: 768px) 160px, 120px"
+                    className="max-w-[120px] md:max-w-[160px] h-12 md:h-16 object-contain mix-blend-multiply flex-shrink-0"
+                  />
                 </div>
               ))}
             </div>

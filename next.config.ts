@@ -3,6 +3,39 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  poweredByHeader: false,
+  compress: true,
+  async headers() {
+    return [
+      {
+        source: "/assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/medikold-2.png",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/Gemini_Generated_Image_5m3ys5m3ys5m3ys5.png",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
@@ -53,6 +86,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'etimg.etb2bimg.com' },
@@ -65,6 +99,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'www.btlnet.co.in' },
       { protocol: 'https', hostname: 'blogger.googleusercontent.com' },
       { protocol: 'https', hostname: 'laboderm-skin.com' },
+      { protocol: 'https', hostname: 'assets.cntraveller.in' },
+      { protocol: 'https', hostname: 'media.istockphoto.com' },
+      { protocol: 'https', hostname: 'img.freepik.com' },
     ],
   },
 };

@@ -44,8 +44,6 @@ export default function WhyChooseSection() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
-
         .wc-section {
           --brand: #2d35c9;
           --text-main: #1a1a1e;

@@ -184,7 +184,7 @@ export default function Scripts() {
 
   return (
     <>
-      <Script src="/assets/js/jquery-3.6.0.min.js" strategy="beforeInteractive" />
+      <Script src="/assets/js/jquery-3.6.0.min.js" strategy="afterInteractive" />
       {pluginScripts.map((src) => (
         <Script
           key={src}
