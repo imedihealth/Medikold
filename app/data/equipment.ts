@@ -9,11 +9,44 @@ export interface Equipment {
   fullDescription?: string;
   specifications?: { label: string; value: string }[];
   features?: string[];
+  isExclusive?: boolean;
+  badge?: string;
 }
 
 export const equipmentMockData: Equipment[] = [
   {
     id: "01",
+    partner: "Zeugma",
+    name: "Zeugma 2.4ATA",
+    tagline: "Monoplace Hyperbaric Oxygen Chamber",
+    logo: "/zeugma_logo.png",
+    description: "Sleek, medical-grade monoplace hyperbaric oxygen chamber designed with a futuristic focus on patient comfort, ergonomics, and safety. Operating at 2.4 ATA with automatic emergency operations, it represents the absolute pinnacle of clinical-grade hyperbaric therapy.",
+    fullDescription: "The Zeugma 2.4ATA is a state-of-the-art monoplace hyperbaric oxygen chamber that seamlessly balances engineering precision with a refined human-centric design. Engineered for clinical excellence, the chamber operates at a safe and powerful 2.4 ATA pressure, providing optimal Hyperbaric Oxygen Therapy (HBOT). The futuristic design prioritizes the patient experience, offering an expansive interior upholstered in premium faux leather, a comfortable adjustable leather seat, and highly insulating viewports—featuring a 20mm clear acrylic front window and 30mm dome-shaped side windows. To deliver a premium, stress-free clinical session, Zeugma is equipped with an integrated touchpad PC software for fully automated pressure, temperature, and humidity profiling. The system incorporates top-tier safety mechanisms, including automated depressurization (2.4 ATA to 1 ATA in 90 seconds) and detachable components to fit narrow passageways. Meditek is proud to be the sole and exclusive importer of Zeugma hyperbaric chambers in India, bringing this global standard in regenerative and clinical medicine directly to elite Indian healthcare practices.",
+    image: "https://www.hpotech.com/wp-content/uploads/2024/02/zeugma-hyperbaric-chamber-2.webp",
+    isExclusive: true,
+    badge: "Exclusive Indian Importer",
+    specifications: [
+      { label: "Operating Pressure", value: "2.4 ATA" },
+      { label: "Capacity", value: "Accommodates 1 Patient (up to 200kg)" },
+      { label: "Dimensions", value: "Length: 142 cm | Width: 185 cm | Height: 186 cm" },
+      { label: "Internal Diameter", value: "166 cm" },
+      { label: "Ventilation Rate", value: "350 LPM" },
+      { label: "Emergency Depressurization", value: "2.4 ATA to 1 ATA in 90 seconds" },
+      { label: "Safety Systems", value: "Dual emergency operation, automatic pressure balancing" },
+      { label: "Patient Comfort", value: "Interior faux leather upholstery, 50cm adjustable seat" },
+      { label: "Aesthetic Features", value: "12-color RGB LED Light therapy, integrated entertainment system" },
+    ],
+    features: [
+      "Exclusive Indian Import — Meditek is the sole distributor in India",
+      "Automated Hyperbaric Software for absolute precision and remote sessions control",
+      "Advanced PMMA clear viewport (20mm front window and 30mm dome side window)",
+      "Premium interior with high-quality faux leather upholstery and adjustable footrest",
+      "Safe closed-system breathing with Overboard Dumping and BIBS regulator",
+      "Medical-grade UVC light sterilization between patient sessions",
+    ],
+  },
+  {
+    id: "02",
     partner: "EMA Aesthetics",
     name: "Préime DermaFacial",
     tagline: "Precision Facial Rejuvenation",
@@ -35,7 +68,7 @@ export const equipmentMockData: Equipment[] = [
     ],
   },
   {
-    id: "02",
+    id: "03",
     partner: "BTL Industries",
     name: "Emsculpt Neo",
     tagline: "Pioneering Biomedical Innovation",
@@ -57,7 +90,7 @@ export const equipmentMockData: Equipment[] = [
     ],
   },
   {
-    id: "03",
+    id: "04",
     partner: "InBody",
     name: "InBody 770",
     tagline: "Clinical Grade Analysis",
@@ -79,7 +112,7 @@ export const equipmentMockData: Equipment[] = [
     ],
   },
   {
-    id: "04",
+    id: "05",
     partner: "ExoCoBio",
     name: "ASCE+ SRLV",
     tagline: "Regenerative Exosome Therapy",

@@ -16,6 +16,8 @@ interface EquipmentCardProps {
   logo: string;
   onEnquire: () => void;
   index: number;
+  isExclusive?: boolean;
+  badge?: string;
 }
 
 export default function EquipmentCard({
@@ -28,6 +30,8 @@ export default function EquipmentCard({
   logo,
   onEnquire,
   index,
+  isExclusive,
+  badge,
 }: EquipmentCardProps) {
   return (
     <motion.div
@@ -38,13 +42,18 @@ export default function EquipmentCard({
       transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#262626]/[0.12] px-[clamp(32px,6vw,64px)] py-[clamp(48px,8vw,80px)]">
-        <div className="flex items-center gap-4 mb-6">
+        <div className="flex items-center gap-4 mb-6 flex-wrap">
           <span className="text-[10px] font-bold tracking-[0.1em] text-[#bbbbbb]">
             {id}
           </span>
           <div className="text-[11px] font-normal tracking-[0.14em] uppercase text-[#1c69d4] leading-[1.3]">
             {tagline}
           </div>
+          {badge && (
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-[#1c69d4]/10 text-[#1c69d4] border border-[#1c69d4]/20 shadow-[0_0_8px_rgba(28,105,212,0.06)]">
+              {badge}
+            </span>
+          )}
         </div>
         
         <Link href={`/equipment/${id}`} className="group/title block">
@@ -89,8 +98,8 @@ export default function EquipmentCard({
           />
         </motion.div>
         
-        <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-5 py-2.5 border-l-[3px] border-[#1c69d4]">
-          <div className="relative h-[18px] w-24">
+        <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-6 py-3 border-l-[3px] border-[#1c69d4]">
+          <div className="relative h-[32px] w-36">
             <Image
               src={logo}
               alt={partner}

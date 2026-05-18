@@ -102,6 +102,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'assets.cntraveller.in' },
       { protocol: 'https', hostname: 'media.istockphoto.com' },
       { protocol: 'https', hostname: 'img.freepik.com' },
+      { protocol: 'https', hostname: 'buyhbot.com.au' },
+      { protocol: 'https', hostname: 'www.hpotech.com' },
     ],
   },
 };
