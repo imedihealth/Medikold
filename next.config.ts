@@ -104,6 +104,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'img.freepik.com' },
       { protocol: 'https', hostname: 'buyhbot.com.au' },
       { protocol: 'https', hostname: 'www.hpotech.com' },
+      { protocol: 'https', hostname: 'static.wixstatic.com' },
+      { protocol: 'https', hostname: 'www.theicebath.co' },
+      { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
   },
 };

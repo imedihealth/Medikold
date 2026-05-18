@@ -5,6 +5,7 @@ import { equipmentMockData } from "../../data/equipment";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ArrowUpRight } from "lucide-react";
+import EquipmentCarousel from "../../components/equipment/EquipmentCarousel";
 
 interface EquipmentDetailPageProps {
   params: {
@@ -296,16 +297,11 @@ export default async function EquipmentDetailPage({
             </div>
           </div>
 
-          {/* Image panel — sticky on desktop, fixed height on mobile */}
-          <div className="detail-image-panel">
-            <Image
-              src={equipment.image}
-              alt={equipment.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              style={{ filter: "grayscale(15%) contrast(1.06)" }}
+          {/* Image panel — sticky on desktop, fixed height on mobile, containing dynamic brand carousel */}
+          <div className="detail-image-panel" style={{ overflow: "hidden" }}>
+            <EquipmentCarousel 
+              images={equipment.images || [equipment.image]} 
+              alt={equipment.name} 
             />
             {/* Subtle number overlay */}
             <div
@@ -320,6 +316,7 @@ export default async function EquipmentDetailPage({
                 letterSpacing: "-0.04em",
                 pointerEvents: "none",
                 userSelect: "none",
+                zIndex: 5,
               }}
             >
               {equipment.id}

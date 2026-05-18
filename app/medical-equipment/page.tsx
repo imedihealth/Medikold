@@ -23,7 +23,7 @@ const partners = [
     id: "01",
     name: "Zeugma",
     tagline: "Monoplace Hyperbaric Oxygen Chamber",
-    logo: "/zeugma_logo.png",
+    logo: "https://www.hpotech.com/wp-content/uploads/2026/02/HpoTech-Logo-Text.png.webp",
     description:
       "Futuristic, medical-grade monoplace hyperbaric oxygen chambers operating at 2.4 ATA. Meditek is proud to be the exclusive and sole importer of Zeugma technology in India.",
     flagship: "Zeugma 2.4ATA",
