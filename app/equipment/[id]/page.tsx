@@ -299,9 +299,9 @@ export default async function EquipmentDetailPage({
 
           {/* Image panel — sticky on desktop, fixed height on mobile, containing dynamic brand carousel */}
           <div className="detail-image-panel" style={{ overflow: "hidden" }}>
-            <EquipmentCarousel 
-              images={equipment.images || [equipment.image]} 
-              alt={equipment.name} 
+            <EquipmentCarousel
+              images={equipment.images || [equipment.image]}
+              alt={equipment.name}
             />
             {/* Subtle number overlay */}
             <div

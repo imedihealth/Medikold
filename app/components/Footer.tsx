@@ -279,9 +279,9 @@ export default function Footer() {
                 <Link href="/" className="flex items-center gap-3 group flex-shrink-0 mb-5" style={{ textDecoration: 'none' }}>
                   {/* Logo Image Container */}
                   <div className="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                    <img 
-                      src="/medikold-2.png" 
-                      alt="Medikold Logo" 
+                    <img
+                      src="/medikold-2.png"
+                      alt="Medikold Logo"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -303,20 +303,7 @@ export default function Footer() {
                   </div>
                 </div>
 
-                {/* Image strip */}
-                <div className="mkf-img-strip">
-                  {[
-                    "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
-                    "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg",
-                    "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg",
-                    "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg",
-                    "/WhatsApp Image 2026-03-12 at 21.54.40.jpeg",
-                  ].map((src, i) => (
-                    <div key={i} className="mkf-img-strip-item">
-                      <img src={src} alt={`Gallery ${i + 1}`} />
-                    </div>
-                  ))}
-                </div>
+
               </motion.div>
 
               {/* ── COL 2: Quick Links ── */}
