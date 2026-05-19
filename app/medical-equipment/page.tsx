@@ -25,7 +25,7 @@ const partners = [
     tagline: "Monoplace Hyperbaric Oxygen Chamber",
     logo: "https://www.hpotech.com/wp-content/uploads/2026/02/HpoTech-Logo-Text.png.webp",
     description:
-      "Futuristic, medical-grade monoplace hyperbaric oxygen chambers operating at 2.4 ATA. Meditek is proud to be the exclusive and sole importer of Zeugma technology in India.",
+      "Futuristic, medical-grade monoplace hyperbaric oxygen chambers operating at 2.4 ATA. Medikold is proud to be the exclusive and sole importer of Zeugma technology in India.",
     flagship: "Zeugma 2.4ATA",
     category: "Hyperbaric Oxygen Therapy",
     image: "https://www.hpotech.com/wp-content/uploads/2024/02/zeugma-hyperbaric-chamber-2.webp",

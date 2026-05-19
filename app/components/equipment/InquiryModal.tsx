@@ -141,7 +141,7 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
                     Inquiry Received
                   </h3>
                   <p className="text-sm text-[#757575] leading-relaxed max-w-sm">
-                    Thank you, <span className="font-semibold text-[#262626]">{fullName}</span>. A Meditek representative will reach out to you within the next 2 hours with clinical data, pricing, and availability details for <span className="font-semibold text-[#1c69d4]">{equipmentName || "your selected product"}</span>.
+                    Thank you, <span className="font-semibold text-[#262626]">{fullName}</span>. A Medikold representative will reach out to you within the next 2 hours with clinical data, pricing, and availability details for <span className="font-semibold text-[#1c69d4]">{equipmentName || "your selected product"}</span>.
                   </p>
                   
                   <button
