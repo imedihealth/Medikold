@@ -20,6 +20,7 @@ const supportLinks = [
   { label: "Lab Tests at Home", href: "/jodhpur/lab-tests-jodhpur" },
   { label: "Blood Test Jodhpur", href: "/jodhpur/blood-test-jodhpur" },
   { label: "ECG at Home", href: "/jodhpur/ecg-at-home" },
+  { label: "X-ray at Home", href: "/jodhpur/x-ray-at-home-jodhpur" },
   { label: "Physiotherapy", href: "/jodhpur/physiotherapy-jodhpur" },
   { label: "Burn Care", href: "/burn-care" },
   { label: "Stroke Care", href: "/stroke-paralysis-care" },

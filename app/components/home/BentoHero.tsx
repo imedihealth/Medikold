@@ -194,7 +194,7 @@ export default function MedikoldHero() {
               </motion.h1>
 
               <motion.p {...fadeUp(0.2)} style={{ fontSize: '18px', color: '#334155', marginBottom: '32px', maxWidth: '480px', fontWeight: 500 }}>
-                Book home nursing, doctor at home, online pharmacy, medicine delivery, lab tests, ECG, and patient-care support at your doorstep.
+                Book home nursing, doctor at home, online pharmacy, medicine delivery, lab tests, X-ray, ECG, and patient-care support at your doorstep.
               </motion.p>
 
               <motion.div {...fadeUp(0.3)}>

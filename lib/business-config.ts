@@ -106,6 +106,11 @@ export const BUSINESS_SERVICES: MedicalService[] = [
   },
   {
     "@type": "MedicalBusiness",
+    name: "X-ray at Home",
+    description: "Portable X-ray coordination for patients at home in Jodhpur",
+  },
+  {
+    "@type": "MedicalBusiness",
     name: "Post-Operative Care",
     description: "Comprehensive care after surgical procedures",
   },

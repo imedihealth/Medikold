@@ -18,14 +18,14 @@ export const metadata: Metadata = {
     template: "%s | Medikold",
   },
   description:
-    "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, lab tests, ambulance support, and medical equipment services across Jodhpur.",
+    "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, ambulance support, and medical equipment services across Jodhpur.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Medikold | Home Healthcare Services in Jodhpur",
     description:
-      "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, lab tests, and medical equipment services across Jodhpur.",
+      "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, and medical equipment services across Jodhpur.",
     url: "/",
     siteName: "Medikold",
     locale: "en_IN",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Medikold | Home Healthcare Services in Jodhpur",
     description:
-      "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, lab tests, and medical equipment services across Jodhpur.",
+      "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, and medical equipment services across Jodhpur.",
     images: ["/medikold-2.png"],
   },
   icons: {

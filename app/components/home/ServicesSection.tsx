@@ -44,6 +44,19 @@ const services = [
     href: "/jodhpur/lab-tests-jodhpur",
     cta: "Explore lab tests at home in Jodhpur",
   },
+  {
+    img: "https://images.unsplash.com/photo-1583912086096-8c60d75a53f9?q=80&w=1200&auto=format&fit=crop",
+    title: "X-ray at Home",
+    subtitle: "Portable Imaging Support",
+    desc: "Book portable X-ray coordination at home in Jodhpur for elderly, bedridden, post-injury, and mobility-limited patients.",
+    tag: "Home Imaging",
+    accent: "#4338ca",
+    pill: "#eef2ff",
+    pillText: "#4338ca",
+    num: "04",
+    href: "/jodhpur/x-ray-at-home-jodhpur",
+    cta: "Explore X-ray at home in Jodhpur",
+  },
 ];
 
 export default function ServicesSection() {

@@ -866,6 +866,66 @@ export const JODHPUR_KEYWORD_PAGES: JodhpurKeywordPage[] = [
     ],
     relatedSlugs: ["home-nursing-services", "injections-at-home", "doctor-at-home"],
   },
+  {
+    slug: "x-ray-at-home-jodhpur",
+    primaryKeyword: "x ray at home in jodhpur",
+    title: "X-ray at Home in Jodhpur",
+    metaTitle: "X-ray at Home in Jodhpur | Medikold",
+    metaDescription:
+      "Book X-ray at home in Jodhpur with Medikold for portable diagnostic support, doctor-recommended imaging, elderly patients, and post-injury care.",
+    category: "Service",
+    intent: "Transactional",
+    volume: "Medium",
+    kd: "Medium",
+    priority: "High",
+    secondaryKeywords: [
+      "x ray home service jodhpur",
+      "portable x ray jodhpur",
+      "xray at home jodhpur",
+      "digital x ray at home jodhpur",
+    ],
+    longTailKeywords: [
+      "book x ray at home for elderly patient in jodhpur",
+      "portable x ray service near me in jodhpur",
+      "home x ray for bedridden patient in jodhpur",
+      "doctor recommended x ray at home in jodhpur",
+    ],
+    serviceIncludes: [
+      "Portable X-ray coordination",
+      "Home visit scheduling",
+      "Doctor prescription guidance",
+      "Digital report support",
+      "Follow-up diagnostic coordination",
+    ],
+    idealFor: [
+      "Bedridden patients",
+      "Elderly patients",
+      "Post-injury evaluation",
+      "Patients advised imaging by a doctor",
+    ],
+    intro:
+      "Medikold helps families book X-ray at home in Jodhpur for patients who cannot easily travel to a diagnostic centre. The service is useful when a doctor has advised imaging and the patient needs doorstep diagnostic support.",
+    proofPoint:
+      "Best suited for elderly, bedridden, post-injury, and mobility-limited patients who need portable X-ray coordination at home.",
+    faqItems: [
+      {
+        question: "Can I book an X-ray at home in Jodhpur?",
+        answer:
+          "Yes. Medikold can help coordinate portable X-ray at home in Jodhpur based on location, availability, and the doctor's imaging advice.",
+      },
+      {
+        question: "Is a doctor's prescription needed for home X-ray?",
+        answer:
+          "A doctor's recommendation is preferred because X-ray imaging should be done only when clinically required and with the correct body part and view mentioned.",
+      },
+      {
+        question: "Who should use X-ray at home service?",
+        answer:
+          "It is most helpful for elderly, bedridden, injured, post-operative, or mobility-limited patients who find it difficult to visit a diagnostic centre.",
+      },
+    ],
+    relatedSlugs: ["lab-tests-jodhpur", "doctor-at-home", "ecg-at-home"],
+  },
 ];
 
 export const JODHPUR_KEYWORD_PAGE_BY_SLUG = new Map(

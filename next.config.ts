@@ -44,6 +44,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/x-ray-at-home",
+        destination: "/jodhpur/x-ray-at-home-jodhpur",
+        permanent: true,
+      },
+      {
+        source: "/service/x-ray-at-home",
+        destination: "/jodhpur/x-ray-at-home-jodhpur",
+        permanent: true,
+      },
+      {
         source: "/pregnancy-care-at-home",
         destination: "/jodhpur/home-nursing-services",
         permanent: true,
