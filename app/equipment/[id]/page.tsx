@@ -5,6 +5,7 @@ import { equipmentMockData } from "../../data/equipment";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ArrowUpRight } from "lucide-react";
+import EquipmentCarousel from "../../components/equipment/EquipmentCarousel";
 
 interface EquipmentDetailPageProps {
   params: {
@@ -168,15 +169,20 @@ export default async function EquipmentDetailPage({
               <div className="text-[11px] font-normal tracking-[0.14em] uppercase text-[#1c69d4]">
                 {equipment.tagline}
               </div>
+              {equipment.badge && (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-[#1c69d4]/10 text-[#1c69d4] border border-[#1c69d4]/20 shadow-[0_0_8px_rgba(28,105,212,0.06)] animate-pulse">
+                  {equipment.badge}
+                </span>
+              )}
             </div>
 
             {/* Partner logo */}
-            <div className="relative mb-10 self-start" style={{ width: 128, height: 32 }}>
+            <div className="relative mb-10 self-start" style={{ width: 168, height: 42 }}>
               <Image
                 src={equipment.logo}
                 alt={equipment.partner}
                 fill
-                sizes="128px"
+                sizes="168px"
                 className="object-contain object-left grayscale"
               />
             </div>
@@ -291,16 +297,11 @@ export default async function EquipmentDetailPage({
             </div>
           </div>
 
-          {/* Image panel — sticky on desktop, fixed height on mobile */}
-          <div className="detail-image-panel">
-            <Image
-              src={equipment.image}
+          {/* Image panel — sticky on desktop, fixed height on mobile, containing dynamic brand carousel */}
+          <div className="detail-image-panel" style={{ overflow: "hidden" }}>
+            <EquipmentCarousel
+              images={equipment.images || [equipment.image]}
               alt={equipment.name}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              style={{ filter: "grayscale(15%) contrast(1.06)" }}
             />
             {/* Subtle number overlay */}
             <div
@@ -315,6 +316,7 @@ export default async function EquipmentDetailPage({
                 letterSpacing: "-0.04em",
                 pointerEvents: "none",
                 userSelect: "none",
+                zIndex: 5,
               }}
             >
               {equipment.id}

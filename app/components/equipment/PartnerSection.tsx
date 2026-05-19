@@ -13,6 +13,8 @@ export interface Equipment {
   image: string;
   partner: string;
   logo: string;
+  isExclusive?: boolean;
+  badge?: string;
 }
 
 interface PartnerSectionProps {
@@ -69,6 +71,8 @@ export default function PartnerSection({ equipments }: PartnerSectionProps) {
             image={equipment.image}
             partner={equipment.partner}
             logo={equipment.logo}
+            isExclusive={equipment.isExclusive}
+            badge={equipment.badge}
             onEnquire={() => handleEnquire(equipment.name)}
           />
         ))}

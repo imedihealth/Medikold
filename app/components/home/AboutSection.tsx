@@ -9,8 +9,6 @@ const carouselImages = [
   "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
   "/WhatsApp Image 2026-03-12 at 21.54.28.jpeg",
   "/WhatsApp Image 2026-03-12 at 21.54.31.jpeg",
-  "/WhatsApp Image 2026-03-12 at 21.54.36.jpeg",
-  "/WhatsApp Image 2026-03-12 at 21.54.40.jpeg",
 ];
 
 const infoItems = [
