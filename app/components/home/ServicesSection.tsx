@@ -2,11 +2,11 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const services = [
   {
-    img: "https://media.istockphoto.com/id/1036131854/photo/facing-her-clients-with-a-quality-focused-mindset.jpg?s=612x612&w=0&k=20&c=2-MX2_FBJUERu9PKTwZMNFGTzokaeOAQPDVtDYWso5k=",
+    img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?q=80&w=1200&auto=format&fit=crop",
     title: "Pharmacy",
     subtitle: "Online Medicine Orders",
     desc: "Jodhpur's reliable pharmacy with affordable medicines, digital ordering, and prompt doorstep delivery support.",
@@ -19,7 +19,7 @@ const services = [
     cta: "Explore online pharmacy in Jodhpur",
   },
   {
-    img: "https://cityhomecare.in/wp-content/uploads/2025/03/psychology-1.jpg",
+    img: "https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?q=80&w=1200&auto=format&fit=crop",
     title: "Home Nursing",
     subtitle: "Nurse at Home Jodhpur",
     desc: "From nursing attendants and injections to post-operative dressing, we bring clinical care directly to your home in Jodhpur.",
@@ -32,7 +32,7 @@ const services = [
     cta: "Explore home nursing in Jodhpur",
   },
   {
-    img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1778546977770-f6c609485be0?q=80&w=1200&auto=format&fit=crop",
     title: "Lab Tests",
     subtitle: "Book Tests & Checkups",
     desc: "Book home diagnostics and preventive packages with timely sample collection and trusted reporting in Jodhpur.",
@@ -45,7 +45,7 @@ const services = [
     cta: "Explore lab tests at home in Jodhpur",
   },
   {
-    img: "https://images.unsplash.com/photo-1583912086096-8c60d75a53f9?q=80&w=1200&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1666214280391-c9ef08d09da8?q=80&w=1200&auto=format&fit=crop",
     title: "X-ray at Home",
     subtitle: "Portable Imaging Support",
     desc: "Book portable X-ray coordination at home in Jodhpur for elderly, bedridden, post-injury, and mobility-limited patients.",
@@ -57,28 +57,169 @@ const services = [
     href: "/jodhpur/x-ray-at-home-jodhpur",
     cta: "Explore X-ray at home in Jodhpur",
   },
+  {
+    img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop",
+    title: "Doctor at Home",
+    subtitle: "Home Visit Consultation",
+    desc: "Book doctor home visits in Jodhpur for fever care, follow-ups, elderly patients, and medical care planning.",
+    tag: "Home Visit",
+    accent: "#0f766e",
+    pill: "#ccfbf1",
+    pillText: "#0f766e",
+    num: "05",
+    href: "/jodhpur/doctor-at-home",
+    cta: "Explore doctor at home in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1725859189283-eaeb03a0a1c9?q=80&w=1200&auto=format&fit=crop",
+    title: "ECG at Home",
+    subtitle: "Cardiac Screening",
+    desc: "Portable ECG support at home with trained visit coordination for cardiac screening and report follow-up.",
+    tag: "Heart Care",
+    accent: "#be123c",
+    pill: "#ffe4e6",
+    pillText: "#be123c",
+    num: "06",
+    href: "/jodhpur/ecg-at-home",
+    cta: "Explore ECG at home in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1622878179314-0b25f2ad50e4?q=80&w=1200&auto=format&fit=crop",
+    title: "Physiotherapy",
+    subtitle: "Rehab at Home",
+    desc: "Home physiotherapy for pain relief, mobility recovery, post-surgery rehab, and senior rehabilitation needs.",
+    tag: "Recovery",
+    accent: "#7c2d12",
+    pill: "#ffedd5",
+    pillText: "#7c2d12",
+    num: "07",
+    href: "/jodhpur/physiotherapy-jodhpur",
+    cta: "Explore physiotherapy at home in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1579154341184-22069e4614d2?q=80&w=1200&auto=format&fit=crop",
+    title: "Blood Test",
+    subtitle: "Home Collection",
+    desc: "Book blood tests at home in Jodhpur with sample collection support for routine and preventive diagnostics.",
+    tag: "Diagnostics",
+    accent: "#991b1b",
+    pill: "#fee2e2",
+    pillText: "#991b1b",
+    num: "08",
+    href: "/jodhpur/blood-test-jodhpur",
+    cta: "Explore blood test at home in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1627881960266-52ffbc47aaa9?q=80&w=1200&auto=format&fit=crop",
+    title: "Oxygen Cylinder",
+    subtitle: "Rental Support",
+    desc: "Coordinate oxygen cylinder rental in Jodhpur for home recovery, respiratory support, and short-term care needs.",
+    tag: "Rental",
+    accent: "#0369a1",
+    pill: "#e0f2fe",
+    pillText: "#0369a1",
+    num: "09",
+    href: "/jodhpur/oxygen-cylinder-rental",
+    cta: "Explore oxygen cylinder rental in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1648224394463-4589e018f2c3?q=80&w=1200&auto=format&fit=crop",
+    title: "Hospital Bed",
+    subtitle: "Medical Bed Rental",
+    desc: "Rent hospital beds for patient recovery at home with support for elderly, post-operative, and bedridden patients.",
+    tag: "Equipment",
+    accent: "#365314",
+    pill: "#ecfccb",
+    pillText: "#365314",
+    num: "10",
+    href: "/jodhpur/hospital-bed-rental",
+    cta: "Explore hospital bed rental in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1619618691037-751d1e6c9ad1?q=80&w=1200&auto=format&fit=crop",
+    title: "Senior Care",
+    subtitle: "Elderly Support",
+    desc: "Home healthcare coordination for senior citizens including nursing, doctor visits, diagnostics, and daily care support.",
+    tag: "Elder Care",
+    accent: "#854d0e",
+    pill: "#fef3c7",
+    pillText: "#854d0e",
+    num: "11",
+    href: "/jodhpur/senior-care-jodhpur",
+    cta: "Explore senior care in Jodhpur",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1611689102192-1f6e0e52df0a?q=80&w=1200&auto=format&fit=crop",
+    title: "Injection at Home",
+    subtitle: "Nursing Visit",
+    desc: "Book injection support at home in Jodhpur based on prescription guidance and patient care requirements.",
+    tag: "Clinical Care",
+    accent: "#6d28d9",
+    pill: "#ede9fe",
+    pillText: "#6d28d9",
+    num: "12",
+    href: "/jodhpur/injections-at-home",
+    cta: "Explore injection at home in Jodhpur",
+  },
 ];
 
 export default function ServicesSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [maxSlideIndex, setMaxSlideIndex] = useState(services.length - 1);
+
+  const getMaxSlideIndex = () => {
+    const container = scrollRef.current;
+    const firstCard = container?.children[0] as HTMLElement | undefined;
+    if (!container || !firstCard) return services.length - 1;
+
+    const cardStep = firstCard.offsetWidth + 18;
+    const scrollableWidth = Math.max(0, container.scrollWidth - container.clientWidth);
+    const maxIndex = Math.floor((scrollableWidth + 2) / cardStep);
+    return Math.max(0, Math.min(services.length - 1, maxIndex));
+  };
+
+  useEffect(() => {
+    const updateSlides = () => {
+      const nextMaxIndex = getMaxSlideIndex();
+      setMaxSlideIndex(nextMaxIndex);
+      setActiveIndex((current) => Math.min(current, nextMaxIndex));
+    };
+
+    updateSlides();
+    window.addEventListener("resize", updateSlides);
+    return () => window.removeEventListener("resize", updateSlides);
+  }, []);
 
   const scrollToCard = (index: number) => {
     const container = scrollRef.current;
     if (!container) return;
-    const card = container.children[index] as HTMLElement;
+    const targetIndex = Math.min(index, maxSlideIndex);
+    const card = container.children[targetIndex] as HTMLElement;
     if (card) {
       container.scrollTo({ left: card.offsetLeft - 24, behavior: "smooth" });
-      setActiveIndex(index);
+      setActiveIndex(targetIndex);
     }
   };
 
   const handleScroll = () => {
     const container = scrollRef.current;
     if (!container) return;
-    const cardWidth = (container.children[0] as HTMLElement)?.offsetWidth + 16;
+    const cardWidth = (container.children[0] as HTMLElement)?.offsetWidth + 18;
     const index = Math.round(container.scrollLeft / cardWidth);
-    setActiveIndex(Math.min(index, services.length - 1));
+    setActiveIndex(Math.min(index, maxSlideIndex));
+  };
+
+  const moveCarousel = (direction: "prev" | "next") => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const card = container.children[0] as HTMLElement | undefined;
+    const cardWidth = card ? card.offsetWidth + 18 : 320;
+
+    container.scrollBy({
+      left: direction === "next" ? cardWidth : -cardWidth,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -134,13 +275,12 @@ export default function ServicesSection() {
           grid-template-columns: 1fr auto;
           align-items: end;
           gap: 24px;
-          margin-bottom: clamp(48px, 7vw, 88px);
+          margin-bottom: clamp(36px, 5vw, 64px);
         }
         @media (max-width: 600px) {
           .sv-header {
             grid-template-columns: 1fr;
           }
-          .sv-header-right { display: none; }
         }
         .sv-label {
           display: inline-flex; align-items: center; gap: 10px;
@@ -175,39 +315,85 @@ export default function ServicesSection() {
           text-align: right;
           font-weight: 300;
         }
-
-        /* ── DESKTOP GRID ── */
-        .sv-grid {
-          display: none;
+        .sv-header-right {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 18px;
         }
-        @media (min-width: 640px) {
-          .sv-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            overflow: hidden;
+        .sv-header-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 10px;
+        }
+        .sv-view-all {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          min-height: 42px;
+          padding: 0 18px;
+          border-radius: 999px;
+          background: var(--ink);
+          color: #fff;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          text-decoration: none;
+          transition: background 0.2s, transform 0.2s;
+          white-space: nowrap;
+        }
+        .sv-view-all:hover {
+          background: var(--blue);
+          transform: translateY(-1px);
+          color: #fff;
+        }
+        .sv-nav-btn {
+          width: 42px;
+          height: 42px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: #fff;
+          color: var(--ink);
+          cursor: pointer;
+          transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+        .sv-nav-btn:hover {
+          border-color: var(--blue);
+          color: var(--blue);
+          transform: translateY(-1px);
+        }
+        @media (max-width: 600px) {
+          .sv-sub {
+            max-width: 100%;
+            text-align: left;
+          }
+          .sv-header-right {
+            align-items: flex-start;
+          }
+          .sv-header-actions {
+            width: 100%;
+            justify-content: space-between;
+          }
+          .sv-nav-btn {
+            display: none;
           }
         }
 
-        /* ── MOBILE CAROUSEL ── */
-        .sv-carousel-outer {
-          display: block;
-        }
-        @media (min-width: 640px) {
-          .sv-carousel-outer { display: none; }
-        }
+        /* ── SERVICES CAROUSEL ── */
         .sv-carousel {
           display: flex;
-          gap: 14px;
+          gap: 18px;
           overflow-x: auto;
           scroll-snap-type: x mandatory;
           -webkit-overflow-scrolling: touch;
           scrollbar-width: none;
-          padding: 0 24px 4px;
-          margin: 0 -24px;
+          padding: 2px 2px 8px;
+          margin: 0;
         }
         .sv-carousel::-webkit-scrollbar { display: none; }
         .sv-carousel .sv-card {
@@ -216,6 +402,17 @@ export default function ServicesSection() {
           scroll-snap-align: start;
           border-radius: 16px;
           border: 1px solid var(--border);
+        }
+        @media (min-width: 640px) {
+          .sv-carousel .sv-card {
+            flex-basis: calc((100% - 18px) / 2);
+            max-width: none;
+          }
+        }
+        @media (min-width: 1024px) {
+          .sv-carousel .sv-card {
+            flex-basis: calc((100% - 36px) / 3);
+          }
         }
 
         /* Dot indicators */
@@ -465,28 +662,42 @@ export default function ServicesSection() {
                 <em>at your door</em>
               </h2>
             </div>
-            <p className="sv-sub">
-              Everything you need, delivered with care — right in Jodhpur.
-            </p>
+            <div className="sv-header-right">
+              <p className="sv-sub">
+                Everything you need, delivered with care — right in Jodhpur.
+              </p>
+              <div className="sv-header-actions">
+                <Link href="/jodhpur" className="sv-view-all">
+                  View all services
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 8h12M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+                <button
+                  type="button"
+                  className="sv-nav-btn"
+                  onClick={() => moveCarousel("prev")}
+                  aria-label="Previous services"
+                >
+                  <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M10 3 5 8l5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="sv-nav-btn"
+                  onClick={() => moveCarousel("next")}
+                  aria-label="Next services"
+                >
+                  <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </motion.div>
 
-          {/* ── DESKTOP GRID ── */}
-          <div className="sv-grid">
-            {services.map((s, i) => (
-              <motion.div
-                key={i}
-                className="sv-card"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <CardInner s={s} />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* ── MOBILE CAROUSEL ── */}
+          {/* Services carousel */}
           <div className="sv-carousel-outer">
             <div
               className="sv-carousel"
@@ -494,13 +705,20 @@ export default function ServicesSection() {
               onScroll={handleScroll}
             >
               {services.map((s, i) => (
-                <div key={i} className="sv-card">
+                <motion.div
+                  key={s.href}
+                  className="sv-card"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <CardInner s={s} />
-                </div>
+                </motion.div>
               ))}
             </div>
             <div className="sv-dots">
-              {services.map((_, i) => (
+              {Array.from({ length: maxSlideIndex + 1 }).map((_, i) => (
                 <button
                   key={i}
                   className={`sv-dot${activeIndex === i ? " active" : ""}`}
@@ -535,7 +753,7 @@ function CardInner({ s }: { s: typeof services[0] }) {
       <div className="sv-img">
         <img
           src={s.img}
-          alt={s.title}
+          alt={`${s.title} service in Jodhpur`}
           onError={e => {
             e.currentTarget.style.display = "none";
             const ph = e.currentTarget.parentElement?.querySelector(".sv-img-ph") as HTMLElement | null;
