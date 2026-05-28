@@ -20,7 +20,7 @@ import type { BreadcrumbItem, FAQItem, LDJsonSchema } from "@/lib/schema";
 
 const APPOINTMENT_URL = `${BUSINESS_URL}/appointment`;
 const WHATSAPP_URL =
-    "https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20want%20to%20book%20an%20appointment";
+    "https://wa.me/919116146665?text=Hello%20Medikold%2C%20I%20want%20to%20book%20an%20appointment";
 
 const appointmentFAQs: FAQItem[] = [
     {

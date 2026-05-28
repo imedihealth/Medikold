@@ -303,7 +303,7 @@ export function ModernNavbar() {
               </Link>
 
               <Link
-                href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
+                href="https://wa.me/919116146665?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
                 className="mk-font-ui relative inline-flex items-center gap-2 text-white text-[14px] font-bold px-6 py-2.5 rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-px active:scale-95"
                 style={{
                   background:
@@ -485,7 +485,7 @@ export function ModernNavbar() {
                     +91-9116146665
                   </Link>
                   <Link
-                    href="https://wa.me/918816864694?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
+                    href="https://wa.me/919116146665?text=Hello%20Medikold%2C%20I%20would%20like%20to%20know%20more%20about%20the%20services"
                     className="mk-font-ui text-white text-[14px] font-bold px-6 py-3 rounded-xl text-center"
                     style={{
                       background: "linear-gradient(135deg,#4B55FB,#7C3AED)",
