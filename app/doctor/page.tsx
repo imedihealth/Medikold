@@ -3,7 +3,14 @@ import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import { SchemaScript } from "../components/SchemaScript";
+import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
 import { DOCTOR_PROFILES } from "@/lib/doctors";
+import {
+    generateBreadcrumbSchema,
+    generateItemListSchema,
+    generateWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata: Metadata = {
     title: "Doctor Profile",
@@ -23,10 +30,38 @@ export const metadata: Metadata = {
 
 export default function DoctorPage() {
     const doctor = DOCTOR_PROFILES[0];
+    const canonicalUrl = `${BUSINESS_URL}/doctor`;
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { label: "Home", url: BUSINESS_URL },
+        { label: "Doctor", url: canonicalUrl },
+    ]);
+    const collectionPageSchema = generateWebPageSchema({
+        name: "Doctor Profile",
+        url: canonicalUrl,
+        description: metadata.description as string,
+        pageType: "CollectionPage",
+        isPartOf: {
+            name: BUSINESS_NAME,
+            url: BUSINESS_URL,
+        },
+    });
+    const doctorItemListSchema = generateItemListSchema(
+        "Medikold Consultation Specialists",
+        DOCTOR_PROFILES.map((profile) => ({
+            name: profile.name,
+            url: `${BUSINESS_URL}/doctor/${profile.slug}`,
+            description: profile.description,
+            image: profile.image,
+        }))
+    );
 
     return (
         <PageShell>
             <main>
+                <SchemaScript
+                    id="doctor-listing-schema"
+                    schema={[breadcrumbSchema, collectionPageSchema, doctorItemListSchema]}
+                />
                 <Breadcrumb
                     title="Doctor Profile"
                     items={[

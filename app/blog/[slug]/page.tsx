@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
+import { SchemaScript } from "../../components/SchemaScript";
+import type { LDJsonSchema } from "@/lib/schema";
 import {
     buildBlogPostPath,
     buildCanonicalUrl,
@@ -108,8 +110,8 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
         { name: articleTitle, url: canonicalUrl },
     ];
 
-    const blogPostingSchema = buildBlogPostingSchema({ post, canonicalUrl });
-    const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems);
+    const blogPostingSchema = buildBlogPostingSchema({ post, canonicalUrl }) as LDJsonSchema;
+    const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems) as LDJsonSchema;
     const faqSchema = faqItems.length
         ? {
             "@context": "https://schema.org",
@@ -122,7 +124,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                     text: item.answer,
                 },
             })),
-        }
+        } as LDJsonSchema
         : null;
 
     const relatedPostsResponse = await fetchBlogPosts({ page: 1, limit: 4 });
@@ -133,9 +135,10 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
     return (
         <PageShell>
             <main>
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingSchema) }} />
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-                {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
+                <SchemaScript
+                    id="blog-post-schema"
+                    schema={faqSchema ? [blogPostingSchema, breadcrumbSchema, faqSchema] : [blogPostingSchema, breadcrumbSchema]}
+                />
 
                 <Breadcrumb
                     title={articleTitle}

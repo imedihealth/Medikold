@@ -18,7 +18,7 @@ const items = [
     n: "02",
   },
   {
-    img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80",
+    img: "/honestguide.png",
     title: "Honest Guidance",
     desc: "Clear, honest medical guidance from qualified professionals — so you always know what's best for your health.",
     n: "03",

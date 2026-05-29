@@ -93,18 +93,65 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
     serviceType: page.primaryKeyword,
     description: page.metaDescription,
     url: canonicalUrl,
-    areaServed: { "@type": "City", name: "Jodhpur" },
+    mainEntityOfPage: canonicalUrl,
+    isPartOf: {
+      "@type": "WebSite",
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+    },
+    audience: {
+      "@type": "PeopleAudience",
+      geographicArea: {
+        "@type": "City",
+        name: "Jodhpur",
+      },
+      requiredMinAge: 0,
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Jodhpur",
+      containedInPlace: {
+        "@type": "State",
+        name: "Rajasthan",
+      },
+    },
     provider: {
       "@type": "MedicalBusiness",
       name: BUSINESS_NAME,
       url: BUSINESS_URL,
       telephone: BUSINESS_PHONE[0],
     },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: canonicalUrl,
+      servicePhone: BUSINESS_PHONE[0],
+      availableLanguage: ["English", "Hindi"],
+    },
+    serviceOutput: page.serviceIncludes.map((item) => ({
+      "@type": "Thing",
+      name: item,
+    })),
     offers: {
       "@type": "Offer",
       availability: "https://schema.org/InStock",
       areaServed: "Jodhpur, Rajasthan",
       url: canonicalUrl,
+    },
+  };
+
+  const serviceWebPageSchema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: page.title,
+    headline: page.title,
+    description: page.metaDescription,
+    url: canonicalUrl,
+    inLanguage: "en-IN",
+    mainEntity: serviceSchema,
+    about: {
+      "@type": "Service",
+      name: page.title,
+      serviceType: page.primaryKeyword,
     },
   };
 
@@ -120,6 +167,7 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
         <SchemaScript
           id={`${page.slug}-local-service-schema`}
           schema={[
+            serviceWebPageSchema,
             serviceSchema,
             generateBreadcrumbSchema(breadcrumbItems),
             generateFAQSchema(page.faqItems),

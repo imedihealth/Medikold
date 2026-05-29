@@ -11,6 +11,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import InquiryModal from "../components/equipment/InquiryModal";
+import { SchemaScript } from "../components/SchemaScript";
+import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
+import {
+  generateItemListSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -145,9 +151,36 @@ export default function MedicalEquipmentPage() {
     return () => ctx.revert();
   }, []);
 
+  const pageUrl = `${BUSINESS_URL}/medical-equipment`;
+  const pageDescription =
+    "Explore Medikold medical equipment partners, diagnostic devices, aesthetic platforms, regenerative therapy systems, and clinical technology support.";
+  const collectionPageSchema = generateWebPageSchema({
+    name: "Medical Equipment",
+    url: pageUrl,
+    description: pageDescription,
+    pageType: "CollectionPage",
+    isPartOf: {
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+    },
+  });
+  const equipmentItemListSchema = generateItemListSchema(
+    "Medikold Medical Equipment Partners",
+    partners.map((partner) => ({
+      name: `${partner.name} - ${partner.flagship}`,
+      url: pageUrl,
+      description: partner.description,
+      image: partner.image,
+    }))
+  );
+
   return (
     <PageShell headerVariant="transparent">
       <>
+        <SchemaScript
+          id="medical-equipment-schema"
+          schema={[collectionPageSchema, equipmentItemListSchema]}
+        />
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
 

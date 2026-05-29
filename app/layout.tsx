@@ -4,6 +4,7 @@ import { SchemaScript } from "./components/SchemaScript";
 import {
   generateOrganizationSchema,
   generateMedicalBusinessSchema,
+  generateWebSiteSchema,
 } from "@/lib/schema";
 import {
   businessConfig,
@@ -89,6 +90,11 @@ export default function RootLayout({
     priceRange: businessConfig.priceRange,
     sameAs: BUSINESS_SOCIAL_LINKS,
   });
+  const websiteSchema = generateWebSiteSchema({
+    name: businessConfig.name,
+    url: businessConfig.url,
+    searchUrl: `${businessConfig.url}/?s={search_term_string}`,
+  });
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -117,7 +123,7 @@ export default function RootLayout({
 
         {/* JSON-LD Schema for SEO */}
         <SchemaScript
-          schema={[organizationSchema, medicalBusinessSchema]}
+          schema={[organizationSchema, medicalBusinessSchema, websiteSchema]}
           id="business-schema"
         />
       </head>

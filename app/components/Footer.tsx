@@ -12,6 +12,7 @@ const quickLinks = [
   { label: "Online Pharmacy", href: "/jodhpur/online-pharmacy" },
   { label: "Medical Equipment", href: "/medical-equipment" },
   { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -30,6 +31,7 @@ const supportLinks = [
   { label: "Injection at Home", href: "/injection-at-home" },
   { label: "Urostomy Care", href: "/urostomy-care-at-home" },
   { label: "Injection Guide", href: "/why-should-you-get-injections-done-at-home" },
+  { label: "Frequently Asked Questions", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
 ];
 

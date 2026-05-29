@@ -23,6 +23,7 @@ const STATIC_ROUTES: Array<{
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", changeFrequency: "weekly", priority: 0.8 },
   { path: "/doctor", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/faq", changeFrequency: "weekly", priority: 0.85 },
   { path: "/homecare", changeFrequency: "weekly", priority: 0.8 },
   { path: "/jodhpur", changeFrequency: "weekly", priority: 0.95 },
   { path: "/medical-equipment", changeFrequency: "weekly", priority: 0.8 },

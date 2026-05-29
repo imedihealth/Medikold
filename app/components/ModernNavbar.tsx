@@ -267,6 +267,7 @@ export function ModernNavbar() {
               {[
                 { label: "Equipment", href: "/equipment" },
                 { label: "About", href: "/about" },
+                { label: "FAQ", href: "/faq" },
                 { label: "Contact", href: "/contact" },
               ].map((item) => (
                 <Link
@@ -452,6 +453,7 @@ export function ModernNavbar() {
                 {[
                   { label: "Equipment", href: "/equipment" },
                   { label: "About", href: "/about" },
+                  { label: "FAQ", href: "/faq" },
                   { label: "Contact", href: "/contact" },
                 ].map((item) => (
                   <Link

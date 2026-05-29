@@ -12,7 +12,12 @@ import {
   buildJodhpurPath,
 } from "@/lib/jodhpur-keywords";
 import { ROOT_CARE_PAGES, buildRootCarePath } from "@/lib/root-care-pages";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateItemListSchema,
+  generateOfferCatalogSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 import type { LDJsonSchema } from "@/lib/schema";
 
 const canonicalUrl = `${BUSINESS_URL}/jodhpur`;
@@ -39,22 +44,43 @@ export default function JodhpurHubPage() {
     { label: "Jodhpur Services", url: canonicalUrl },
   ]);
 
-  const itemListSchema: LDJsonSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Medikold Jodhpur Home Healthcare Services",
-    itemListElement: JODHPUR_KEYWORD_PAGES.map((page, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: page.title,
-      url: buildJodhpurCanonicalUrl(page.slug),
-    })),
-  };
+  const serviceItems = JODHPUR_KEYWORD_PAGES.map((page) => ({
+    name: page.title,
+    url: buildJodhpurCanonicalUrl(page.slug),
+    description: page.metaDescription,
+  }));
+
+  const collectionPageSchema = generateWebPageSchema({
+    name: "Home Healthcare Services in Jodhpur",
+    url: canonicalUrl,
+    description: metadata.description as string,
+    pageType: "CollectionPage",
+    isPartOf: {
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Medikold Jodhpur Home Healthcare Services",
+      numberOfItems: serviceItems.length,
+    },
+  });
+  const itemListSchema = generateItemListSchema(
+    "Medikold Jodhpur Home Healthcare Services",
+    serviceItems
+  );
+  const offerCatalogSchema = generateOfferCatalogSchema(
+    "Medikold Jodhpur Service Catalog",
+    serviceItems
+  );
 
   return (
     <PageShell>
       <main>
-        <SchemaScript id="jodhpur-service-hub-schema" schema={[breadcrumbSchema, itemListSchema]} />
+        <SchemaScript
+          id="jodhpur-service-hub-schema"
+          schema={[breadcrumbSchema, collectionPageSchema, itemListSchema, offerCatalogSchema]}
+        />
 
         <Breadcrumb
           title="Home Healthcare Services in Jodhpur"

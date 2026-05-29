@@ -3,7 +3,14 @@ import Link from "next/link";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import { SchemaScript } from "../components/SchemaScript";
 import styles from "./blog.module.css";
+import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
+import {
+    generateBreadcrumbSchema,
+    generateItemListSchema,
+    generateWebPageSchema,
+} from "@/lib/schema";
 import {
     BLOG_POSTS_PER_PAGE,
     buildBlogListPath,
@@ -41,10 +48,43 @@ export default async function BlogPage() {
                 .filter(Boolean)
         )
     ).slice(0, 8);
+    const canonicalUrl = buildCanonicalUrl("/blog");
+    const breadcrumbSchema = generateBreadcrumbSchema([
+        { label: "Home", url: BUSINESS_URL },
+        { label: "Blog", url: canonicalUrl },
+    ]);
+    const blogCollectionSchema = generateWebPageSchema({
+        name: "Healthcare Blog",
+        url: canonicalUrl,
+        description: metadata.description as string,
+        pageType: "CollectionPage",
+        isPartOf: {
+            name: BUSINESS_NAME,
+            url: BUSINESS_URL,
+        },
+        about: {
+            "@type": "Blog",
+            name: "Medikold Healthcare Blog",
+            url: canonicalUrl,
+        },
+    });
+    const blogItemListSchema = generateItemListSchema(
+        "Medikold Healthcare Blog Posts",
+        posts.map((post) => ({
+            name: post.title,
+            url: buildCanonicalUrl(`/blog/${post.slug}`),
+            description: post.excerpt || post.metaDescription,
+            image: post.coverImage || post.image || post.featuredImage,
+        }))
+    );
 
     return (
         <PageShell>
             <main>
+                <SchemaScript
+                    id="blog-listing-schema"
+                    schema={[breadcrumbSchema, blogCollectionSchema, blogItemListSchema]}
+                />
                 <Breadcrumb
                     title="Our Blog"
                     items={[

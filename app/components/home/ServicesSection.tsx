@@ -19,7 +19,7 @@ const services = [
     cta: "Explore online pharmacy in Jodhpur",
   },
   {
-    img: "https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?q=80&w=1200&auto=format&fit=crop",
+    img: "/homenursing.jpeg",
     title: "Home Nursing",
     subtitle: "Nurse at Home Jodhpur",
     desc: "From nursing attendants and injections to post-operative dressing, we bring clinical care directly to your home in Jodhpur.",
@@ -32,7 +32,7 @@ const services = [
     cta: "Explore home nursing in Jodhpur",
   },
   {
-    img: "https://images.unsplash.com/photo-1778546977770-f6c609485be0?q=80&w=1200&auto=format&fit=crop",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZZTR2IejXlsWsDbX9FUgj-A9L4pGHw6SzKg&s",
     title: "Lab Tests",
     subtitle: "Book Tests & Checkups",
     desc: "Book home diagnostics and preventive packages with timely sample collection and trusted reporting in Jodhpur.",

@@ -239,6 +239,130 @@ export function generateBreadcrumbSchema(items: BreadcrumbItem[]): LDJsonSchema 
 }
 
 // ============================================================================
+// WEB / COLLECTION / DISCOVERY SCHEMAS
+// ============================================================================
+
+export interface WebSiteSchemaParams {
+  name: string;
+  url: string;
+  searchUrl?: string;
+}
+
+export function generateWebSiteSchema(params: WebSiteSchemaParams): LDJsonSchema {
+  const schema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: params.name,
+    url: params.url,
+  };
+
+  if (params.searchUrl) {
+    schema.potentialAction = {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: params.searchUrl,
+      },
+      "query-input": "required name=search_term_string",
+    };
+  }
+
+  return schema;
+}
+
+export interface WebPageSchemaParams {
+  name: string;
+  url: string;
+  description: string;
+  pageType?: "WebPage" | "MedicalWebPage" | "CollectionPage" | "ContactPage" | "AboutPage";
+  isPartOf?: {
+    name: string;
+    url: string;
+  };
+  about?: unknown;
+  mainEntity?: unknown;
+}
+
+export function generateWebPageSchema(params: WebPageSchemaParams): LDJsonSchema {
+  const schema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": params.pageType || "WebPage",
+    name: params.name,
+    url: params.url,
+    description: params.description,
+  };
+
+  if (params.isPartOf) {
+    schema.isPartOf = {
+      "@type": "WebSite",
+      name: params.isPartOf.name,
+      url: params.isPartOf.url,
+    };
+  }
+
+  if (params.about) {
+    schema.about = params.about;
+  }
+
+  if (params.mainEntity) {
+    schema.mainEntity = params.mainEntity;
+  }
+
+  return schema;
+}
+
+export interface ItemListEntry {
+  name: string;
+  url: string;
+  description?: string;
+  image?: string;
+}
+
+export function generateItemListSchema(
+  name: string,
+  items: ItemListEntry[]
+): LDJsonSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+      item: {
+        "@type": "Thing",
+        name: item.name,
+        url: item.url,
+        ...(item.description ? { description: item.description } : {}),
+        ...(item.image ? { image: item.image } : {}),
+      },
+    })),
+  };
+}
+
+export function generateOfferCatalogSchema(
+  name: string,
+  items: ItemListEntry[]
+): LDJsonSchema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name,
+    itemListElement: items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.name,
+        url: item.url,
+        ...(item.description ? { description: item.description } : {}),
+      },
+    })),
+  };
+}
+
+// ============================================================================
 // HELPER UTILITIES
 // ============================================================================
 

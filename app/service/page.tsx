@@ -8,9 +8,16 @@ import { SchemaScript } from "../components/SchemaScript";
 import { SERVICE_PAGES } from "@/lib/services";
 import {
   HIGH_PRIORITY_JODHPUR_PAGES,
+  buildJodhpurCanonicalUrl,
   buildJodhpurPath,
 } from "@/lib/jodhpur-keywords";
-import { generateFAQSchema, generateBreadcrumbSchema } from "@/lib/schema";
+import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
+import {
+  generateFAQSchema,
+  generateBreadcrumbSchema,
+  generateItemListSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
 import type { FAQItem, BreadcrumbItem } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -66,6 +73,31 @@ export default function ServicePage() {
   // Generate schemas (server-side)
   const faqSchema = generateFAQSchema(servicePageFAQs);
   const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbItems);
+  const legacyServiceItems = services.map((service) => ({
+    name: service.name,
+    url: `${BUSINESS_URL}/service/${service.slug}`,
+    description: service.shortDescription,
+    image: service.image,
+  }));
+  const localServiceItems = localKeywordPages.map((page) => ({
+    name: page.title,
+    url: buildJodhpurCanonicalUrl(page.slug),
+    description: page.metaDescription,
+  }));
+  const collectionPageSchema = generateWebPageSchema({
+    name: "Medikold Services",
+    url: `${BUSINESS_URL}/service`,
+    description: metadata.description as string,
+    pageType: "CollectionPage",
+    isPartOf: {
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+    },
+  });
+  const itemListSchema = generateItemListSchema("Medikold Service Listings", [
+    ...legacyServiceItems,
+    ...localServiceItems,
+  ]);
 
   // Legacy format for display state management
   const faqs = [
@@ -96,7 +128,7 @@ export default function ServicePage() {
       <main>
         {/* Inject SEO schemas into page head */}
         <SchemaScript
-          schema={[faqSchema, breadcrumbSchema]}
+          schema={[faqSchema, breadcrumbSchema, collectionPageSchema, itemListSchema]}
           id="service-page-schema"
         />
 
@@ -143,6 +175,16 @@ export default function ServicePage() {
                   </span>
                 </span>
               </Link>
+              <div className="mt-5">
+                <Link
+                  href="/faq"
+                  className="inline-flex items-center gap-2 font-bold text-theme-primary"
+                  style={{ textDecoration: "none", fontSize: "15px" }}
+                >
+                  Read service booking FAQs
+                  <i className="fa-regular fa-angle-right"></i>
+                </Link>
+              </div>
             </div>
           </div>
         </section>

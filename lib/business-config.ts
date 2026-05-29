@@ -27,17 +27,17 @@ export const BUSINESS_DESCRIPTION =
 
 export const BUSINESS_ADDRESS: PostalAddress = {
   "@type": "PostalAddress",
-  streetAddress: "Your Street Address",
+  streetAddress: "A-46A, U.I.T Colony, Pratap Nagar",
   addressLocality: "Jodhpur",
   addressRegion: "Rajasthan",
-  postalCode: "342001",
-  addressCountry: "India",
+  postalCode: "342003",
+  addressCountry: "IN",
 };
 
 export const BUSINESS_GEO: GeoCoordinates = {
   "@type": "GeoCoordinates",
-  latitude: 26.2389,
-  longitude: 73.0243,
+  latitude: 26.283535,
+  longitude: 72.9918069,
 };
 
 export const BUSINESS_CONTACT_POINTS: ContactPoint[] = [
@@ -73,8 +73,8 @@ export const BUSINESS_OPENING_HOURS: OpeningHoursSpecification[] = [
       "Saturday",
       "Sunday",
     ],
-    opens: "00:00",
-    closes: "23:59",
+    opens: "10:00",
+    closes: "22:30",
   },
 ];
 
@@ -126,7 +126,7 @@ export const BUSINESS_SERVICES: MedicalService[] = [
   },
 ];
 
-export const BUSINESS_AREA_SERVED = ["India"];
+export const BUSINESS_AREA_SERVED = ["Jodhpur", "Rajasthan", "India"];
 
 export const BUSINESS_SOCIAL_LINKS = [
   "https://www.facebook.com/PHARMACYJODHPUR/", // Update with actual links
@@ -140,8 +140,8 @@ export const BUSINESS_SOCIAL_LINKS = [
 // ============================================================================
 
 export const BUSINESS_RATING = {
-  ratingValue: 4.8,
-  reviewCount: 150,
+  ratingValue: 5,
+  reviewCount: 10,
 };
 
 // ============================================================================
