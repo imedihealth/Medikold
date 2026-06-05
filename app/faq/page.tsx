@@ -109,7 +109,6 @@ export default function FAQPage() {
       name: BUSINESS_NAME,
       url: BUSINESS_URL,
     },
-    mainEntity: faqSchema,
   });
 
   return (
