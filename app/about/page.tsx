@@ -75,7 +75,7 @@ export default function AboutPage() {
                   {[
                     "Qualified, registered nursing staff available 24/7",
                     "Same-day medicine delivery across Jodhpur",
-                    "Clinic-grade medical equipment for rent or purchase",
+                    "Clinic-grade medical equipment and care support",
                   ].map((item, i) => (
                     <li
                       key={i}

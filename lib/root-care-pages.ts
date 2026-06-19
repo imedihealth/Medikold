@@ -121,7 +121,7 @@ export const ROOT_CARE_PAGES: RootCarePage[] = [
       {
         heading: "Home care coordination",
         body:
-          "Medikold can help families align nursing visits, physiotherapy, equipment rental, medicine delivery, and doctor review based on the patient's recovery stage.",
+          "Medikold can help families align nursing visits, physiotherapy, medicine delivery, and doctor review based on the patient's recovery stage.",
       },
       {
         heading: "Family support matters",
@@ -154,14 +154,14 @@ export const ROOT_CARE_PAGES: RootCarePage[] = [
           "Physiotherapy is often important for mobility and recovery. Medikold can help coordinate physiotherapy at home where suitable.",
       },
       {
-        question: "Can equipment be arranged for a paralysis patient?",
+        question: "Can nursing and mobility support be arranged for a paralysis patient?",
         answer:
-          "Yes. Hospital bed, wheelchair, oxygen support, and other equipment needs can be coordinated based on patient requirements.",
+          "Yes. Nursing, physiotherapy, medicine delivery, doctor follow-up, and caregiver support can be coordinated based on patient requirements.",
       },
     ],
     relatedUrls: [
       { label: "Physiotherapy at Home", href: "/jodhpur/physiotherapy-jodhpur" },
-      { label: "Hospital Bed Rental", href: "/jodhpur/hospital-bed-rental" },
+      { label: "Senior Care", href: "/jodhpur/senior-care-jodhpur" },
       { label: "Home Nursing Services", href: "/jodhpur/home-nursing-services" },
     ],
   },
@@ -369,13 +369,13 @@ export const ROOT_CARE_PAGES: RootCarePage[] = [
       {
         question: "Can Medikold arrange dressing and physiotherapy together?",
         answer:
-          "Yes. Medikold can help coordinate nursing, dressing, physiotherapy, medicine delivery, and equipment needs.",
+          "Yes. Medikold can help coordinate nursing, dressing, physiotherapy, medicine delivery, and recovery support.",
       },
     ],
     relatedUrls: [
       { label: "Physiotherapy at Home", href: "/jodhpur/physiotherapy-jodhpur" },
       { label: "Home Nursing Services", href: "/jodhpur/home-nursing-services" },
-      { label: "Wheelchair Rental", href: "/jodhpur/wheelchair-rental" },
+      { label: "Senior Care", href: "/jodhpur/senior-care-jodhpur" },
     ],
   },
   {

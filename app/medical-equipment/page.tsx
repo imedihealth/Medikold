@@ -333,8 +333,8 @@ export default function MedicalEquipmentPage() {
                   Clinical Grade <span>Gear</span> for Modern Care.
                 </h1>
                 <p className="hero-p">
-                  Skip the hospital stress. Rent or buy professional equipment
-                  delivered and installed in under 12 hours.
+                  Explore professional medical equipment, partner technologies,
+                  and clinic-grade care systems in one place.
                 </p>
                 <Link href="/equipment" className="btn-primary">
                   Start Browsing <ShoppingBag size={20} />
@@ -590,7 +590,7 @@ export default function MedicalEquipmentPage() {
                 Essential Care
               </h2>
               <p style={{ color: "#64748B", fontSize: "clamp(15px,1.5vw,18px)", marginTop: 12 }}>
-                Select a category to view available units for rent or purchase.
+                Select a category to view available technologies and partner systems.
               </p>
             </div>
 

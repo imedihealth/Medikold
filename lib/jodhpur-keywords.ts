@@ -447,186 +447,6 @@ export const JODHPUR_KEYWORD_PAGES: JodhpurKeywordPage[] = [
     relatedSlugs: ["doctor-at-home", "senior-care-jodhpur", "lab-tests-jodhpur"],
   },
   {
-    slug: "oxygen-cylinder-rental",
-    primaryKeyword: "oxygen cylinder rent jodhpur",
-    title: "Oxygen Cylinder Rent in Jodhpur",
-    metaTitle: "Oxygen Cylinder Rent in Jodhpur | Medikold",
-    metaDescription:
-      "Need oxygen cylinder rent in Jodhpur? Medikold helps coordinate oxygen support, home healthcare equipment, and patient-care assistance.",
-    category: "Service",
-    intent: "Transactional",
-    volume: "Low",
-    kd: "Low",
-    priority: "Medium",
-    secondaryKeywords: [
-      "oxygen cylinder rental jodhpur",
-      "oxygen support at home jodhpur",
-      "medical oxygen cylinder jodhpur",
-      "oxygen cylinder for home jodhpur",
-    ],
-    longTailKeywords: [
-      "oxygen cylinder rental for home patient in jodhpur",
-      "medical oxygen support at home near me jodhpur",
-      "oxygen cylinder for elderly patient jodhpur",
-      "home healthcare oxygen cylinder rental jodhpur",
-    ],
-    serviceIncludes: [
-      "Oxygen support coordination",
-      "Home equipment guidance",
-      "Patient-care planning",
-      "Nursing support where needed",
-      "Doctor follow-up coordination",
-    ],
-    idealFor: [
-      "Home recovery patients",
-      "Elderly patients",
-      "Respiratory support cases",
-      "Post-discharge care",
-    ],
-    intro:
-      "Medikold helps families in Jodhpur coordinate oxygen cylinder rental and related home healthcare support for patients who require oxygen assistance at home.",
-    proofPoint:
-      "This page supports high-intent equipment searches and should be paired with nursing, doctor visit, and hospital bed rental pages.",
-    faqItems: [
-      {
-        question: "Can I rent an oxygen cylinder for home use in Jodhpur?",
-        answer:
-          "Medikold can help coordinate oxygen cylinder rental and related home support based on availability and patient requirements.",
-      },
-      {
-        question: "Do I need doctor advice for oxygen support?",
-        answer:
-          "Yes. Oxygen use should follow doctor guidance, especially for patients with respiratory, cardiac, or post-hospital conditions.",
-      },
-      {
-        question: "Can nursing support be arranged with oxygen equipment?",
-        answer:
-          "Yes. Nursing or patient-care support can be coordinated where home monitoring and assistance are needed.",
-      },
-    ],
-    relatedSlugs: ["hospital-bed-rental", "home-nursing-services", "doctor-at-home"],
-  },
-  {
-    slug: "hospital-bed-rental",
-    primaryKeyword: "hospital bed rental jodhpur",
-    title: "Hospital Bed Rental in Jodhpur",
-    metaTitle: "Hospital Bed Rental in Jodhpur | Medikold",
-    metaDescription:
-      "Arrange hospital bed rental in Jodhpur for home care patients, post-surgery recovery, elderly care, and long-term bedside support.",
-    category: "Service",
-    intent: "Transactional",
-    volume: "Low",
-    kd: "Low",
-    priority: "Medium",
-    secondaryKeywords: [
-      "medical bed on rent jodhpur",
-      "patient bed rental jodhpur",
-      "hospital bed for home jodhpur",
-      "bedridden patient equipment jodhpur",
-    ],
-    longTailKeywords: [
-      "hospital bed on rent for home patient in jodhpur",
-      "medical bed rental for elderly patient jodhpur",
-      "patient bed rental for post surgery recovery jodhpur",
-      "home care hospital bed setup in jodhpur",
-    ],
-    serviceIncludes: [
-      "Hospital bed rental coordination",
-      "Home-care equipment guidance",
-      "Patient mobility planning",
-      "Nursing support alignment",
-      "Caregiver assistance planning",
-    ],
-    idealFor: [
-      "Bedridden patients",
-      "Post-surgery recovery",
-      "Elderly care",
-      "Long-term home care",
-    ],
-    intro:
-      "Medikold helps arrange hospital bed rental in Jodhpur for families setting up safer home care for recovering, elderly, or bedridden patients.",
-    proofPoint:
-      "A focused page for equipment-led home care searches that can convert into nursing, doctor visit, and senior care bookings.",
-    faqItems: [
-      {
-        question: "Who needs a hospital bed at home?",
-        answer:
-          "Hospital beds are useful for bedridden patients, post-surgery recovery, elderly care, mobility limitations, and patients needing safer positioning.",
-      },
-      {
-        question: "Can I combine hospital bed rental with nursing care?",
-        answer:
-          "Yes. Medikold can help coordinate nursing support with home-care equipment needs.",
-      },
-      {
-        question: "Is hospital bed rental short-term or long-term?",
-        answer:
-          "Rental duration depends on patient needs and availability. Families can request short-term or longer-duration support.",
-      },
-    ],
-    relatedSlugs: ["oxygen-cylinder-rental", "home-nursing-services", "senior-care-jodhpur"],
-  },
-  {
-    slug: "wheelchair-rental",
-    primaryKeyword: "wheelchair rental jodhpur",
-    title: "Wheelchair Rental in Jodhpur",
-    metaTitle: "Wheelchair Rental in Jodhpur | Medikold",
-    metaDescription:
-      "Arrange wheelchair rental in Jodhpur for elderly patients, post-surgery recovery, mobility support, and short-term home healthcare needs.",
-    category: "Service",
-    intent: "Transactional",
-    volume: "Low",
-    kd: "Low",
-    priority: "Medium",
-    secondaryKeywords: [
-      "wheelchair on rent jodhpur",
-      "patient mobility equipment jodhpur",
-      "medical equipment rental jodhpur",
-      "wheelchair for elderly jodhpur",
-    ],
-    longTailKeywords: [
-      "wheelchair on rent for elderly patient in jodhpur",
-      "short term wheelchair rental near me jodhpur",
-      "wheelchair rental for post surgery patient jodhpur",
-      "home care mobility equipment rental jodhpur",
-    ],
-    serviceIncludes: [
-      "Wheelchair rental coordination",
-      "Mobility support planning",
-      "Home-care equipment guidance",
-      "Patient transfer support advice",
-      "Related nursing support options",
-    ],
-    idealFor: [
-      "Elderly patients",
-      "Fracture recovery",
-      "Post-surgery mobility",
-      "Temporary mobility needs",
-    ],
-    intro:
-      "Medikold wheelchair rental in Jodhpur helps patients and caregivers arrange mobility support for short-term recovery, elderly care, or daily movement assistance.",
-    proofPoint:
-      "A practical service page for low-competition local searches that often lead to broader home healthcare requirements.",
-    faqItems: [
-      {
-        question: "Can I rent a wheelchair for short-term use in Jodhpur?",
-        answer:
-          "Yes. Wheelchair rental can be coordinated for short-term recovery, doctor visits, and temporary mobility support.",
-      },
-      {
-        question: "Who should use wheelchair rental?",
-        answer:
-          "It is useful for elderly patients, post-surgery patients, fracture recovery, and anyone with temporary mobility limitations.",
-      },
-      {
-        question: "Can Medikold help with other mobility equipment?",
-        answer:
-          "Medikold can guide families on related home-care equipment needs depending on patient condition.",
-      },
-    ],
-    relatedSlugs: ["hospital-bed-rental", "senior-care-jodhpur", "physiotherapy-jodhpur"],
-  },
-  {
     slug: "physiotherapy-jodhpur",
     primaryKeyword: "physiotherapy at home jodhpur",
     title: "Physiotherapy at Home in Jodhpur",
@@ -684,7 +504,7 @@ export const JODHPUR_KEYWORD_PAGES: JodhpurKeywordPage[] = [
           "The number of sessions depends on diagnosis, recovery stage, pain level, and therapist assessment.",
       },
     ],
-    relatedSlugs: ["wheelchair-rental", "senior-care-jodhpur", "home-nursing-services"],
+    relatedSlugs: ["senior-care-jodhpur", "home-nursing-services", "doctor-at-home"],
   },
   {
     slug: "senior-care-jodhpur",
@@ -741,7 +561,7 @@ export const JODHPUR_KEYWORD_PAGES: JodhpurKeywordPage[] = [
       {
         question: "Can senior care include doctor visits and lab tests?",
         answer:
-          "Yes. Senior care can be supported with doctor home visits, lab tests at home, pharmacy delivery, and equipment rental where needed.",
+          "Yes. Senior care can be supported with doctor home visits, lab tests at home, pharmacy delivery, nursing coordination, and daily care assistance where needed.",
       },
     ],
     relatedSlugs: ["home-nursing-services", "doctor-at-home", "lab-tests-jodhpur"],

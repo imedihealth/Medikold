@@ -20,25 +20,32 @@ export const DOCTOR_PROFILES: DoctorProfile[] = [
   {
     slug: "dr-ashish-kalla",
     name: "Dr. Ashish Kalla",
-    credentials: "MBBS, DNB (General Medicine), FCCM (Apollo Hospitals)",
-    role: "General Physician & Consultation Doctor",
+    credentials:
+      "MBBS, DNB (Internal Medicine), ECFMG (USA), Fellowship in Endocrinology & Diabetic Complications (USA), Fellowship in Gastroenterology (USA), MRCP (UK)",
+    role:
+      "Senior Consultant - Internal Medicine | Metabolic Health Specialist | Senior Longevity Consultant",
     description:
-      "Dr. Ashish Kalla is a General Physician with focused expertise in obesity treatment, medical weight loss, metabolic health, and long-standing uncontrolled diabetes. He practices at Kalyani Hospital (Sector 14) and Veriezon Hospital (Sector 52) in Gurugram.",
-    experience: "13+ years in Internal Medicine & Critical Care",
+      "Dr. Ashish Kalla is a Senior Consultant in Internal Medicine, Metabolic Health Specialist, and Senior Longevity Consultant with advanced international training in endocrinology, diabetic complications, and gastroenterology.",
+    experience:
+      "Senior Consultant experience in Internal Medicine, metabolic health, diabetic complications, gastroenterology, and longevity care",
     expertise: [
-      "Medical Weight Loss Planning",
-      "Obesity and Metabolic Risk Management",
+      "Internal Medicine",
+      "Metabolic Health",
+      "Longevity Medicine",
       "Diabetes Management",
-      "Respiratory Disease Care",
-      "Rheumatology and Renal Care",
-      "Critical Care Management",
-      "Cardiac Health Monitoring",
-      "Infectious Disease Control",
+      "Diabetic Complications",
+      "Endocrinology",
+      "Gastroenterology",
+      "Preventive Health",
+      "Chronic Disease Management",
     ],
     education: [
-      "MBBS - College of Medical Sciences, Bharatpur (2002)",
-      "DNB - General Medicine, DNB Board, New Delhi (2008)",
-      "FCCM - Apollo Hospitals (2009)",
+      "MBBS",
+      "DNB - Internal Medicine",
+      "ECFMG - USA",
+      "Fellowship in Endocrinology & Diabetic Complications - USA",
+      "Fellowship in Gastroenterology - USA",
+      "MRCP - UK",
     ],
     locations: [
       "Veriezon Hospital, Plot No 164P & 165P, Indira Colony 1, Sector 52, Gurugram",

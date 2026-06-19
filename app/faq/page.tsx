@@ -18,7 +18,7 @@ const faqItems: FAQItem[] = [
   {
     question: "Which home healthcare services does Medikold provide in Jodhpur?",
     answer:
-      "Medikold helps with home nursing, doctor at home, medicine delivery, online pharmacy, lab tests, blood tests, ECG, X-ray at home, injections, wound dressing, physiotherapy, senior care, oxygen cylinder rental, hospital bed rental, and related home healthcare support in Jodhpur.",
+      "Medikold helps with home nursing, doctor at home, medicine delivery, online pharmacy, lab tests, blood tests, ECG, X-ray at home, injections, wound dressing, physiotherapy, senior care, and related home healthcare support in Jodhpur.",
   },
   {
     question: "How do I book a home healthcare service?",
@@ -46,11 +46,6 @@ const faqItems: FAQItem[] = [
       "A prescription or doctor recommendation is preferred for injections and X-ray services because these should be performed only when clinically required and with correct instructions.",
   },
   {
-    question: "Can I rent medical equipment like oxygen cylinders or hospital beds?",
-    answer:
-      "Yes. Medikold can help coordinate medical equipment rental such as oxygen cylinders, hospital beds, wheelchairs, and related patient-care equipment based on availability.",
-  },
-  {
     question: "Is home nursing useful after surgery?",
     answer:
       "Yes. Home nursing is commonly used after surgery for vitals monitoring, medication support, wound dressing coordination, mobility support, and patient recovery supervision.",
@@ -69,14 +64,14 @@ const faqItems: FAQItem[] = [
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Find answers about Medikold home healthcare services in Jodhpur, including home nursing, doctor visits, diagnostics, X-ray, ECG, injections, medicine delivery, and equipment rental.",
+    "Find answers about Medikold home healthcare services in Jodhpur, including home nursing, doctor visits, diagnostics, X-ray, ECG, injections, medicine delivery, and senior care.",
   alternates: {
     canonical: "/faq",
   },
   openGraph: {
     title: "Frequently Asked Questions | Medikold",
     description:
-      "Answers to common questions about Medikold home healthcare, diagnostics, pharmacy, nursing, doctor visits, and equipment rental in Jodhpur.",
+      "Answers to common questions about Medikold home healthcare, diagnostics, pharmacy, nursing, doctor visits, and senior care in Jodhpur.",
     url: FAQ_URL,
     type: "website",
   },

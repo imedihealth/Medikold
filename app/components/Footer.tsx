@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Medikold", href: "/about" },
+  { label: "Doctor Profile", href: "/doctor" },
   { label: "Jodhpur Services", href: "/jodhpur" },
   { label: "Home Nursing Jodhpur", href: "/jodhpur/home-nursing-services" },
   { label: "Doctor at Home", href: "/jodhpur/doctor-at-home" },

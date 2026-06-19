@@ -25,14 +25,14 @@ const canonicalUrl = `${BUSINESS_URL}/jodhpur`;
 export const metadata: Metadata = {
   title: "Home Healthcare Services in Jodhpur | Medikold",
   description:
-    "Explore Medikold's Jodhpur home healthcare services including online pharmacy, medicine delivery, home nursing, doctor visits, lab tests, X-ray, ECG, physiotherapy, equipment rental, and ambulance support.",
+    "Explore Medikold's Jodhpur home healthcare services including online pharmacy, medicine delivery, home nursing, doctor visits, lab tests, X-ray, ECG, physiotherapy, senior care, and ambulance support.",
   keywords:
     "home healthcare services in Jodhpur, online pharmacy Jodhpur, medicine delivery Jodhpur, home nursing services Jodhpur, doctor at home Jodhpur, lab tests at home Jodhpur, x ray at home in jodhpur",
   alternates: { canonical: canonicalUrl },
   openGraph: {
     title: "Home Healthcare Services in Jodhpur | Medikold",
     description:
-      "Local home healthcare service hub for high-intent Jodhpur searches across pharmacy, nursing, doctor visits, diagnostics, X-ray, equipment, and ambulance support.",
+      "Local home healthcare service hub for high-intent Jodhpur searches across pharmacy, nursing, doctor visits, diagnostics, X-ray, senior care, and ambulance support.",
     url: canonicalUrl,
     type: "website",
   },

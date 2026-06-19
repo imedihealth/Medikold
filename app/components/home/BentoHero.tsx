@@ -33,7 +33,7 @@ export default function MedikoldHero() {
     },
     { 
       title: "Equipments", 
-      desc: "Oxygen & ICU beds on rent or purchase.", 
+      desc: "Medical devices and care support.", 
       icon: "🩺", 
       img: "https://img.freepik.com/premium-vector/diagnostic-equipment-cartoon-vector_670382-389736.jpg?semt=ais_hybrid&w=740&q=80",
     },
