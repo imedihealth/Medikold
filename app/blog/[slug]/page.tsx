@@ -5,6 +5,7 @@ import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
 import { SchemaScript } from "../../components/SchemaScript";
+import styles from "../blog.module.css";
 import type { LDJsonSchema } from "@/lib/schema";
 import {
     buildBlogPostPath,
@@ -160,7 +161,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                                             <img src={featureImage} alt={`${articleTitle} cover image`} />
                                         </div>
                                     )}
-                                    <div className="blog-details-content">
+                                    <div className={`blog-details-content ${styles.postDetailContent}`}>
                                         <div className="blog-meta d-flex align-items-center gap-3 mb-20">
                                             <span><i className="fa-regular fa-calendar"></i> {formatDisplayDate(post.createdAt) || "Latest"}</span>
                                             <span><i className="fa-regular fa-user"></i> {post.author || "Medikold Editorial Team"}</span>

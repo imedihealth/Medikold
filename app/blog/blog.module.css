@@ -144,6 +144,78 @@
   margin: 0;
 }
 
+.postDetailContent {
+  max-width: 880px;
+}
+
+.postDetailContent :global(h1) {
+  font-size: clamp(36px, 4.2vw, 40px);
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin: 0 0 22px;
+}
+
+
+.postDetailContent :global(h2) {
+  font-size: clamp(30px, 4.2vw, 30px);
+  line-height: 1.12;
+  letter-spacing: 0;
+  margin: 0 0 22px;
+}
+
+.postDetailContent :global(h3) {
+  font-size: clamp(28px, 3vw, 28px);
+  line-height: 1.18;
+  letter-spacing: 0;
+  margin: 42px 0 16px;
+}
+
+.postDetailContent :global(h4) {
+  font-size: clamp(23px, 2.2vw, 24px);
+  line-height: 1.25;
+  letter-spacing: 0;
+  margin: 34px 0 14px;
+}
+
+.postDetailContent :global(h5) {
+  font-size: clamp(20px, 1.7vw, 22px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  margin: 28px 0 12px;
+}
+
+.postDetailContent :global(h6) {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  margin: 24px 0 10px;
+}
+
+.postDetailContent :global(p),
+.postDetailContent :global(li) {
+  font-size: 18px;
+  line-height: 1.75;
+  color: #4b5563;
+}
+
+.postDetailContent :global(p) {
+  margin: 0 0 20px;
+}
+
+.postDetailContent :global(a) {
+  color: #155eef;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.postDetailContent :global(a:hover) {
+  color: #6d28d9;
+  text-decoration-color: #6d28d9;
+}
+
 @media (max-width: 991px) {
   .sidebar {
     position: static;
@@ -151,6 +223,14 @@
 
   .postThumb {
     height: 280px;
+  }
+
+  .postDetailContent :global(h2) {
+    font-size: clamp(32px, 6vw, 44px);
+  }
+
+  .postDetailContent :global(h3) {
+    font-size: clamp(26px, 5vw, 34px);
   }
 }
 
@@ -170,5 +250,26 @@
     width: 80px;
     height: 80px;
     flex-basis: 80px;
+  }
+
+  .postDetailContent :global(h2) {
+    font-size: 31px;
+    line-height: 1.15;
+  }
+
+  .postDetailContent :global(h3) {
+    font-size: 26px;
+    line-height: 1.18;
+    margin-top: 34px;
+  }
+
+  .postDetailContent :global(h4) {
+    font-size: 22px;
+  }
+
+  .postDetailContent :global(p),
+  .postDetailContent :global(li) {
+    font-size: 16px;
+    line-height: 1.7;
   }
 }
