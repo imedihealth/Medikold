@@ -5,8 +5,10 @@ import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
 import FaqAccordion from "../../components/FaqAccordion";
+import RelatedBlogLinks from "../../components/RelatedBlogLinks";
 import { SchemaScript } from "../../components/SchemaScript";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_URL } from "@/lib/business-config";
+import { fetchBlogPosts, getRelevantBlogPosts } from "@/lib/blog-seo";
 import {
     generateFAQSchema,
     generateBreadcrumbSchema,
@@ -82,6 +84,17 @@ export default async function ServiceSlugPage({ params }: ServiceSlugPageProps) 
     if (!service) {
         notFound();
     }
+
+    const blogResponse = await fetchBlogPosts({ limit: 100 });
+    const relatedBlogPosts = getRelevantBlogPosts({
+        posts: blogResponse.data,
+        keywords: [
+            service.name,
+            service.seoDescription,
+            ...service.keywords,
+            ...service.detailParagraphs,
+        ],
+    });
 
     const canonicalUrl = buildServiceCanonicalUrl(service.slug);
     const breadcrumbItems: BreadcrumbItem[] = [
@@ -166,6 +179,12 @@ export default async function ServiceSlugPage({ params }: ServiceSlugPageProps) 
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                <section className="pb-20 bg-white">
+                    <div className="container">
+                        <RelatedBlogLinks posts={relatedBlogPosts} />
                     </div>
                 </section>
 

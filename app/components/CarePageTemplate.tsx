@@ -5,8 +5,10 @@ import Link from "next/link";
 import Breadcrumb from "./Breadcrumb";
 import Newsletter from "./Newsletter";
 import PageShell from "./PageShell";
+import RelatedBlogLinks from "./RelatedBlogLinks";
 import { SchemaScript } from "./SchemaScript";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_URL } from "@/lib/business-config";
+import { fetchBlogPosts, getRelevantBlogPosts } from "@/lib/blog-seo";
 import type { RootCarePage } from "@/lib/root-care-pages";
 import { buildRootCareCanonicalUrl } from "@/lib/root-care-pages";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
@@ -44,8 +46,20 @@ export function buildCarePageMetadata(page: RootCarePage): Metadata {
   };
 }
 
-export default function CarePageTemplate({ page }: CarePageTemplateProps) {
+export default async function CarePageTemplate({ page }: CarePageTemplateProps) {
   const canonicalUrl = buildRootCareCanonicalUrl(page.slug);
+  const blogResponse = await fetchBlogPosts({ limit: 100 });
+  const relatedBlogPosts = getRelevantBlogPosts({
+    posts: blogResponse.data,
+    keywords: [
+      page.title,
+      page.primaryKeyword,
+      ...page.secondaryKeywords,
+      ...page.serviceIncludes,
+      ...page.idealFor,
+      ...page.sections.flatMap((section) => [section.heading, section.body]),
+    ],
+  });
 
   const breadcrumbItems: BreadcrumbItem[] = [
     { label: "Home", url: BUSINESS_URL },
@@ -186,6 +200,8 @@ export default function CarePageTemplate({ page }: CarePageTemplateProps) {
                     ))}
                   </div>
                 </div>
+
+                <RelatedBlogLinks posts={relatedBlogPosts} />
 
                 {/* FAQ (UPDATED TO ACCORDION UI) */}
                 <section>

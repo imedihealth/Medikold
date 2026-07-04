@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
+import RelatedBlogLinks from "../../components/RelatedBlogLinks";
 import { SchemaScript } from "../../components/SchemaScript";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_URL } from "@/lib/business-config";
+import { fetchBlogPosts, getRelevantBlogPosts } from "@/lib/blog-seo";
 import {
   JODHPUR_KEYWORD_PAGE_BY_SLUG,
   JODHPUR_KEYWORD_PAGES,
@@ -75,10 +77,22 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
 
   if (!page) notFound();
 
+  const blogResponse = await fetchBlogPosts({ limit: 100 });
   const canonicalUrl = buildJodhpurCanonicalUrl(page.slug);
   const relatedPages = page.relatedSlugs
     .map((relatedSlug) => JODHPUR_KEYWORD_PAGE_BY_SLUG.get(relatedSlug))
     .filter(Boolean);
+  const relatedBlogPosts = getRelevantBlogPosts({
+    posts: blogResponse.data,
+    keywords: [
+      page.title,
+      page.primaryKeyword,
+      ...page.secondaryKeywords,
+      ...page.longTailKeywords,
+      ...page.serviceIncludes,
+      ...page.idealFor,
+    ],
+  });
 
   const breadcrumbItems: BreadcrumbItem[] = [
     { label: "Home", url: BUSINESS_URL },
@@ -300,6 +314,8 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
                     )}
                   </div>
                 </div>
+
+                <RelatedBlogLinks posts={relatedBlogPosts} />
 
                 {/* ── FAQ ── */}
                 <section>

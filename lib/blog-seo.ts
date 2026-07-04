@@ -266,6 +266,101 @@ export const buildBlogListPath = (page = 1) => (page <= 1 ? "/blog" : `/blog/pag
 
 export const buildBlogPostPath = (slug: string) => `/blog/${slug}`;
 
+const BLOG_MATCH_STOPWORDS = new Set([
+  "and",
+  "are",
+  "at",
+  "best",
+  "book",
+  "care",
+  "for",
+  "from",
+  "home",
+  "in",
+  "jodhpur",
+  "medikold",
+  "near",
+  "service",
+  "services",
+  "support",
+  "the",
+  "with",
+  "your",
+]);
+
+const normalizeMatchTerms = (terms: string[]) => {
+  const normalized = new Set<string>();
+
+  for (const term of terms) {
+    const cleaned = cleanText(term).toLowerCase();
+    if (!cleaned) continue;
+
+    normalized.add(cleaned);
+
+    for (const token of cleaned.split(/[^a-z0-9]+/i)) {
+      if (token.length >= 4 && !BLOG_MATCH_STOPWORDS.has(token)) {
+        normalized.add(token);
+      }
+    }
+  }
+
+  return Array.from(normalized);
+};
+
+export const getRelevantBlogPosts = ({
+  posts,
+  keywords,
+  limit = 3,
+}: {
+  posts: BlogPost[];
+  keywords: string[];
+  limit?: number;
+}) => {
+  const terms = normalizeMatchTerms(keywords);
+
+  if (terms.length === 0) {
+    return posts.slice(0, limit);
+  }
+
+  const scored = posts
+    .filter((post) => post?.slug && post?.title)
+    .map((post) => {
+      const postKeywords = Array.isArray(post.keywords)
+        ? post.keywords.join(" ")
+        : post.keywords || "";
+      const titleText = cleanText(post.title).toLowerCase();
+      const searchableText = cleanText(
+        [
+          post.title,
+          post.excerpt,
+          post.metaTitle,
+          post.metaDescription,
+          post.category,
+          postKeywords,
+        ]
+          .filter(Boolean)
+          .join(" ")
+      ).toLowerCase();
+
+      let score = 0;
+      for (const term of terms) {
+        if (titleText.includes(term)) score += term.includes(" ") ? 8 : 3;
+        if (searchableText.includes(term)) score += term.includes(" ") ? 5 : 1;
+      }
+
+      return { post, score };
+    })
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      const bDate = new Date(b.post.updatedAt || b.post.createdAt || 0).getTime();
+      const aDate = new Date(a.post.updatedAt || a.post.createdAt || 0).getTime();
+      return bDate - aDate;
+    });
+
+  const matches = scored.filter((entry) => entry.score > 0).map((entry) => entry.post);
+  return (matches.length > 0 ? matches : posts).slice(0, limit);
+};
+
 export const formatDisplayDate = (date?: string) => {
   if (!date) return "";
   const parsed = new Date(date);
