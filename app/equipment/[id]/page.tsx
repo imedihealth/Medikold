@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import { equipmentMockData } from "../../data/equipment";
@@ -6,17 +7,57 @@ import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ArrowUpRight } from "lucide-react";
 import EquipmentCarousel from "../../components/equipment/EquipmentCarousel";
+import { SchemaScript } from "../../components/SchemaScript";
+import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
+import { generateBreadcrumbSchema, type LDJsonSchema } from "@/lib/schema";
 
 interface EquipmentDetailPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
   return equipmentMockData.map((equipment) => ({
     id: equipment.id,
   }));
+}
+
+export async function generateMetadata({ params }: EquipmentDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const equipment = equipmentMockData.find((eq) => eq.id === id);
+
+  if (!equipment) {
+    return {
+      title: "Equipment Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = `${equipment.name} | ${equipment.partner} — ${equipment.tagline}`;
+  const description = equipment.description;
+  const canonicalUrl = `${BUSINESS_URL}/equipment/${equipment.id}`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/equipment/${equipment.id}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      type: "website",
+      images: [{ url: equipment.image, alt: equipment.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [equipment.image],
+    },
+  };
 }
 
 export default async function EquipmentDetailPage({
@@ -29,9 +70,47 @@ export default async function EquipmentDetailPage({
     notFound();
   }
 
+  const canonicalUrl = `${BUSINESS_URL}/equipment/${equipment.id}`;
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Equipment", url: `${BUSINESS_URL}/equipment` },
+    { label: equipment.name, url: canonicalUrl },
+  ]);
+  const productSchema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalDevice",
+    name: equipment.name,
+    description: equipment.fullDescription || equipment.description,
+    url: canonicalUrl,
+    image: equipment.images?.length ? equipment.images : [equipment.image],
+    manufacturer: {
+      "@type": "Organization",
+      name: equipment.partner,
+    },
+    ...(equipment.specifications?.length
+      ? {
+          additionalProperty: equipment.specifications.map((spec) => ({
+            "@type": "PropertyValue",
+            name: spec.label,
+            value: spec.value,
+          })),
+        }
+      : {}),
+    brand: {
+      "@type": "Brand",
+      name: equipment.partner,
+    },
+    seller: {
+      "@type": "Organization",
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+    },
+  };
+
   return (
     <PageShell headerVariant="solid">
       <main className="font-sans antialiased bg-white text-[#262626] min-h-screen">
+        <SchemaScript id="equipment-detail-schema" schema={[breadcrumbSchema, productSchema]} />
         <style
           dangerouslySetInnerHTML={{
             __html: `

@@ -1,0 +1,36 @@
+# Medikold
+
+> Medikold is a home healthcare provider based in Jodhpur, Rajasthan, India. It delivers nursing care, doctor home visits, online pharmacy and medicine delivery, diagnostic lab tests, ECG and X-ray at home, physiotherapy, injections, wound care, and medical equipment supply directly to patients' homes across Jodhpur.
+
+Key facts:
+- Founded/operating in Jodhpur, Rajasthan, India (address: A-46A, U.I.T Colony, Pratap Nagar, Jodhpur, Rajasthan 342003).
+- Contact: +91-9116146665, contact@medikold.com.
+- Services are available 24/7, with care typically starting within 24-48 hours of a request.
+- Medikold is the exclusive Indian importer of Zeugma 2.4 ATA hyperbaric oxygen chambers and partners with EMA Aesthetics, BTL Industries, InBody, and ExoCoBio for clinical equipment.
+
+## Core Services
+
+- [Home Nursing Care](https://medikold.com/homecare): Registered nurses for post-surgical, elder, palliative, and chronic-illness care at home.
+- [Doctor at Home](https://medikold.com/jodhpur/doctor-at-home): On-demand doctor home visits in Jodhpur.
+- [Online Pharmacy](https://medikold.com/pharmacy): Prescription and OTC medicine delivery, typically within 60 minutes.
+- [Lab Tests at Home](https://medikold.com/jodhpur/lab-tests-jodhpur): Sample collection and diagnostic lab testing at home.
+- [ECG at Home](https://medikold.com/jodhpur/ecg-at-home): Portable electrocardiogram testing at the patient's location.
+- [Physiotherapy at Home](https://medikold.com/jodhpur/physiotherapy-jodhpur): Rehabilitation and physical therapy services.
+- [Injections at Home](https://medikold.com/jodhpur/injections-at-home): Medical injection and IV therapy administered at home.
+- [Wound & Dressing Care](https://medikold.com/dressing-at-home): Wound dressing, burn care, and post-operative wound management.
+- [Medical Equipment](https://medikold.com/equipment): Exclusive and partner clinical equipment including hyperbaric oxygen chambers, aesthetic platforms, and diagnostic devices.
+
+## Company
+
+- [About Medikold](https://medikold.com/about): Mission, service standards, and coverage area.
+- [Contact](https://medikold.com/contact): Phone, email, and address.
+- [FAQ](https://medikold.com/faq): Common questions about home healthcare services.
+- [Doctors](https://medikold.com/doctor): Profiles of physicians available for home visits.
+
+## Resources
+
+- [Blog](https://medikold.com/blog): Articles on home healthcare topics, condition-specific care guides, and patient education.
+
+## Optional
+
+- [Sitemap](https://medikold.com/sitemap.xml): Full list of indexable URLs.

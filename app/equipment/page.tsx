@@ -1,14 +1,60 @@
 import React from "react";
+import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Hero from "../components/equipment/Hero";
 import PartnerSection, { Equipment } from "../components/equipment/PartnerSection";
+import { SchemaScript } from "../components/SchemaScript";
+import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
+import { generateItemListSchema, generateWebPageSchema } from "@/lib/schema";
 
 import { equipmentMockData } from "../data/equipment";
 
+const PAGE_URL = `${BUSINESS_URL}/equipment`;
+const PAGE_DESCRIPTION =
+  "Browse Medikold's exclusive medical equipment showcase — hyperbaric oxygen chambers, aesthetic platforms, body composition analyzers, and regenerative therapy systems from globally certified partners.";
+
+export const metadata: Metadata = {
+  title: "Medical Equipment Showcase | Exclusive Partner Technologies",
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: "/equipment",
+  },
+  openGraph: {
+    title: "Medical Equipment Showcase | Medikold",
+    description: PAGE_DESCRIPTION,
+    url: "/equipment",
+    type: "website",
+    images: equipmentMockData[0] ? [{ url: equipmentMockData[0].image, alt: equipmentMockData[0].name }] : undefined,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Medical Equipment Showcase | Medikold",
+    description: PAGE_DESCRIPTION,
+  },
+};
+
 export default function EquipmentShowcasePage() {
+  const collectionSchema = generateWebPageSchema({
+    name: "Medical Equipment Showcase",
+    url: PAGE_URL,
+    description: PAGE_DESCRIPTION,
+    pageType: "CollectionPage",
+    isPartOf: { name: BUSINESS_NAME, url: BUSINESS_URL },
+  });
+  const itemListSchema = generateItemListSchema(
+    "Medikold Equipment Partners",
+    equipmentMockData.map((eq) => ({
+      name: `${eq.partner} - ${eq.name}`,
+      url: `${PAGE_URL}/${eq.id}`,
+      description: eq.description,
+      image: eq.image,
+    }))
+  );
+
   return (
     <PageShell headerVariant="transparent">
       <main className="font-sans antialiased overflow-hidden bg-[#141414]">
+        <SchemaScript id="equipment-list-schema" schema={[collectionSchema, itemListSchema]} />
         <style dangerouslySetInnerHTML={{
           __html: `
           @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
