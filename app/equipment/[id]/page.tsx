@@ -425,13 +425,19 @@ export default async function EquipmentDetailPage({
             Medikold © 2026
           </div>
           <div style={{ display: "flex", justifyContent: "center", gap: 32, flexWrap: "wrap" }}>
-            {["Instagram", "LinkedIn", "Vimeo"].map((link) => (
+            {[
+              { label: "Instagram", href: "https://www.instagram.com/medikoldjodhpur/" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/company/medikold/" },
+              { label: "Twitter / X", href: "https://x.com/medikold" },
+            ].map((link) => (
               <a
-                key={link}
-                href={`#${link}`}
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="footer-social-link"
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </div>

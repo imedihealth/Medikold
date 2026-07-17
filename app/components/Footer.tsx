@@ -38,9 +38,9 @@ const supportLinks = [
 
 const socials = [
   { label: "Facebook", href: "https://www.facebook.com/PHARMACYJODHPUR/", icon: "f" },
-  { label: "Twitter / X", href: "https://twitter.com/medikold", icon: "𝕏" },
+  { label: "Twitter / X", href: "https://x.com/medikold", icon: "𝕏" },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/medikold/", icon: "in" },
-  { label: "Instagram", href: "https://www.instagram.com/medikold_diagnosticcentre/", icon: "IG" },
+  { label: "Instagram", href: "https://www.instagram.com/medikoldjodhpur/", icon: "IG" },
 ];
 
 export default function Footer() {

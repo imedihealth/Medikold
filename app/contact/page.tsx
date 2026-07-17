@@ -99,8 +99,8 @@ export default function ContactPage() {
       ],
       "sameAs": [
         "https://www.facebook.com/PHARMACYJODHPUR/",
-        "https://www.instagram.com/medikold_diagnosticcentre/",
-        "https://twitter.com/medikold",
+        "https://www.instagram.com/medikoldjodhpur/",
+        "https://x.com/medikold",
         "https://www.linkedin.com/company/medikold/"
       ]
     }

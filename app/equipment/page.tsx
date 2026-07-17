@@ -70,13 +70,19 @@ export default function EquipmentShowcasePage() {
             Medikold © 2026
           </div>
           <div className="flex justify-center gap-8 flex-wrap">
-            {["Instagram", "LinkedIn", "Vimeo"].map((link) => (
+            {[
+              { label: "Instagram", href: "https://www.instagram.com/medikoldjodhpur/" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/company/medikold/" },
+              { label: "Twitter / X", href: "https://x.com/medikold" },
+            ].map((link) => (
               <a
-                key={link}
-                href={`#${link}`}
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[10px] text-white/40 tracking-[0.14em] uppercase font-normal no-underline transition-colors duration-200 hover:text-white"
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </div>

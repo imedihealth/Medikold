@@ -11,7 +11,7 @@ const members = [
     accent: "#4B55FB",
     tagBg: "#ECEEFF",
     tagColor: "#4B55FB",
-    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://twitter.com/@medikold", li: "#" },
+    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://x.com/medikold", li: "https://www.linkedin.com/company/medikold/" },
   },
   {
     img: "https://medikold.com/wp-content/uploads/2023/06/20230608112748_fpdl.in_cheerful-asian-female-doctor-visiting-senior-caucasian-male-patient-home_1098-20652_normal-300x200.jpg",
@@ -20,7 +20,7 @@ const members = [
     accent: "#FF6B54",
     tagBg: "#FFEBE7",
     tagColor: "#C94B35",
-    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://twitter.com/@medikold", li: "#" },
+    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://x.com/medikold", li: "https://www.linkedin.com/company/medikold/" },
   },
   {
     img: "https://medikold.com/wp-content/uploads/2022/12/imgpsh_fullsize_anim-2-1-300x200.jpg",
@@ -29,7 +29,7 @@ const members = [
     accent: "#16a34a",
     tagBg: "#DCFCE7",
     tagColor: "#16a34a",
-    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://twitter.com/@medikold", li: "#" },
+    socials: { fb: "https://www.facebook.com/PHARMACYJODHPUR/", tw: "https://x.com/medikold", li: "https://www.linkedin.com/company/medikold/" },
   },
 ];
 
@@ -306,9 +306,9 @@ export default function TeamSection() {
 
                   {/* Socials */}
                   <div className="mktm-socials">
-                    <a href={m.socials.fb} className="mktm-social" aria-label="Facebook">f</a>
-                    <a href={m.socials.tw} className="mktm-social" aria-label="Twitter">𝕏</a>
-                    <a href={m.socials.li} className="mktm-social" aria-label="LinkedIn">in</a>
+                    <a href={m.socials.fb} target="_blank" rel="noopener noreferrer" className="mktm-social" aria-label="Facebook">f</a>
+                    <a href={m.socials.tw} target="_blank" rel="noopener noreferrer" className="mktm-social" aria-label="Twitter">𝕏</a>
+                    <a href={m.socials.li} target="_blank" rel="noopener noreferrer" className="mktm-social" aria-label="LinkedIn">in</a>
                   </div>
                 </div>
               </motion.div>

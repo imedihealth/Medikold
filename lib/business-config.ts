@@ -129,9 +129,9 @@ export const BUSINESS_SERVICES: MedicalService[] = [
 export const BUSINESS_AREA_SERVED = ["Jodhpur", "Rajasthan", "India"];
 
 export const BUSINESS_SOCIAL_LINKS = [
-  "https://www.facebook.com/PHARMACYJODHPUR/", // Update with actual links
-  "https://www.instagram.com/medikold_diagnosticcentre/",
-  "https://www.twitter.com/medikold",
+  "https://www.facebook.com/PHARMACYJODHPUR/", // Update with actual link
+  "https://www.instagram.com/medikoldjodhpur/",
+  "https://x.com/medikold",
   "https://www.linkedin.com/company/medikold/",
 ];
 
