@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
+"use client";
+
+import { useState } from "react";
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import { SchemaScript } from "../components/SchemaScript";
+import { submitLead } from "@/lib/leads";
 import type { LDJsonSchema } from "@/lib/schema";
 
 const CONTACT_EMAIL = "contact@medikold.com";
@@ -12,29 +15,23 @@ const CONTACT_ADDRESS =
 const CONTACT_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=26.283535,72.9918069";
 
-export const metadata: Metadata = {
-  title: "Contact Medikold",
-  description:
-    "Contact Medikold for home healthcare services in Jodhpur including nursing care, doctor visits, diagnostics, and medical support.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Contact Medikold",
-    description:
-      "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
-    url: "/contact",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Medikold",
-    description:
-      "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
-  },
-};
-
 export default function ContactPage() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const set =
+    (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    await submitLead("Contact Form", form);
+    setIsSubmitting(false);
+    setSubmitted(true);
+  };
+
   const schema: LDJsonSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -180,14 +177,48 @@ export default function ContactPage() {
 
         {/* FORM */}
         <div className="container mx-auto px-4 pb-24 max-w-3xl">
-          <form className="space-y-6">
-            <input type="text" placeholder="Full Name" className="w-full p-4 border rounded-xl" />
-            <input type="email" placeholder="Email" className="w-full p-4 border rounded-xl" />
-            <textarea placeholder="Message" className="w-full p-4 border rounded-xl h-40"></textarea>
-            <button className="px-8 py-4 bg-theme-primary text-white rounded-xl">
-              Send Message
-            </button>
-          </form>
+          {submitted ? (
+            <div className="text-center p-10 border rounded-xl">
+              <div className="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                ✓
+              </div>
+              <h3 className="text-xl font-bold mb-2">Message sent!</h3>
+              <p className="text-gray-500 mb-0">We&apos;ll get back to you shortly.</p>
+            </div>
+          ) : (
+            <form className="space-y-6" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                placeholder="Full Name"
+                className="w-full p-4 border rounded-xl"
+                required
+                value={form.name}
+                onChange={set("name")}
+              />
+              <input
+                type="email"
+                placeholder="Email"
+                className="w-full p-4 border rounded-xl"
+                required
+                value={form.email}
+                onChange={set("email")}
+              />
+              <textarea
+                placeholder="Message"
+                className="w-full p-4 border rounded-xl h-40"
+                required
+                value={form.message}
+                onChange={set("message")}
+              ></textarea>
+              <button
+                className="px-8 py-4 bg-theme-primary text-white rounded-xl disabled:opacity-60"
+                type="submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Sending…" : "Send Message"}
+              </button>
+            </form>
+          )}
         </div>
 
         <Newsletter />

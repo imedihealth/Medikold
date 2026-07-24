@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { submitLead } from "@/lib/leads";
 
 const IMAGES = [
   "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
@@ -13,16 +14,20 @@ const IMAGES = [
 
 export default function AppointmentFormSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({
     name: "", email: "", phone: "", date: "",
     service: "", doctor: "", message: "",
   });
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => 
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm(f => ({ ...f, [k]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    await submitLead("Home Appointment Request", form);
+    setIsSubmitting(false);
     setSubmitted(true);
   };
 
@@ -388,8 +393,8 @@ export default function AppointmentFormSection() {
                         />
                       </div>
                       <div className="mka2-full">
-                        <button className="mka2-submit" type="submit">
-                          Know More →
+                        <button className="mka2-submit" type="submit" disabled={isSubmitting}>
+                          {isSubmitting ? "Sending…" : "Know More →"}
                         </button>
                       </div>
                     </div>

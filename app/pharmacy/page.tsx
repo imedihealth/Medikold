@@ -4,6 +4,7 @@ import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { submitLead } from "@/lib/leads";
 
 const drugTypes = [
   { icon: "🌡", title: "Fever & Pain Relief", examples: "Paracetamol, Ibuprofen, Aspirin, Naproxen", rx: false },
@@ -43,6 +44,14 @@ export default function PharmacyPage() {
       `*Medicines Required:* ${form.medicines}%0A` +
       `*Has Prescription:* ${form.rx === "yes" ? "Yes ✅" : "No"}%0A` +
       (form.notes ? `*Additional Notes:* ${form.notes}` : "");
+    submitLead("Pharmacy Order", {
+      name: form.name,
+      phone: form.phone,
+      address: form.address,
+      medicines: form.medicines,
+      hasPrescription: form.rx === "yes" ? "Yes" : "No",
+      notes: form.notes,
+    });
     window.open(`https://wa.me/${WHATSAPP}?text=${lines}`, "_blank");
     setSent(true);
   };

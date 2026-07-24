@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Check } from "lucide-react";
+import { submitLead } from "@/lib/leads";
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -30,52 +31,17 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
     if (!fullName || !email || !phone) {
       return;
     }
-    
-    setIsSubmitting(true);
 
-    const formData = {
+    setIsSubmitting(true);
+    await submitLead("Equipment Inquiry", {
       fullName,
       email,
       phone,
       message,
       product: equipmentName || "General Inquiry",
-      timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-    };
-
-    // Google Apps Script Web App URL - PASTE YOUR URL HERE
-    const scriptUrl = "https://script.google.com/macros/s/AKfycbxrB3_IaHtlR_DLZdHU88ngnVS2TW-W5lE7__fLaXrDZDQYzzPamUtDJoAFHbGCtnO2lw/exec";
-
-    try {
-      if (scriptUrl && scriptUrl.trim() !== "") {
-        // Use URLSearchParams for bulletproof browser compatibility and CORS bypass
-        const searchParams = new URLSearchParams();
-        searchParams.append("fullName", fullName);
-        searchParams.append("email", email);
-        searchParams.append("phone", phone);
-        searchParams.append("message", message);
-        searchParams.append("product", equipmentName || "General Inquiry");
-        searchParams.append("timestamp", new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }));
-
-        // Send to Google Apps Script using no-cors
-        await fetch(scriptUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: searchParams.toString(),
-        });
-      } else {
-        // Dev backup simulation
-        console.warn("Apps Script URL is empty. Simulating successful submission.");
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }
-    } catch (error) {
-      console.error("Error submitting to Apps Script:", error);
-    } finally {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }
+    });
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
   const handleClose = () => {

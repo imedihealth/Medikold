@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { submitLead } from "@/lib/leads";
 
 export default function Newsletter() {
     const [email, setEmail] = useState("");
@@ -9,7 +10,7 @@ export default function Newsletter() {
         e.preventDefault();
         if (!email) return;
         setStatus("loading");
-        await new Promise((r) => setTimeout(r, 1000)); // replace with your API call
+        await submitLead("Newsletter Signup", { email });
         setStatus("success");
     };
 
