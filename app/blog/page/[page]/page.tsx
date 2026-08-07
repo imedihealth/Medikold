@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import PageShell from "@/app/components/PageShell";
 import Breadcrumb from "@/app/components/Breadcrumb";
 import Newsletter from "@/app/components/Newsletter";
+import styles from "../../blog.module.css";
 import {
     BLOG_POSTS_PER_PAGE,
     buildBlogListPath,
@@ -59,6 +60,13 @@ export default async function BlogPagePaginationRoute({ params }: BlogPageRouteP
     const response = await fetchBlogPosts({ page: pageNumber, limit: BLOG_POSTS_PER_PAGE });
     const posts = response.data;
     const totalPages = Math.max(1, response.totalPages || 1);
+    const categories = Array.from(
+        new Set(
+            posts
+                .map((post) => (post.category || "General").trim())
+                .filter(Boolean)
+        )
+    ).slice(0, 8);
 
     if (pageNumber > totalPages) {
         notFound();
@@ -117,34 +125,110 @@ export default async function BlogPagePaginationRoute({ params }: BlogPageRouteP
                                 ))}
 
                                 {totalPages > 1 && (
-                                    <div className="basic-pagination mt-10 mb-50">
-                                        <nav>
-                                            <ul>
+                                    <div className={styles.paginationWrap}>
+                                        <nav className={styles.paginationNav} aria-label="Blog pagination">
+                                            <ul className={styles.paginationList}>
                                                 <li>
                                                     <Link
                                                         href={pageNumber > 2 ? buildBlogListPath(pageNumber - 1) : "/blog"}
+                                                        className={`${styles.paginationLink} ${styles.paginationArrow}`}
                                                         aria-label="Go to previous page"
                                                     >
                                                         <i className="fa-regular fa-angle-left"></i>
                                                     </Link>
                                                 </li>
                                                 {Array.from({ length: totalPages }, (_, index) => index + 1).map((num) => (
-                                                    <li key={num} className={num === pageNumber ? "active" : ""}>
-                                                        <Link href={buildBlogListPath(num)}>{num}</Link>
+                                                    <li key={num}>
+                                                        <Link
+                                                            href={buildBlogListPath(num)}
+                                                            className={`${styles.paginationLink} ${num === pageNumber ? styles.paginationActive : ""}`}
+                                                            aria-current={num === pageNumber ? "page" : undefined}
+                                                        >
+                                                            {num}
+                                                        </Link>
                                                     </li>
                                                 ))}
                                                 <li>
-                                                    <Link
-                                                        href={pageNumber < totalPages ? buildBlogListPath(pageNumber + 1) : buildBlogListPath(totalPages)}
-                                                        aria-label="Go to next page"
-                                                    >
-                                                        <i className="fa-regular fa-angle-right"></i>
-                                                    </Link>
+                                                    {pageNumber < totalPages ? (
+                                                        <Link
+                                                            href={buildBlogListPath(pageNumber + 1)}
+                                                            className={`${styles.paginationLink} ${styles.paginationArrow}`}
+                                                            aria-label="Go to next page"
+                                                        >
+                                                            <i className="fa-regular fa-angle-right"></i>
+                                                        </Link>
+                                                    ) : (
+                                                        <span
+                                                            className={`${styles.paginationLink} ${styles.paginationDisabled}`}
+                                                            aria-disabled="true"
+                                                            aria-label="Next page unavailable"
+                                                        >
+                                                            <i className="fa-regular fa-angle-right"></i>
+                                                        </span>
+                                                    )}
                                                 </li>
                                             </ul>
                                         </nav>
                                     </div>
                                 )}
+                            </div>
+
+                            <div className="col-xxl-4 col-xl-4 col-lg-4">
+                                <aside className={`blog-sidebar ${styles.sidebar}`}>
+                                    <div className={`sidebar-widget sidebar-search mb-40 ${styles.sidebarCard}`}>
+                                        <div className={`sidebar-search-input ${styles.searchInput}`}>
+                                            <form action="#">
+                                                <input type="text" placeholder="Search here..." aria-label="Search blog posts" />
+                                                <button type="submit" aria-label="Submit search">
+                                                    <i className="fa-regular fa-search"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div className={`sidebar-widget sidebar-category mb-40 ${styles.sidebarCard}`}>
+                                        <div className="sidebar-widget-title"><h4>Categories</h4></div>
+                                        <ul className={styles.categoryList}>
+                                            {categories.map((category, i) => (
+                                                <li key={i}><span>{category}</span></li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className={`sidebar-widget sidebar-recent-post mb-40 ${styles.sidebarCard}`}>
+                                        <div className="sidebar-widget-title"><h4>Recent Post</h4></div>
+                                        <div className={styles.recentList}>
+                                            {posts.slice(0, 3).map((post) => (
+                                                <div className="recent-post-item d-flex align-items-center gap-3" key={post._id || post.slug}>
+                                                    <div className={`recent-post-thumb ${styles.recentThumb}`}>
+                                                        <Link href={`/blog/${post.slug}`}>
+                                                            <img
+                                                                className={styles.recentImage}
+                                                                src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"}
+                                                                alt={`${post.title} thumbnail`}
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                            />
+                                                        </Link>
+                                                    </div>
+                                                    <div className="recent-post-content">
+                                                        <span>{formatDisplayDate(post.createdAt) || "Latest"}</span>
+                                                        <h6><Link href={`/blog/${post.slug}`}>{post.title.length > 42 ? `${post.title.substring(0, 42)}...` : post.title}</Link></h6>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className={`sidebar-widget sidebar-tags ${styles.sidebarCard}`}>
+                                        <div className="sidebar-widget-title"><h4>Popular Tags</h4></div>
+                                        <div className={`tagcloud ${styles.tagCloud}`}>
+                                            {["Health", "Home Care", "Diagnostics", "Nursing", "Doctor Visit", "Wellness", "Preventive Care", "Medication"].map((tag, i) => (
+                                                <span key={i}>{tag}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </aside>
                             </div>
                         </div>
                     </div>

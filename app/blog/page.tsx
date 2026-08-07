@@ -137,21 +137,35 @@ export default async function BlogPage() {
 
                                 {/* Pagination */}
                                 {totalPages > 1 && (
-                                    <div className="basic-pagination mt-10 mb-50">
-                                        <nav>
-                                            <ul>
+                                    <div className={styles.paginationWrap}>
+                                        <nav className={styles.paginationNav} aria-label="Blog pagination">
+                                            <ul className={styles.paginationList}>
                                                 <li>
-                                                    <Link href={buildBlogListPath(1)} aria-label="Go to first page">
+                                                    <span
+                                                        className={`${styles.paginationLink} ${styles.paginationDisabled}`}
+                                                        aria-disabled="true"
+                                                        aria-label="Previous page unavailable"
+                                                    >
                                                         <i className="fa-regular fa-angle-left"></i>
-                                                    </Link>
+                                                    </span>
                                                 </li>
                                                 {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => (
-                                                    <li key={pageNum} className={pageNum === 1 ? "active" : ""}>
-                                                        <Link href={buildBlogListPath(pageNum)}>{pageNum}</Link>
+                                                    <li key={pageNum}>
+                                                        <Link
+                                                            href={buildBlogListPath(pageNum)}
+                                                            className={`${styles.paginationLink} ${pageNum === 1 ? styles.paginationActive : ""}`}
+                                                            aria-current={pageNum === 1 ? "page" : undefined}
+                                                        >
+                                                            {pageNum}
+                                                        </Link>
                                                     </li>
                                                 ))}
                                                 <li>
-                                                    <Link href={buildBlogListPath(totalPages)} aria-label="Go to last page">
+                                                    <Link
+                                                        href={buildBlogListPath(2)}
+                                                        className={`${styles.paginationLink} ${styles.paginationArrow}`}
+                                                        aria-label="Go to next page"
+                                                    >
                                                         <i className="fa-regular fa-angle-right"></i>
                                                     </Link>
                                                 </li>
