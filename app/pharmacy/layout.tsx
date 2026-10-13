@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const DESCRIPTION =
-  "Order prescription and OTC medicines online for fast home delivery across Jodhpur. Medikold sources, verifies, and delivers medicines within 60 minutes, cash on delivery available.";
+  "Order prescription and OTC medicines online for fast home delivery across Jodhpur. Medikold coordinates medicine delivery across Jodhpur; availability and timing are confirmed with each order.";
 
 export const metadata: Metadata = {
   title: "Online Pharmacy & Medicine Delivery in Jodhpur",

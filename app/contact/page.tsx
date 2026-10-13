@@ -124,7 +124,7 @@ export default function ContactPage() {
           <div className="container mx-auto px-4 z-10 relative">
             <div className="max-w-3xl">
               <span className="inline-block py-1 px-4 mb-6 text-sm font-bold text-white bg-theme-primary rounded-full uppercase tracking-widest">
-                24/7 Medical Support
+                Home Healthcare Support
               </span>
               <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
                 Get in Touch with <span className="text-theme-primary">Medikold</span>

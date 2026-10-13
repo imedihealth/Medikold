@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     q: "How quickly can care start?",
-    a: "In most cases, we complete an initial assessment and commence care services within 24 to 48 hours of your request. Urgent cases can often be arranged same-day.",
+    a: "We will discuss your needs and confirm the earliest available assessment and start date when you contact us.",
   },
   {
     q: "Do you handle specialised medical equipment at home?",
@@ -69,7 +69,7 @@ const faqs = [
   },
   {
     q: "What happens if there's a medical emergency?",
-    a: "Our nurses are trained in emergency response and will stabilise the patient, contact the appropriate emergency services, and remain on-site until care is handed over safely.",
+    a: "For a medical emergency, call local emergency services immediately. If nursing staff are on site, they can assist within their training while urgent care is arranged.",
   },
 ];
 
@@ -528,7 +528,7 @@ export default function HomecarePage() {
                   Recovering from surgery, managing a chronic illness, or caring for an elderly family member is always easier in a familiar environment. We provide qualified nurses and trained caregivers who deliver compassionate, clinical-grade care directly in your home.
                 </p>
                 <p>
-                  Our 24/7 nursing services ensure that professional medical assistance is always within reach — reducing stress for both the patient and their loved ones, while maintaining the comfort and dignity of home.
+                  Our 24/7 home nursing service can provide ongoing assistance by arrangement — reducing stress for both the patient and their loved ones, while maintaining the comfort and dignity of home.
                 </p>
                 <Link href="/about" className="hc-btn-primary" style={{ display: "inline-flex" }}>
                   Request Care
@@ -650,7 +650,7 @@ export default function HomecarePage() {
                   <em>care at home?</em>
                 </h2>
                 <p className="hc-cta-sub">
-                  We&apos;ll assess your needs and have a qualified nurse with you within 24–48 hours. No waiting rooms, no commutes.
+                  We&apos;ll assess your needs and help schedule suitable nursing care at home.
                 </p>
               </div>
               <Link href="/about" className="hc-cta-btn">

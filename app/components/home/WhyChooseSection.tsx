@@ -25,8 +25,8 @@ const items = [
   },
   {
     img: "https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80",
-    title: "Patient First",
-    desc: "Every care plan is built around you — 24/7 availability, 15-minute response, zero compromise on quality.",
+    title: "24/7 Home Nursing in Jodhpur",
+    desc: "Care plans are tailored to your needs, with 24/7 home nursing available by arrangement and responses to enquiries within 15 minutes.",
     n: "04",
   },
 ];

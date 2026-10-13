@@ -343,8 +343,8 @@ export default function AboutSection() {
               <div className="mka-badge">
                 <div className="mka-badge-icon">🩺</div>
                 <div>
-                  <p style={{ margin: 0, fontWeight: 700, fontSize: "13px", color: "#111118", lineHeight: 1 }}>500+ Families</p>
-                  <p style={{ margin: "2px 0 0", fontSize: "11px", color: "#9090A8" }}>trusted in Jodhpur</p>
+                  <p style={{ margin: 0, fontWeight: 700, fontSize: "13px", color: "#111118", lineHeight: 1 }}>Home Nursing Care</p>
+                  <p style={{ margin: "2px 0 0", fontSize: "11px", color: "#9090A8" }}>in Jodhpur</p>
                 </div>
               </div>
 

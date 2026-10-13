@@ -2,15 +2,11 @@ import type { Metadata } from "next";
 import { SchemaScript } from "./components/SchemaScript";
 import PageShell from "./components/PageShell";
 import BentoHero from "./components/home/BentoHero";
-import FeaturesSection from "./components/home/FeaturesSection";
 import AboutSection from "./components/home/AboutSection";
 import ServicesSection from "./components/home/ServicesSection";
 import AppointmentCTASection from "./components/home/AppointmentCTASection";
 import WhyChooseSection from "./components/home/WhyChooseSection";
 import BrandsSection from "./components/home/BrandsSection";
-import TestimonialsSection from "./components/home/TestimonialsSection";
-import SkillSection from "./components/home/SkillSection";
-import TeamSection from "./components/home/TeamSection";
 import AppointmentFormSection from "./components/home/AppointmentFormSection";
 import BlogSection from "./components/home/BlogSection";
 import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
@@ -91,12 +87,10 @@ export default function Home() {
         />
         <BentoHero />
          <ServicesSection />
-        {/* <FeaturesSection /> */}
         <AboutSection />
        
        
         <WhyChooseSection />
-        <TestimonialsSection />
        
         
         <AppointmentFormSection />

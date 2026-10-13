@@ -20,40 +20,30 @@ export const DOCTOR_PROFILES: DoctorProfile[] = [
   {
     slug: "dr-ashish-kalla",
     name: "Dr. Ashish Kalla",
-    credentials:
-      "MBBS, DNB (Internal Medicine), ECFMG (USA), Fellowship in Endocrinology & Diabetic Complications (USA), Fellowship in Gastroenterology (USA), MRCP (UK)",
-    role:
-      "Senior Consultant - Internal Medicine | Metabolic Health Specialist | Senior Longevity Consultant",
+    credentials: "MBBS, DNB (General Medicine), FCCM",
+    role: "Longevity, Metabolic Health and Internal Medicine Specialist",
     description:
-      "Dr. Ashish Kalla is a Senior Consultant in Internal Medicine, Metabolic Health Specialist, and Senior Longevity Consultant with advanced international training in endocrinology, diabetic complications, and gastroenterology.",
-    experience:
-      "Senior Consultant experience in Internal Medicine, metabolic health, diabetic complications, gastroenterology, and longevity care",
+      "Dr. Ashish Kalla is a Longevity, Metabolic Health and Internal Medicine Specialist whose clinical work includes obesity, diabetes, thyroid disorders, hypertension, and long-term chronic disease care.",
+    experience: "20+ years of clinical experience, as stated on his practice website",
     expertise: [
       "Internal Medicine",
       "Metabolic Health",
-      "Longevity Medicine",
-      "Diabetes Management",
-      "Diabetic Complications",
-      "Endocrinology",
-      "Gastroenterology",
-      "Preventive Health",
-      "Chronic Disease Management",
+      "Obesity Care",
+      "Diabetes Care",
+      "Thyroid Disorders",
+      "Hypertension",
+      "Chronic Disease Care",
     ],
     education: [
-      "MBBS",
-      "DNB - Internal Medicine",
-      "ECFMG - USA",
-      "Fellowship in Endocrinology & Diabetic Complications - USA",
-      "Fellowship in Gastroenterology - USA",
-      "MRCP - UK",
+      "MBBS — College of Medical Sciences, Bharatpur (2002)",
+      "DNB (General Medicine) — National Board of Examinations, New Delhi (2008)",
+      "FCCM — Apollo Hospitals (2009)",
     ],
     locations: [
-      "Veriezon Hospital, Plot No 164P & 165P, Indira Colony 1, Sector 52, Gurugram",
-      "Kalyani Hospital, Mehrauli-Gurgaon Rd, Anamika Enclave, Sector 14, Gurugram",
+      "iMedi Health, 5th Floor, Tower D, Urban Square, Sector 62, Gurugram",
     ],
-    image: "https://www.drashishkalla.com/assets/images/hero-banner/hero_banner.jpeg",
-    coverImage:
-      "https://www.drashishkalla.com/assets/images/hero-banner/hero_banner.jpeg",
+    image: "/dr-ashish-kalla.jpg",
+    coverImage: "/dr-ashish-kalla.jpg",
   },
 ];
 

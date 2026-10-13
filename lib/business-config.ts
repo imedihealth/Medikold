@@ -23,7 +23,7 @@ export const BUSINESS_IMAGE =
 export const BUSINESS_EMAIL = ["contact@medikold.com", "support@medikold.com"];
 export const BUSINESS_PHONE = ["+91-9116146665", "+91-9116146665"];
 export const BUSINESS_DESCRIPTION =
-  "Medikold provides comprehensive home healthcare and medical services in Jodhpur, Rajasthan. We offer professional nursing care, doctor home visits, wound care, injections, and 24/7 emergency medical support.";
+  "Medikold provides home healthcare and medical services in Jodhpur, Rajasthan, including 24/7 home nursing care by arrangement, doctor home visits, wound care, and injections.";
 
 export const BUSINESS_ADDRESS: PostalAddress = {
   "@type": "PostalAddress",
@@ -53,11 +53,6 @@ export const BUSINESS_CONTACT_POINTS: ContactPoint[] = [
     telephone: "+91-9116146665",
     contactType: "Support",
     email: "support@medikold.com",
-  },
-  {
-    "@type": "ContactPoint",
-    telephone: "+91-9116146665",
-    contactType: "Emergency Support",
   },
 ];
 
@@ -136,15 +131,6 @@ export const BUSINESS_SOCIAL_LINKS = [
 ];
 
 // ============================================================================
-// OPTIONAL: Rating Data (Update with actual ratings)
-// ============================================================================
-
-export const BUSINESS_RATING = {
-  ratingValue: 5,
-  reviewCount: 10,
-};
-
-// ============================================================================
 // OPTIONAL: Price Range (If applicable)
 // ============================================================================
 
@@ -169,6 +155,5 @@ export const businessConfig = {
   services: BUSINESS_SERVICES,
   areaServed: BUSINESS_AREA_SERVED,
   socialLinks: BUSINESS_SOCIAL_LINKS,
-  rating: BUSINESS_RATING,
   priceRange: BUSINESS_PRICE_RANGE,
 };

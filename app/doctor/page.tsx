@@ -15,14 +15,14 @@ import {
 export const metadata: Metadata = {
     title: "Doctor Profile",
     description:
-        "Explore the doctor profile available on Medikold for consultation support and specialist guidance.",
+        "Read Dr. Ashish Kalla's professional profile and clinical interests.",
     alternates: {
         canonical: "/doctor",
     },
     openGraph: {
         title: "Doctor Profile",
         description:
-            "View the available doctor profile and consultation details.",
+            "Read Dr. Ashish Kalla's professional profile.",
         url: "/doctor",
         type: "website",
     },
@@ -46,12 +46,12 @@ export default function DoctorPage() {
         },
     });
     const doctorItemListSchema = generateItemListSchema(
-        "Medikold Consultation Specialists",
+        "Doctor Profiles",
         DOCTOR_PROFILES.map((profile) => ({
             name: profile.name,
             url: `${BUSINESS_URL}/doctor/${profile.slug}`,
             description: profile.description,
-            image: profile.image,
+            image: `${BUSINESS_URL}${profile.image}`,
         }))
     );
 
@@ -78,7 +78,7 @@ export default function DoctorPage() {
                             <div className="col-xxl-7 col-xl-8 col-lg-8">
                                 <div className="section-title-wrapper-2 text-center">
                                     <span className="section-subtitle-2 mb-15">Doctor Profile</span>
-                                    <h2 className="section-title">Available Consultation Specialist</h2>
+                                    <h2 className="section-title">Dr. Ashish Kalla</h2>
                                 </div>
                             </div>
                         </div>

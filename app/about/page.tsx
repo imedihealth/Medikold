@@ -51,7 +51,7 @@ export default function AboutPage() {
                 </div>
                 <div className="absolute -bottom-8 -right-8 z-20 bg-theme-secondary  p-8 lg:p-10 rounded-2xl shadow-xl hidden md:block">
                   <p className="text-xl lg:text-3xl font-bold m-0 leading-tight text-white">
-                    5+ years <br /> Serving Jodhpur
+                    Home care <br /> in Jodhpur
                   </p>
                 </div>
               </div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
                 <ul className="flex flex-col gap-4 mb-10">
                   {[
-                    "Qualified, registered nursing staff available 24/7",
+                    "24/7 home nursing care by arrangement",
                     "Same-day medicine delivery across Jodhpur",
                     "Clinic-grade medical equipment and care support",
                   ].map((item, i) => (
@@ -254,7 +254,7 @@ export default function AboutPage() {
                   {
                     icon: "work-icon-1.png",
                     title: "Call or Book Online",
-                    desc: "Reach us by phone at +91 91161 46665 or fill our online form — we respond within 15 minutes.",
+                    desc: "Reach us by phone at +91 91161 46665 or fill our online form — we respond to enquiries within 15 minutes.",
                   },
                   {
                     icon: "work-icon-2.png",

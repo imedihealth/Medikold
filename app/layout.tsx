@@ -86,7 +86,6 @@ export default function RootLayout({
     openingHours: businessConfig.openingHours,
     areaServed: businessConfig.areaServed,
     services: businessConfig.services,
-    rating: businessConfig.rating,
     priceRange: businessConfig.priceRange,
     sameAs: BUSINESS_SOCIAL_LINKS,
   });

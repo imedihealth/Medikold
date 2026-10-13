@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: DoctorSlugPageProps): Promise
       type: "profile",
       images: [
         {
-          url: doctor.image,
+          url: `${BUSINESS_URL}${doctor.image}`,
           alt: doctor.name,
         },
       ],
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: DoctorSlugPageProps): Promise
       card: "summary_large_image",
       title,
       description: doctor.description,
-      images: [doctor.image],
+      images: [`${BUSINESS_URL}${doctor.image}`],
     },
   };
 }
@@ -94,14 +94,9 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
     "@type": "Physician",
     name: doctor.name,
     url: canonicalUrl,
-    image: doctor.image,
+    image: `${BUSINESS_URL}${doctor.image}`,
     description: doctor.description,
-    medicalSpecialty: doctor.expertise,
-    worksFor: {
-      "@type": "MedicalBusiness",
-      name: "Medikold",
-      url: BUSINESS_URL,
-    },
+    medicalSpecialty: "Internal Medicine",
   };
 
   return (
@@ -149,7 +144,7 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
             <div className="row gy-30 mt-10">
               <div className="col-xxl-6 col-xl-6 col-lg-6">
                 <div className="about-content p-30 rounded-xl border border-[#e5e7eb] bg-white">
-                  <h4 className="mb-20">Key Expertise</h4>
+                  <h4 className="mb-20">Clinical Interests</h4>
                   <ul className="list-disc pl-5 space-y-1">
                     {doctor.expertise.map((item) => (
                       <li key={item}>{item}</li>
@@ -160,7 +155,7 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
 
               <div className="col-xxl-6 col-xl-6 col-lg-6">
                 <div className="about-content p-30 rounded-xl border border-[#e5e7eb] bg-white">
-                  <h4 className="mb-20">Education & Locations</h4>
+                  <h4 className="mb-20">Education & Practice Location</h4>
                   <ul className="list-disc pl-5 space-y-1 mb-20">
                     {doctor.education.map((item) => (
                       <li key={item}>{item}</li>

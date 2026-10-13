@@ -308,7 +308,7 @@ export default function AppointmentFormSection() {
                       Know More Booked!
                     </h3>
                     <p style={{ fontSize: "14px", color: "#6B6B7B", margin: "0 0 20px" }}>
-                      We'll confirm your Know More shortly. Expect a call within 5 minutes.
+                      We'll confirm your Know More shortly. Our team will contact you about your request.
                     </p>
                     <button
                       className="mka2-submit"
@@ -408,9 +408,9 @@ export default function AppointmentFormSection() {
                 marginTop: "16px", flexWrap: "wrap", justifyContent: "center",
               }}>
                 {[
-                  { icon: "⚡", text: "15 min response" },
+                  { icon: "⚡", text: "15 min enquiry response" },
                   { icon: "🔒", text: "Private & secure" },
-                  { icon: "✓", text: "Free consultation" },
+                  { icon: "✓", text: "Service guidance" },
                 ].map(({ icon, text }) => (
                   <div key={text} style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                     <span style={{ fontSize: "13px" }}>{icon}</span>

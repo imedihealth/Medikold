@@ -27,7 +27,7 @@ export default function MedikoldHero() {
     { 
       title: "Homecare", 
 
-      desc: "24/7 ICU & Nursing care at your home.", 
+      desc: "24/7 nursing and ICU support at home by arrangement.",
       icon: "🏠", 
       img: "https://media.istockphoto.com/id/1365830421/vector/hands-holding-house-symbol-with-heart-shape-thick-line-icon-with-pointed-corners-and-edges.jpg?s=612x612&w=0&k=20&c=OcBjtznQ1DKxk07kYzVxH-UC9-QC6HtKlRU5cNGcmfM=",
     },

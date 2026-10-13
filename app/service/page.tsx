@@ -50,7 +50,7 @@ export default function ServicePage() {
     {
       question: "How quickly can home care start?",
       answer:
-        "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible.",
+        "Contact our team to confirm the earliest available assessment and service start date.",
     },
     {
       question: "What should I bring for my first visit?",
@@ -109,7 +109,7 @@ export default function ServicePage() {
     {
       id: "Two",
       q: "How quickly can home care start?",
-      a: "In most cases, initial assessment and service onboarding starts within 24 to 48 hours. Urgent requests are prioritized whenever possible.",
+      a: "Contact our team to confirm the earliest available assessment and service start date.",
     },
     {
       id: "Three",
