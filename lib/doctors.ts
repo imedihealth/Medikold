@@ -5,6 +5,10 @@ const BASE_URL = BUSINESS_URL.replace(/\/$/, "");
 export interface DoctorProfile {
   slug: string;
   name: string;
+  registrationNumber: string;
+  registrationCouncil: string;
+  registrationYear: number;
+  registrationStatus: string;
   credentials: string;
   role: string;
   description: string;
@@ -20,6 +24,10 @@ export const DOCTOR_PROFILES: DoctorProfile[] = [
   {
     slug: "dr-ashish-kalla",
     name: "Dr. Ashish Kalla",
+    registrationNumber: "08/33770",
+    registrationCouncil: "Medical Council of India (MCI)",
+    registrationYear: 2008,
+    registrationStatus: "Active",
     credentials: "MBBS, DNB (General Medicine), FCCM",
     role: "Longevity, Metabolic Health and Internal Medicine Specialist",
     description:

@@ -96,6 +96,7 @@ export default function DoctorPage() {
                                         </h4>
                                         <span>{doctor.role}</span>
                                         <p className="mt-3 mb-0">{doctor.credentials}</p>
+                                        <p className="mt-2 mb-0 text-sm">Medical registration: {doctor.registrationNumber} · {doctor.registrationCouncil}, {doctor.registrationYear} · {doctor.registrationStatus}</p>
                                     </div>
                                 </div>
                             </div>

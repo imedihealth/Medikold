@@ -93,6 +93,12 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
     "@context": "https://schema.org",
     "@type": "Physician",
     name: doctor.name,
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "Medical Council of India registration number",
+      value: doctor.registrationNumber,
+      description: `${doctor.registrationCouncil}, registered in ${doctor.registrationYear}; status: ${doctor.registrationStatus}`,
+    },
     url: canonicalUrl,
     image: `${BUSINESS_URL}${doctor.image}`,
     description: doctor.description,
@@ -135,6 +141,7 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
                   <h1 className="doctor-name">{doctor.name}</h1>
                   <span className="doctor-designation">{doctor.role}</span>
                   <p className="mt-20 mb-10">{doctor.credentials}</p>
+                  <p className="mb-10"><strong>Medical registration:</strong> {doctor.registrationNumber} · {doctor.registrationCouncil}, {doctor.registrationYear} · {doctor.registrationStatus}</p>
                   <p>{doctor.description}</p>
                   <p className="mb-0"><strong>Experience:</strong> {doctor.experience}</p>
                 </div>
