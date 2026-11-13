@@ -28,18 +28,8 @@ const STATIC_ROUTES: Array<{
   { path: "/jodhpur", changeFrequency: "weekly", priority: 0.95 },
   { path: "/medical-equipment", changeFrequency: "weekly", priority: 0.8 },
   { path: "/pharmacy", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/product", changeFrequency: "weekly", priority: 0.8 },
   { path: "/project", changeFrequency: "weekly", priority: 0.7 },
   { path: "/service", changeFrequency: "weekly", priority: 0.9 },
-];
-
-const PRODUCT_SLUGS = [
-  "digital-stethoscope-pro",
-  "blood-pressure-monitor",
-  "pulse-oximeter",
-  "medical-thermometer",
-  "glucometer-kit",
-  "first-aid-kit",
 ];
 
 const PROJECT_SLUGS = [
@@ -113,13 +103,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: page.priority === "High" ? 0.9 : 0.75,
   }));
 
-  const productEntries: MetadataRoute.Sitemap = PRODUCT_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/product/${slug}`,
-    lastModified,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
-
   const projectEntries: MetadataRoute.Sitemap = PROJECT_SLUGS.map((slug) => ({
     url: `${BASE_URL}/project/${slug}`,
     lastModified,
@@ -135,7 +118,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...rootCareEntries,
     ...jodhpurKeywordEntries,
     ...serviceEntries,
-    ...productEntries,
     ...projectEntries,
   ];
 }

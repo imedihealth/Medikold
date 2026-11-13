@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
+import BlogLeadPopup from "../../components/blog/BlogLeadPopup";
 import { SchemaScript } from "../../components/SchemaScript";
 import styles from "../blog.module.css";
 import type { LDJsonSchema } from "@/lib/schema";
@@ -213,6 +214,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                 </section>
 
                 <Newsletter />
+                <BlogLeadPopup brand="Medikold" postTitle={post.title} whatsappNumber="919116146665" accent="#086c8c" />
             </main>
         </PageShell>
     );

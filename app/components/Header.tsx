@@ -36,17 +36,6 @@ const desktopMenu: MenuItem[] = [
     ],
   },
   {
-    label: "Shop & Labs",
-    href: "/pharmacy",
-    key: "commerce",
-    children: [
-      { label: "Pharmacy", href: "/pharmacy" },
-      { label: "Products", href: "/product" },
-      { label: "Cart", href: "/cart" },
-      { label: "Checkout", href: "/checkout" },
-    ],
-  },
-  {
     label: "Resources",
     href: "/blog",
     key: "resources",

@@ -4,14 +4,14 @@ import { submitLead } from "@/lib/leads";
 
 export default function Newsletter() {
     const [email, setEmail] = useState("");
-    const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
+    const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!email) return;
         setStatus("loading");
-        await submitLead("Newsletter Signup", { email });
-        setStatus("success");
+        const saved = await submitLead("Newsletter Signup", { email });
+        setStatus(saved ? "success" : "error");
     };
 
     return (
@@ -84,6 +84,8 @@ export default function Newsletter() {
                                         )}
                                     </button>
                                 </div>
+
+                                {status === "error" && <p role="alert" className="mt-3 text-sm text-white">We could not save your subscription. Please try again.</p>}
 
                                 {status !== "success" && (
                                     <p className="mk-font-ui text-white/60 text-xs mt-3 text-center sm:text-left sm:pl-5">

@@ -16,7 +16,6 @@ export default function NotFound() {
         { label: "Medical Equipment", href: "/medical-equipment" },
         { label: "Blog", href: "/blog" },
         { label: "About Medikold", href: "/about" },
-        { label: "Products", href: "/product" },
         { label: "Projects", href: "/project" },
     ];
 

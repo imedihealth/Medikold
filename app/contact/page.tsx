@@ -19,6 +19,7 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const set =
     (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -26,10 +27,12 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(false);
     setIsSubmitting(true);
-    await submitLead("Contact Form", form);
+    const saved = await submitLead("Contact Form", form);
     setIsSubmitting(false);
-    setSubmitted(true);
+    setSubmitted(saved);
+    setSubmitError(!saved);
   };
 
   const schema: LDJsonSchema = {
@@ -177,6 +180,7 @@ export default function ContactPage() {
 
         {/* FORM */}
         <div className="container mx-auto px-4 pb-24 max-w-3xl">
+          {submitError && <p role="alert" className="mb-4 text-sm text-red-700">We could not save your message. Please try again or call us.</p>}
           {submitted ? (
             <div className="text-center p-10 border rounded-xl">
               <div className="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4 text-2xl">

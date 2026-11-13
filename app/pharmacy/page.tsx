@@ -37,12 +37,12 @@ export default function PharmacyPage() {
   const handleSubmit = () => {
     if (!canSubmit) return;
     const lines =
-      `🏥 *Medicine Order — Medikold*%0A%0A` +
-      `*Name:* ${form.name}%0A` +
-      `*Phone:* ${form.phone}%0A` +
-      `*Address:* ${form.address}%0A` +
-      `*Medicines Required:* ${form.medicines}%0A` +
-      `*Has Prescription:* ${form.rx === "yes" ? "Yes ✅" : "No"}%0A` +
+      `🏥 *Medicine Order — Medikold*\n\n` +
+      `*Name:* ${form.name}\n` +
+      `*Phone:* ${form.phone}\n` +
+      `*Address:* ${form.address}\n` +
+      `*Medicines Required:* ${form.medicines}\n` +
+      `*Has Prescription:* ${form.rx === "yes" ? "Yes ✅" : "No"}\n` +
       (form.notes ? `*Additional Notes:* ${form.notes}` : "");
     submitLead("Pharmacy Order", {
       name: form.name,
@@ -52,7 +52,10 @@ export default function PharmacyPage() {
       hasPrescription: form.rx === "yes" ? "Yes" : "No",
       notes: form.notes,
     });
-    window.open(`https://wa.me/${WHATSAPP}?text=${lines}`, "_blank");
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines)}`;
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
+    else window.location.assign(url);
     setSent(true);
   };
 
@@ -618,9 +621,9 @@ export default function PharmacyPage() {
                         <path d="M6 14l6 6 10-12" stroke="#25D366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </div>
-                    <h3 className="ph2-success-h">Order sent!</h3>
+                    <h3 className="ph2-success-h">WhatsApp message prepared</h3>
                     <p className="ph2-success-p">
-                      Your order has been sent to WhatsApp. We'll confirm and dispatch within minutes.
+                      Review your order in WhatsApp and tap Send. We&apos;ll confirm pricing and availability before dispatch.
                     </p>
                     <button className="ph2-reset-btn" onClick={() => { setSent(false); setForm({ name:"", phone:"", address:"", medicines:"", notes:"", rx:"no" }); }}>
                       Place another order

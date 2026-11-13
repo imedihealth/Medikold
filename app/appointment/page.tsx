@@ -59,6 +59,7 @@ export default function AppointmentPage() {
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [submitError, setSubmitError] = useState(false);
 
     const set =
         (key: keyof typeof form) =>
@@ -67,10 +68,12 @@ export default function AppointmentPage() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setSubmitError(false);
         setIsSubmitting(true);
-        await submitLead("Appointment Page", form);
+        const saved = await submitLead("Appointment Page", form);
         setIsSubmitting(false);
-        setSubmitted(true);
+        setSubmitted(saved);
+        setSubmitError(!saved);
     };
 
     const breadcrumbItems: BreadcrumbItem[] = [
@@ -193,6 +196,7 @@ export default function AppointmentPage() {
                                     Share your details and service need. Our coordinator will call you shortly.
                                 </p>
 
+                                {submitError && <p role="alert" className="mb-4 text-sm text-red-700">We could not save your request. Please try again or use WhatsApp Booking.</p>}
                                 {submitted ? (
                                     <div className="text-center py-6">
                                         <div className="w-14 h-14 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4 text-2xl">

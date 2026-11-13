@@ -18,6 +18,7 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -33,7 +34,8 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
     }
 
     setIsSubmitting(true);
-    await submitLead("Equipment Inquiry", {
+    setSubmitError(false);
+    const saved = await submitLead("Equipment Inquiry", {
       fullName,
       email,
       phone,
@@ -41,7 +43,8 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
       product: equipmentName || "General Inquiry",
     });
     setIsSubmitting(false);
-    setIsSubmitted(true);
+    setIsSubmitted(saved);
+    setSubmitError(!saved);
   };
 
   const handleClose = () => {
@@ -191,6 +194,7 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
                   
                   {/* Footer */}
                   <div className="px-6 py-4 border-t border-[#262626]/[0.12] bg-[#f8f8f8]">
+                    {submitError && <p role="alert" className="mb-3 text-sm text-red-700">We could not save your inquiry. Please try again.</p>}
                     <button 
                       type="submit" 
                       disabled={isSubmitting}

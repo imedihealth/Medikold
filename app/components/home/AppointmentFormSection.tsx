@@ -14,6 +14,7 @@ const IMAGES = [
 
 export default function AppointmentFormSection() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({
     name: "", email: "", phone: "", date: "",
@@ -25,10 +26,12 @@ export default function AppointmentFormSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(false);
     setIsSubmitting(true);
-    await submitLead("Home Appointment Request", form);
+    const saved = await submitLead("Home Appointment Request", form);
     setIsSubmitting(false);
-    setSubmitted(true);
+    setSubmitted(saved);
+    setSubmitError(!saved);
   };
 
   return (
@@ -301,11 +304,12 @@ export default function AppointmentFormSection() {
               </p>
 
               <div className="mka2-card">
+                {submitError && <p role="alert" style={{ color: "#b42318", fontSize: 14, padding: 16 }}>We could not save your request. Please try again or call us.</p>}
                 {submitted ? (
                   <div className="mka2-success">
                     <div className="mka2-success-icon">✓</div>
                     <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: "24px", color: "#111118", margin: "0 0 8px", fontWeight: 400 }}>
-                      Know More Booked!
+                      Request received
                     </h3>
                     <p style={{ fontSize: "14px", color: "#6B6B7B", margin: "0 0 20px" }}>
                       We'll confirm your Know More shortly. Our team will contact you about your request.
