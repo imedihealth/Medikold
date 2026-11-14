@@ -28,22 +28,10 @@ const STATIC_ROUTES: Array<{
   { path: "/jodhpur", changeFrequency: "weekly", priority: 0.95 },
   { path: "/medical-equipment", changeFrequency: "weekly", priority: 0.8 },
   { path: "/pharmacy", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/project", changeFrequency: "weekly", priority: 0.7 },
   { path: "/service", changeFrequency: "weekly", priority: 0.9 },
 ];
 
-const PROJECT_SLUGS = [
-  "advanced-heart-surgery-center",
-  "mri-diagnostic-imaging-lab",
-  "childrens-wellness-center",
-  "brain-and-spine-institute",
-  "cancer-treatment-center",
-  "physical-therapy-and-rehab",
-];
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = new Date();
-
   const [blogSlugs, blogMeta] = await Promise.all([
     fetchAllBlogSlugs(),
     fetchBlogPosts({ page: 1, limit: BLOG_POSTS_PER_PAGE }),
@@ -53,14 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
-    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
   const blogEntries: MetadataRoute.Sitemap = blogSlugs.map((entry) => ({
     url: `${BASE_URL}/blog/${entry.slug}`,
-    lastModified,
+    ...(entry.updatedAt ? { lastModified: new Date(entry.updatedAt) } : {}),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -69,7 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { length: Math.max(0, totalBlogPages - 1) },
     (_, index) => ({
       url: `${BASE_URL}/blog/page/${index + 2}`,
-      lastModified,
       changeFrequency: "weekly",
       priority: 0.6,
     })
@@ -77,37 +63,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const doctorEntries: MetadataRoute.Sitemap = DOCTOR_PROFILES.map((doctor) => ({
     url: `${BASE_URL}/doctor/${doctor.slug}`,
-    lastModified,
     changeFrequency: "weekly",
     priority: 0.7,
   }));
 
   const serviceEntries: MetadataRoute.Sitemap = SERVICE_PAGES.map((service) => ({
     url: `${BASE_URL}/service/${service.slug}`,
-    lastModified,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   const rootCareEntries: MetadataRoute.Sitemap = ROOT_CARE_PAGES.map((page) => ({
     url: `${BASE_URL}/${page.slug}`,
-    lastModified,
     changeFrequency: "monthly",
     priority: 0.78,
   }));
 
   const jodhpurKeywordEntries: MetadataRoute.Sitemap = JODHPUR_KEYWORD_PAGES.map((page) => ({
     url: `${BASE_URL}/jodhpur/${page.slug}`,
-    lastModified,
     changeFrequency: "weekly",
     priority: page.priority === "High" ? 0.9 : 0.75,
-  }));
-
-  const projectEntries: MetadataRoute.Sitemap = PROJECT_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/project/${slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.6,
   }));
 
   return [
@@ -118,6 +93,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...rootCareEntries,
     ...jodhpurKeywordEntries,
     ...serviceEntries,
-    ...projectEntries,
   ];
 }

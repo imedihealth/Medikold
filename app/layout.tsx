@@ -92,7 +92,6 @@ export default function RootLayout({
   const websiteSchema = generateWebSiteSchema({
     name: businessConfig.name,
     url: businessConfig.url,
-    searchUrl: `${businessConfig.url}/?s={search_term_string}`,
   });
 
   return (
