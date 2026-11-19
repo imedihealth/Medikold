@@ -3,22 +3,15 @@ import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "About Medikold",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us",
   description:
-    "Learn about Medikold's home healthcare mission, service quality standards, and trusted medical support across Jodhpur.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About Medikold",
-    description:
-      "Learn about Medikold's home healthcare mission, service quality standards, and trusted medical support across Jodhpur.",
-    url: "/about",
-    type: "website",
-  },
-};
+    "Learn about Medikold's home healthcare mission, care coordination standards, and medical support across Jodhpur.",
+  canonicalPath: "/about",
+  ogTitle: "About Medikold | Home Healthcare in Jodhpur",
+});
 
 export default function AboutPage() {
   return (
@@ -92,25 +85,18 @@ export default function AboutPage() {
                 <div className="flex flex-wrap items-center gap-8 pt-8 border-t border-gray-100">
                   <div className="flex items-center gap-5">
                     <img
-                      src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=250&auto=format&fit=crop"
-                      alt="Founder"
-                      className="w-[70px] h-[70px] rounded-full object-cover border-2 border-theme-primary"
+                      src="/medikold-2.png"
+                      alt="Medikold Care Coordination"
+                      className="w-[70px] h-[70px] rounded-full object-contain p-2 bg-white border-2 border-theme-primary"
                     />
                     <div>
                       <h4 className="text-xl font-bold text-common-heading mb-1">
                         Medikold Team
                       </h4>
                       <span className="text-theme-secondary font-medium uppercase tracking-[1px] text-sm">
-                        Jodhpur, Rajasthan
+                        Medikold Care Coordination · Jodhpur, Rajasthan
                       </span>
                     </div>
-                  </div>
-                  <div className="opacity-50 filter grayscale">
-                    <img
-                      src="/assets/imgs/about/signature.png"
-                      alt="Founder signature mark"
-                      className="h-12"
-                    />
                   </div>
                 </div>
               </div>
@@ -133,27 +119,27 @@ export default function AboutPage() {
             <div className="mk-service-grid mb-16">
               {[
                 {
-                  slug: "lab-services",
+                  href: "/jodhpur/lab-tests-jodhpur",
                   img: "https://www.testing.com/wp-content/uploads/2022/09/shutterstock_255595165-scaled-e1664308199471-722x477.jpg",
                   title: "Lab Tests",
-                  desc: "Comprehensive diagnostic testing with state-of-the-art technology for accurate, fast results you can trust.",
+                  desc: "Comprehensive diagnostic testing with doorstep sample collection and digital report coordination in Jodhpur.",
                 },
                 {
-                  slug: "pharmacy-services",
+                  href: "/jodhpur/online-pharmacy",
                   img: "https://cdn.expresspharma.in/wp-content/uploads/2019/12/31171312/Policy-750x400.jpg",
                   title: "Online Pharmacy",
-                  desc: "Secure prescription fulfillment and over-the-counter medicine delivered directly to your doorstep with care.",
+                  desc: "Prescription fulfillment and over-the-counter medicine delivered directly to your doorstep across Jodhpur.",
                 },
                 {
-                  slug: "nursing-home-care",
+                  href: "/jodhpur/home-nursing-services",
                   img: "/homenursing.jpeg",
                   title: "Home Care",
-                  desc: "Professional nursing and medical assistance provided in the comfort and privacy of your own home.",
+                  desc: "Qualified nursing and medical assistance provided in the comfort and privacy of your own home.",
                 },
               ].map((s, i) => (
                 <article className="mk-service-card" key={i}>
                   <Link
-                    href={`/service/${s.slug}`}
+                    href={s.href}
                     className="mk-service-media"
                   >
                     <img src={s.img} alt={s.title} />
@@ -162,7 +148,7 @@ export default function AboutPage() {
                   <div className="mk-service-body">
                     <p className="mk-service-copy">{s.desc}</p>
                     <Link
-                      href={`/service/${s.slug}`}
+                      href={s.href}
                       className="mk-service-cta"
                     >
                       Request this service
@@ -176,7 +162,7 @@ export default function AboutPage() {
         </section>
         {/* Service area end */}
 
-        {/* Review area start */}
+        {/* Service standards area start */}
         <section className="py-28 md:py-[120px] overflow-hidden relative">
           <div className="absolute top-0 right-0 w-1/3 h-full bg-theme-primary/5 rounded-l-full z-[-1] hidden lg:block"></div>
           <div className="absolute bottom-0 left-0 w-1/4 h-1/2 bg-theme-secondary/5 rounded-r-full z-[-1] hidden lg:block"></div>
@@ -184,31 +170,32 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <div className="lg:col-span-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:pr-10">
-                  {[1, 2].map((_, i) => (
+                  {[
+                    {
+                      title: "Care Coordination Process",
+                      tag: "15-Minute Enquiry Response · Jodhpur",
+                      body: "Every request begins with a structured requirement check covering prescriptions, clinical instructions, locality in Jodhpur, and preferred schedule so families receive clear guidance before a visit is arranged.",
+                    },
+                    {
+                      title: "Home Nursing & Equipment Standards in Jodhpur",
+                      tag: "24/7 Nursing Care by Arrangement",
+                      body: "Registered nurses, trained caregivers, diagnostic sample collection, and clinical equipment support are aligned with treating-doctor instructions, hygiene protocols, and ongoing caregiver communication.",
+                    },
+                  ].map((standard) => (
                     <div
                       className="bg-white p-10 lg:p-12 rounded-2xl shadow-xl border border-gray-100 relative"
-                      key={i}
+                      key={standard.title}
                     >
-                      <div className="absolute top-10 right-10 opacity-10 w-12">
-                        <img
-                          src="/assets/imgs/icons/quote-blue.png"
-                          alt="Quote icon"
-                          className="w-full"
-                        />
-                      </div>
-                      <p className="text-lg text-text-body font-medium italic leading-relaxed mb-10 relative z-10">
-                        &ldquo;Medikold arranged a nurse for my mother within
-                        hours of our call. The care was professional, warm, and
-                        everything we hoped for. Having this level of service at
-                        home in Jodhpur is truly remarkable.&rdquo;
+                      <p className="text-lg text-text-body font-medium leading-relaxed mb-10 relative z-10">
+                        {standard.body}
                       </p>
                       <div className="flex items-center justify-between border-t border-gray-100 pt-6">
                         <div>
                           <h4 className="text-xl font-bold text-common-heading mb-1">
-                            Sunita Rajput
+                            {standard.title}
                           </h4>
                           <span className="text-theme-primary font-bold text-sm tracking-[1px] uppercase">
-                            Caregiver, Jodhpur
+                            {standard.tag}
                           </span>
                         </div>
                       </div>
@@ -220,7 +207,7 @@ export default function AboutPage() {
                 <div className="relative rounded-2xl overflow-hidden aspect-[3/4]">
                   <img
                     src="https://images.unsplash.com/photo-1762647460856-6b610c50b575?q=80&w=800&auto=format&fit=crop"
-                    alt="Hospital interior"
+                    alt="Clinical facility interior"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -228,7 +215,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-        {/* Review area end */}
+        {/* Service standards area end */}
 
         {/* Working area start */}
         <section className="bg-bg-1 py-28 md:py-[120px] relative z-10">

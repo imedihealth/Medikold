@@ -12,7 +12,7 @@ interface FilterBarProps {
 export default function FilterBar({ categories, activeCategory, onSelect }: FilterBarProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -10 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-[#262626]/[0.08] overflow-x-auto scrollbar-hide"

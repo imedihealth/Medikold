@@ -12,6 +12,7 @@ import {
     fetchBlogPosts,
     formatDisplayDate,
 } from "@/lib/blog-seo";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type BlogPageRouteProps = {
     params: Promise<{ page: string }>;
@@ -34,19 +35,11 @@ export async function generateMetadata({ params }: BlogPageRouteProps): Promise<
     const { page } = await params;
     const pageNumber = Number(page);
 
-    return {
+    return buildPageMetadata({
         title: `Healthcare Blog - Page ${pageNumber}`,
         description: `Browse page ${pageNumber} of Medikold blog posts on home healthcare, diagnostics, and preventive care.`,
-        alternates: {
-            canonical: buildCanonicalUrl(buildBlogListPath(pageNumber)),
-        },
-        openGraph: {
-            title: `Healthcare Blog - Page ${pageNumber}`,
-            description: `Browse page ${pageNumber} of Medikold blog posts on home healthcare, diagnostics, and preventive care.`,
-            url: buildCanonicalUrl(buildBlogListPath(pageNumber)),
-            type: "website",
-        },
-    };
+        canonicalPath: buildCanonicalUrl(buildBlogListPath(pageNumber)),
+    });
 }
 
 export default async function BlogPagePaginationRoute({ params }: BlogPageRouteProps) {

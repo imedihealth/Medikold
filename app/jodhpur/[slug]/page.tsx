@@ -16,6 +16,7 @@ import {
 } from "@/lib/jodhpur-keywords";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
 import type { BreadcrumbItem, LDJsonSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type JodhpurSlugPageProps = {
   params: Promise<{ slug: string }>;
@@ -46,29 +47,13 @@ export async function generateMetadata({ params }: JodhpurSlugPageProps): Promis
     ...page.longTailKeywords,
   ];
 
-  return {
+  return buildPageMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
-    keywords: keywords.join(", "),
-    alternates: { canonical: canonicalUrl },
-    openGraph: {
-      title: page.metaTitle,
-      description: page.metaDescription,
-      url: canonicalUrl,
-      type: "website",
-      images: [
-        {
-          url: `${BUSINESS_URL}/medikold-2.png`,
-          alt: `${page.title} by ${BUSINESS_NAME}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: page.metaTitle,
-      description: page.metaDescription,
-    },
-  };
+    canonicalPath: canonicalUrl,
+    keywords,
+    ogTitle: page.metaTitle,
+  });
 }
 
 export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) {
@@ -100,18 +85,18 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
     { label: page.title, url: canonicalUrl },
   ];
 
+  const serviceId = `${canonicalUrl}#service`;
   const serviceSchema: LDJsonSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": serviceId,
     name: page.title,
     serviceType: page.primaryKeyword,
     description: page.metaDescription,
     url: canonicalUrl,
     mainEntityOfPage: canonicalUrl,
     isPartOf: {
-      "@type": "WebSite",
-      name: BUSINESS_NAME,
-      url: BUSINESS_URL,
+      "@id": `${BUSINESS_URL}/#website`,
     },
     audience: {
       "@type": "PeopleAudience",
@@ -130,6 +115,7 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
       },
     },
     provider: {
+      "@id": `${BUSINESS_URL}/#medicalbusiness`,
       "@type": "MedicalBusiness",
       name: BUSINESS_NAME,
       url: BUSINESS_URL,
@@ -161,11 +147,11 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
     description: page.metaDescription,
     url: canonicalUrl,
     inLanguage: "en-IN",
-    mainEntity: serviceSchema,
-    about: {
-      "@type": "Service",
-      name: page.title,
-      serviceType: page.primaryKeyword,
+    isPartOf: {
+      "@id": `${BUSINESS_URL}/#website`,
+    },
+    mainEntity: {
+      "@id": serviceId,
     },
   };
 
@@ -189,6 +175,7 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
         />
 
         <Breadcrumb
+          headingTag="p"
           title={page.title}
           items={[
             { label: "Home", href: "/" },
@@ -431,7 +418,7 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
                         </span>
                       </span>
                     </Link>
-                    <Link
+                    <a
                       href="tel:+919116146665"
                       className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-theme-primary font-bold"
                       style={{ fontSize: "15px", padding: "12px 16px" }}
@@ -440,7 +427,7 @@ export default async function JodhpurSlugPage({ params }: JodhpurSlugPageProps) 
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                       </svg>
                       Call +91 91161 46665
-                    </Link>
+                    </a>
                   </div>
 
                   {/* Related services */}

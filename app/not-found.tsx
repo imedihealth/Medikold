@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "./components/PageShell";
+
+export const metadata: Metadata = {
+    title: "Page Not Found",
+    description: "The requested page could not be found on Medikold.",
+    robots: {
+        index: false,
+        follow: true,
+    },
+};
 
 export default function NotFound() {
     const primaryLinks = [
@@ -11,12 +21,12 @@ export default function NotFound() {
 
     const quickLinks = [
         { label: "Home Care", href: "/homecare" },
-        { label: "Doctor at Home", href: "/doctor" },
+        { label: "Doctor at Home", href: "/jodhpur/doctor-at-home" },
         { label: "Pharmacy", href: "/pharmacy" },
+        { label: "Equipment Showcase", href: "/equipment" },
         { label: "Medical Equipment", href: "/medical-equipment" },
         { label: "Blog", href: "/blog" },
         { label: "About Medikold", href: "/about" },
-        { label: "Projects", href: "/project" },
     ];
 
     return (

@@ -2,9 +2,12 @@
 
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
+import { SchemaScript } from "../components/SchemaScript";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { submitLead } from "@/lib/leads";
+import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_URL } from "@/lib/business-config";
+import { generateBreadcrumbSchema, type LDJsonSchema } from "@/lib/schema";
 
 const drugTypes = [
   { icon: "🌡", title: "Fever & Pain Relief", examples: "Paracetamol, Ibuprofen, Aspirin, Naproxen", rx: false },
@@ -59,9 +62,40 @@ export default function PharmacyPage() {
     setSent(true);
   };
 
+  const pageUrl = `${BUSINESS_URL}/pharmacy`;
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Online Pharmacy", url: pageUrl },
+  ]);
+  const pharmacyServiceSchema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: "Online Pharmacy & Medicine Delivery in Jodhpur",
+    serviceType: "Online Pharmacy and Medicine Delivery",
+    description:
+      "Order prescription and OTC medicines online for home delivery across Jodhpur with availability and dispatch confirmed per order.",
+    url: pageUrl,
+    provider: {
+      "@id": `${BUSINESS_URL}/#medicalbusiness`,
+      "@type": "MedicalBusiness",
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+      telephone: BUSINESS_PHONE[0],
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Jodhpur",
+    },
+  };
+
   return (
     <PageShell headerVariant="transparent">
-      <>
+      <main>
+        <SchemaScript
+          id="pharmacy-page-schema"
+          schema={[breadcrumbSchema, pharmacyServiceSchema]}
+        />
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
 
@@ -467,10 +501,10 @@ export default function PharmacyPage() {
 
     <div className="ph2-hero-note flex items-baseline gap-4 bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-2xl">
       <div className="text-7xl font-black text-white leading-none">
-        60<span className="text-2xl font-semibold opacity-60 ml-1">min</span>
+        15<span className="text-2xl font-semibold opacity-60 ml-1">min</span>
       </div>
       <div className="text-xs font-bold uppercase tracking-widest text-white/50 leading-tight">
-        Average delivery<br />time in Jodhpur
+        Enquiry response<br />across Jodhpur
       </div>
     </div>
   </div>
@@ -491,7 +525,7 @@ export default function PharmacyPage() {
                   <motion.div
                     key={i}
                     className="ph2-drug-cell"
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.04, ease: [0.22,1,0.36,1] }}
@@ -523,7 +557,7 @@ export default function PharmacyPage() {
                     Order your<br /><em>medicines</em>
                   </h2>
                   <p className="ph2-form-head-sub">
-                    Fill in the form — we'll confirm your order and deliver within the hour.
+                    Fill in the form — we&apos;ll confirm availability, pricing, and delivery timing for your address.
                   </p>
                 </div>
 
@@ -590,8 +624,8 @@ export default function PharmacyPage() {
                         <span className="ph2-bill-free">Free</span>
                       </div>
                       <div className="ph2-bill-row">
-                        <span>Typical delivery time</span>
-                        <strong>Under 60 min</strong>
+                        <span>Delivery timing</span>
+                        <strong>Confirmed on order</strong>
                       </div>
                       <div className="ph2-bill-row">
                         <span>Payment</span>
@@ -637,7 +671,7 @@ export default function PharmacyPage() {
 
           <Newsletter />
         </div>
-      </>
+      </main>
     </PageShell>
   );
 }

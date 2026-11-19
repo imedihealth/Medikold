@@ -380,18 +380,18 @@ export const ROOT_CARE_PAGES: RootCarePage[] = [
   },
   {
     slug: "injection-at-home",
-    title: "Injection at Home in Jodhpur",
-    metaTitle: "Injection at Home in Jodhpur | Medikold",
+    title: "Nurse for Prescribed Injections & IV Care at Home",
+    metaTitle: "Nurse for Prescribed Injections & IV Care at Home | Medikold",
     metaDescription:
-      "Book injection at home in Jodhpur with trained nursing support for prescribed injections, diabetes injections, post-surgery care, and medicine routines.",
-    primaryKeyword: "injection at home jodhpur",
+      "Coordinate a trained nurse for prescribed IM, SC, diabetes, and IV injections at home in Jodhpur with prescription verification and safe care protocols.",
+    primaryKeyword: "nurse for injection at home jodhpur",
     secondaryKeywords: [
-      "nurse for injection jodhpur",
+      "prescribed injection support jodhpur",
       "injection service at home",
       "iv injection at home jodhpur",
       "home nurse injection service",
     ],
-    intentLabel: "Nursing Visit Service",
+    intentLabel: "Prescribed Nursing Procedure",
     intro:
       "Medikold helps patients book injection at home in Jodhpur for prescribed injections where trained nursing support and safe administration are needed.",
     proofPoint:

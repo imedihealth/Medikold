@@ -18,25 +18,21 @@ import {
   generateOfferCatalogSchema,
   generateWebPageSchema,
 } from "@/lib/schema";
-import type { LDJsonSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 const canonicalUrl = `${BUSINESS_URL}/jodhpur`;
+const JODHPUR_HUB_DESCRIPTION =
+  "Explore Medikold's Jodhpur home healthcare services including online pharmacy, medicine delivery, home nursing, doctor visits, lab tests, X-ray, ECG, physiotherapy, senior care, and wound care.";
 
-export const metadata: Metadata = {
-  title: "Home Healthcare Services in Jodhpur | Medikold",
-  description:
-    "Explore Medikold's Jodhpur home healthcare services including online pharmacy, medicine delivery, home nursing, doctor visits, lab tests, X-ray, ECG, physiotherapy, senior care, and ambulance support.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Home Healthcare Services in Jodhpur",
+  description: JODHPUR_HUB_DESCRIPTION,
+  canonicalPath: canonicalUrl,
   keywords:
     "home healthcare services in Jodhpur, online pharmacy Jodhpur, medicine delivery Jodhpur, home nursing services Jodhpur, doctor at home Jodhpur, lab tests at home Jodhpur, x ray at home in jodhpur",
-  alternates: { canonical: canonicalUrl },
-  openGraph: {
-    title: "Home Healthcare Services in Jodhpur | Medikold",
-    description:
-      "Local home healthcare service hub for high-intent Jodhpur searches across pharmacy, nursing, doctor visits, diagnostics, X-ray, senior care, and ambulance support.",
-    url: canonicalUrl,
-    type: "website",
-  },
-};
+  ogDescription:
+    "Local home healthcare service hub for high-intent Jodhpur searches across pharmacy, nursing, doctor visits, diagnostics, X-ray, physiotherapy, and senior care.",
+});
 
 export default function JodhpurHubPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -53,7 +49,7 @@ export default function JodhpurHubPage() {
   const collectionPageSchema = generateWebPageSchema({
     name: "Home Healthcare Services in Jodhpur",
     url: canonicalUrl,
-    description: metadata.description as string,
+    description: JODHPUR_HUB_DESCRIPTION,
     pageType: "CollectionPage",
     isPartOf: {
       name: BUSINESS_NAME,
@@ -83,6 +79,7 @@ export default function JodhpurHubPage() {
         />
 
         <Breadcrumb
+          headingTag="p"
           title="Home Healthcare Services in Jodhpur"
           items={[
             { label: "Home", href: "/" },

@@ -18,24 +18,18 @@ import {
     fetchBlogPosts,
     formatDisplayDate,
 } from "@/lib/blog-seo";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
+const BLOG_LIST_DESCRIPTION =
+    "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Healthcare Blog",
-    description:
-        "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.",
-    alternates: {
-        canonical: buildCanonicalUrl("/blog"),
-    },
-    openGraph: {
-        title: "Healthcare Blog",
-        description:
-            "Read Medikold blog updates on preventive care, diagnostics, home nursing, and practical health guidance for families.",
-        url: buildCanonicalUrl("/blog"),
-        type: "website",
-    },
-};
+    description: BLOG_LIST_DESCRIPTION,
+    canonicalPath: buildCanonicalUrl("/blog"),
+});
 
 export default async function BlogPage() {
     const response = await fetchBlogPosts({ page: 1, limit: BLOG_POSTS_PER_PAGE });
@@ -56,7 +50,7 @@ export default async function BlogPage() {
     const blogCollectionSchema = generateWebPageSchema({
         name: "Healthcare Blog",
         url: canonicalUrl,
-        description: metadata.description as string,
+        description: BLOG_LIST_DESCRIPTION,
         pageType: "CollectionPage",
         isPartOf: {
             name: BUSINESS_NAME,

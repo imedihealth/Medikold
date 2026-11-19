@@ -6,12 +6,16 @@ import { motion } from "framer-motion";
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Medikold", href: "/about" },
-  { label: "Doctor Profile", href: "/doctor" },
+  { label: "Book Appointment", href: "/appointment" },
+  { label: "Home Care Nursing", href: "/homecare" },
+  { label: "Online Pharmacy", href: "/pharmacy" },
+  { label: "Equipment Showcase", href: "/equipment" },
+  { label: "Medical Equipment", href: "/medical-equipment" },
   { label: "Jodhpur Services", href: "/jodhpur" },
   { label: "Home Nursing Jodhpur", href: "/jodhpur/home-nursing-services" },
   { label: "Doctor at Home", href: "/jodhpur/doctor-at-home" },
-  { label: "Online Pharmacy", href: "/jodhpur/online-pharmacy" },
-  { label: "Medical Equipment", href: "/medical-equipment" },
+  { label: "Pharmacy in Jodhpur", href: "/jodhpur/online-pharmacy" },
+  { label: "Doctor Profile", href: "/doctor" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -275,7 +279,7 @@ export default function Footer() {
 
               {/* ── COL 1: Brand ── */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5 }}
@@ -312,7 +316,7 @@ export default function Footer() {
 
               {/* ── COL 2: Quick Links ── */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 }}
@@ -332,7 +336,7 @@ export default function Footer() {
 
               {/* ── COL 3: Support ── */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
@@ -352,7 +356,7 @@ export default function Footer() {
 
               {/* ── COL 4: Contact ── */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
@@ -411,9 +415,9 @@ export default function Footer() {
                 © {new Date().getFullYear()} <Link href="/">Medikold</Link>. All rights reserved.
               </p>
               <div className="mkf-bottom-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms & Conditions</a>
-                <a href="#">Return & Refund</a>
+                <Link href="/about">About Medikold</Link>
+                <Link href="/faq">FAQs</Link>
+                <Link href="/contact">Contact Support</Link>
               </div>
             </div>
 

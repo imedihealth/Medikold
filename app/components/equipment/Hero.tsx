@@ -36,7 +36,7 @@ export default function Hero() {
 
       <div className="relative z-10 px-[clamp(24px,5vw,80px)] py-[clamp(64px,8vw,100px)]">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >

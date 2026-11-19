@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "Contact Medikold",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Us",
   description:
     "Contact Medikold for home healthcare services in Jodhpur including nursing care, doctor visits, diagnostics, and medical support.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Contact Medikold",
-    description:
-      "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
-    url: "/contact",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Medikold",
-    description:
-      "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
-  },
-};
+  canonicalPath: "/contact",
+  ogTitle: "Contact Medikold | Home Healthcare Support in Jodhpur",
+  ogDescription:
+    "Reach Medikold for home healthcare, doctor visits, and nursing support across Jodhpur.",
+});
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
   return children;

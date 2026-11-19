@@ -384,6 +384,7 @@ export const processBlogHtml = (html = "") => {
   safeHtml = safeHtml.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
   safeHtml = safeHtml.replace(/\son[a-z]+=\"[^\"]*\"/gi, "");
   safeHtml = safeHtml.replace(/\son[a-z]+=\'[^\']*\'/gi, "");
+  safeHtml = safeHtml.replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>");
 
   const tableOfContents: Array<{ id: string; level: number; text: string }> = [];
   const usedIds = new Set<string>();
@@ -474,25 +475,54 @@ export const buildBlogPostingSchema = ({
 }: {
   post: BlogPost;
   canonicalUrl: string;
-}) => ({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: post?.metaTitle || post?.title || "Blog Article",
-  description: post?.metaDescription || post?.excerpt || "",
-  author: {
-    "@type": "Person",
-    name: post?.author || `${BUSINESS_NAME} Editorial Team`,
-  },
-  datePublished: post?.createdAt || new Date().toISOString(),
-  dateModified: post?.updatedAt || post?.createdAt || new Date().toISOString(),
-  image: post?.coverImage || post?.image || post?.featuredImage || `${APP_ORIGIN}/og-default.jpg`,
-  publisher: {
-    "@type": "Organization",
-    name: BUSINESS_NAME,
-    logo: {
-      "@type": "ImageObject",
-      url: `${APP_ORIGIN}/medikold-2.png`,
+}) => {
+  const rawAuthor = (post?.author || `${BUSINESS_NAME} Editorial Team`).trim();
+  const isDrAshish = /ashish\s+kalla/i.test(rawAuthor);
+  const isOrgAuthor = !rawAuthor || /medikold|editorial\s+team|care\s+team/i.test(rawAuthor);
+
+  const authorSchema = isDrAshish
+    ? {
+        "@type": "Person",
+        name: "Dr. Ashish Kalla",
+        url: `${APP_ORIGIN}/doctor/dr-ashish-kalla`,
+        jobTitle: "Longevity, Metabolic Health and Internal Medicine Specialist",
+      }
+    : isOrgAuthor
+      ? {
+          "@type": "Organization",
+          "@id": `${APP_ORIGIN}/#organization`,
+          name: rawAuthor || `${BUSINESS_NAME} Editorial Team`,
+          url: APP_ORIGIN,
+        }
+      : {
+          "@type": "Person",
+          name: rawAuthor,
+        };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post?.metaTitle || post?.title || "Blog Article",
+    description: post?.metaDescription || post?.excerpt || "",
+    author: authorSchema,
+    datePublished: post?.createdAt || new Date().toISOString(),
+    dateModified: post?.updatedAt || post?.createdAt || new Date().toISOString(),
+    image:
+      post?.coverImage ||
+      post?.image ||
+      post?.featuredImage ||
+      `${APP_ORIGIN}/medikold-2.png`,
+    publisher: {
+      "@type": "Organization",
+      "@id": `${APP_ORIGIN}/#organization`,
+      name: BUSINESS_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${APP_ORIGIN}/medikold-2.png`,
+        width: 225,
+        height: 225,
+      },
     },
-  },
-  mainEntityOfPage: canonicalUrl,
-});
+    mainEntityOfPage: canonicalUrl,
+  };
+};

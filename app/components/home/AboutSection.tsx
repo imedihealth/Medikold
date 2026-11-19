@@ -307,7 +307,7 @@ export default function AboutSection() {
 
           {/* ── LEFT: Carousel ── */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -381,7 +381,7 @@ export default function AboutSection() {
 
           {/* ── RIGHT: Content ── */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
+            initial={false}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -406,7 +406,7 @@ export default function AboutSection() {
                 <motion.div
                   key={i}
                   className="mka-feat"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.2 + i * 0.1 }}

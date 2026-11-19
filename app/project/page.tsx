@@ -2,26 +2,18 @@ import type { Metadata } from "next";
 import PageShell from "../components/PageShell";
 import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
     title: "Projects",
     description:
         "See Medikold's healthcare projects and initiative highlights focused on practical outcomes and safer care delivery.",
+    canonicalPath: "/project",
     robots: {
         index: false,
         follow: true,
     },
-    alternates: {
-        canonical: "/project",
-    },
-    openGraph: {
-        title: "Projects",
-        description:
-            "See Medikold's healthcare projects and initiative highlights focused on practical outcomes and safer care delivery.",
-        url: "/project",
-        type: "website",
-    },
-};
+});
 
 const projects = [
     { slug: "advanced-heart-surgery-center", img: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?q=80&w=1200&auto=format&fit=crop", cat: "Cardiology", title: "Advanced Heart Surgery Center" },

@@ -359,9 +359,8 @@ body.ui-overlay-open {
 }
 
 .route-transition main > * {
-  opacity: 0;
-  transform: translateY(22px);
-  animation: section-fade-up 0.65s cubic-bezier(0.2, 0.65, 0.2, 1) forwards;
+  opacity: 1;
+  animation: section-fade-up 0.55s cubic-bezier(0.2, 0.65, 0.2, 1) both;
 }
 
 .route-transition main > *:nth-child(1) {
@@ -403,8 +402,8 @@ body.ui-overlay-open {
 
 @keyframes section-fade-up {
   from {
-    opacity: 0;
-    transform: translateY(22px);
+    opacity: 1;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;

@@ -14,9 +14,11 @@ import InquiryModal from "../components/equipment/InquiryModal";
 import { SchemaScript } from "../components/SchemaScript";
 import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
 import {
+  generateBreadcrumbSchema,
   generateItemListSchema,
   generateWebPageSchema,
 } from "@/lib/schema";
+import { toAbsoluteUrl } from "@/lib/seo-metadata";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -82,7 +84,7 @@ const partners = [
   },
 ];
 
-const certifications = ["ISO 13485", "CE Mark", "FDA Cleared", "IEC 60601"];
+const certifications = ["Manufacturer Specs", "Site Readiness", "Installation Support", "Operator Training"];
 
 const trainingItems = [
   "Direct Clinical Mentorship",
@@ -91,10 +93,10 @@ const trainingItems = [
 ];
 
 const metrics = [
-  { label: "Clinical Accuracy", val: "99.8%" },
-  { label: "Practice Growth", val: "3.5×" },
-  { label: "Patient Retention", val: "92%" },
-  { label: "System Uptime", val: "99.9%" },
+  { label: "Catalog Systems", val: "25" },
+  { label: "Partner Brands", val: "14" },
+  { label: "HBOT Pressure", val: "2.4 ATA" },
+  { label: "Technical Support", val: "On-Site" },
 ];
 
 const equipmentCategories = [
@@ -133,11 +135,11 @@ export default function MedicalEquipmentPage() {
       gsap.utils.toArray<HTMLElement>(".bmw-fade").forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 32 },
+          { opacity: 1, y: 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.85,
+            duration: 0.75,
             ease: "power3.out",
             scrollTrigger: {
               trigger: el,
@@ -154,6 +156,10 @@ export default function MedicalEquipmentPage() {
   const pageUrl = `${BUSINESS_URL}/medical-equipment`;
   const pageDescription =
     "Explore Medikold medical equipment partners, diagnostic devices, aesthetic platforms, regenerative therapy systems, and clinical technology support.";
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Medical Equipment", url: pageUrl },
+  ]);
   const collectionPageSchema = generateWebPageSchema({
     name: "Medical Equipment",
     url: pageUrl,
@@ -168,18 +174,18 @@ export default function MedicalEquipmentPage() {
     "Medikold Medical Equipment Partners",
     partners.map((partner) => ({
       name: `${partner.name} - ${partner.flagship}`,
-      url: pageUrl,
+      url: `${BUSINESS_URL}/equipment/${partner.id}`,
       description: partner.description,
-      image: partner.image,
+      image: toAbsoluteUrl(partner.image),
     }))
   );
 
   return (
     <PageShell headerVariant="transparent">
-      <>
+      <main>
         <SchemaScript
           id="medical-equipment-schema"
-          schema={[collectionPageSchema, equipmentItemListSchema]}
+          schema={[breadcrumbSchema, collectionPageSchema, equipmentItemListSchema]}
         />
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
@@ -437,7 +443,7 @@ export default function MedicalEquipmentPage() {
             </div>
 
             {/* Detail panel */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activePartner}
                 initial={{ opacity: 0, x: 24 }}
@@ -552,8 +558,8 @@ export default function MedicalEquipmentPage() {
                 &amp; Workshops.
               </h2>
               <p className="text-[15px] leading-[1.75] text-[#bbbbbb] font-light max-w-[380px] mb-12">
-                Elite technology demands elite training. Medikold delivers comprehensive
-                on-site certification and regional workshops led by international clinical professors.
+                Advanced clinical technology requires structured onboarding. Medikold coordinates
+                on-site operator training, workflow guidance, and technical refreshers with manufacturer product specialists.
               </p>
               <div className="border-t border-white/10 mb-12">
                 {trainingItems.map((item, i) => (
@@ -651,18 +657,17 @@ export default function MedicalEquipmentPage() {
             {/* Text */}
             <div className="flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/[0.08] px-[clamp(28px,6vw,88px)] py-[clamp(48px,8vw,112px)]">
               <div className="text-[11px] font-normal tracking-[0.14em] uppercase text-[#bbbbbb] mb-6">
-                GLOBAL VALIDATION
+                TECHNICAL DOCUMENTATION
               </div>
               <h2 className="font-light leading-[1.15] uppercase tracking-[0.01em] text-[clamp(24px,3.5vw,52px)] text-white mb-7">
-                Certified to the<br />
-                <span className="text-[#1c69d4]">Highest</span><br />
-                Standards.
+                Documented to<br />
+                <span className="text-[#1c69d4]">Manufacturer</span><br />
+                Specifications.
               </h2>
               <p className="text-[15px] leading-[1.75] text-[#bbbbbb] font-light max-w-[400px]">
-                Medikold products adhere to the most stringent international standards —
-                FDA Clearance, CE Certification, and ISO 13485 Clinical Quality Management.
-                Every device we deploy has been validated across the world's most demanding
-                regulatory environments.
+                Each platform in Medikold&apos;s catalog is supplied with its manufacturer-issued
+                technical documentation, model-specific regulatory classifications, and site-preparation
+                guidelines. Contact our team to review applicable certifications for each individual model.
               </p>
             </div>
 
@@ -680,9 +685,9 @@ export default function MedicalEquipmentPage() {
               </div>
               <div className="border-t border-white/[0.08] pt-8">
                 {[
-                  { label: "Countries Certified", value: "47+" },
-                  { label: "Regulatory Bodies", value: "12" },
-                  { label: "Audit Cycles Passed", value: "100%" },
+                  { label: "Model Documentation", value: "Per System" },
+                  { label: "Site Assessment", value: "Included" },
+                  { label: "Operator Handover", value: "Guided" },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -743,8 +748,8 @@ export default function MedicalEquipmentPage() {
                 </Link>
               </motion.div>
               <div className="mt-16 text-[11px] font-normal tracking-[0.14em] uppercase text-white/25 leading-[2]">
-                GLOBAL HEADQUARTERS<br />
-                6426 ZURICH, SWITZERLAND
+                MEDIKOLD HEADQUARTERS<br />
+                Pratap Nagar, Jodhpur, Rajasthan 342003
               </div>
             </div>
           </section>
@@ -756,7 +761,7 @@ export default function MedicalEquipmentPage() {
             equipmentName={partners[activePartner].flagship}
           />
         </div>
-      </>
+      </main>
     </PageShell>
   );
 }

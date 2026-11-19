@@ -19,30 +19,22 @@ import {
   generateOfferCatalogSchema,
   generateWebPageSchema,
 } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "Home Healthcare Services in Jodhpur",
-  description:
-    "Book home healthcare services in Jodhpur with Medikold including home nursing, doctor at home, online pharmacy, medicine delivery, lab tests, X-ray, ECG, and patient-care support.",
+const HOME_DESCRIPTION =
+  "Book home healthcare services in Jodhpur with Medikold including home nursing, doctor at home, online pharmacy, medicine delivery, lab tests, X-ray, ECG, and medical equipment support.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Medikold | Home Healthcare Services & Medical Equipment in Jodhpur",
+  absoluteTitle: true,
+  description: HOME_DESCRIPTION,
+  canonicalPath: "/",
   keywords:
-    "home healthcare services in Jodhpur, home nursing services Jodhpur, doctor at home Jodhpur, online pharmacy Jodhpur, medicine delivery Jodhpur, lab tests at home Jodhpur, x ray at home in jodhpur",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Home Healthcare Services in Jodhpur",
-    description:
-      "Book home nursing, doctor visits, ECG, X-ray, pharmacy delivery, diagnostics, and patient-care services at home with Medikold.",
-    url: "/",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Home Healthcare Services in Jodhpur",
-    description:
-      "Book home nursing, doctor visits, ECG, X-ray, pharmacy delivery, diagnostics, and patient-care services at home with Medikold.",
-  },
-};
+    "Medikold, home healthcare services in Jodhpur, home nursing services Jodhpur, doctor at home Jodhpur, online pharmacy Jodhpur, medicine delivery Jodhpur, lab tests at home Jodhpur, x ray at home in jodhpur, medical equipment Jodhpur",
+  ogTitle: "Medikold | Home Healthcare Services & Medical Equipment in Jodhpur",
+  ogDescription:
+    "Book home nursing, doctor visits, ECG, X-ray, pharmacy delivery, diagnostics, and medical equipment support at home with Medikold.",
+});
 
 export default function Home() {
   const homepageServiceItems = JODHPUR_KEYWORD_PAGES.slice(0, 12).map((page) => ({
@@ -51,15 +43,16 @@ export default function Home() {
     description: page.metaDescription,
   }));
   const homepageSchema = generateWebPageSchema({
-    name: "Home Healthcare Services in Jodhpur",
+    name: "Medikold | Home Healthcare Services & Medical Equipment in Jodhpur",
     url: BUSINESS_URL,
-    description: metadata.description as string,
+    description: HOME_DESCRIPTION,
     pageType: "MedicalWebPage",
     isPartOf: {
       name: BUSINESS_NAME,
       url: BUSINESS_URL,
     },
     about: {
+      "@id": `${BUSINESS_URL}/#medicalbusiness`,
       "@type": "MedicalBusiness",
       name: BUSINESS_NAME,
       url: BUSINESS_URL,

@@ -13,14 +13,22 @@ interface BreadcrumbProps {
     items: BreadcrumbItem[];
     bgImage?: string;
     className?: string;
+    headingTag?: "h1" | "p";
 }
 
-export default function Breadcrumb({ title, items, bgImage, className = "" }: BreadcrumbProps) {
+export default function Breadcrumb({
+    title,
+    items,
+    bgImage,
+    className = "",
+    headingTag = "h1",
+}: BreadcrumbProps) {
     const defaultBg = "/assets/imgs/bg/breadcrumb-bg.jpg";
     const src = bgImage || defaultBg;
     const bgStatus = useBgImageLoader(src);
     const bgClass =
         bgStatus === "loaded" ? "breadcrumb-bg-loaded" : bgStatus === "error" ? "" : "hero-bg-loading";
+    const HeadingTag = headingTag;
 
     return (
         <div className="relative z-10 bg-theme-primary py-64 overflow-hidden">
@@ -31,7 +39,7 @@ export default function Breadcrumb({ title, items, bgImage, className = "" }: Br
             <div className={`container mx-auto px-4 max-w-7xl ${className}`}>
                 <div className="flex justify-center">
                     <div className="w-full text-center">
-                                <h1 className="text-white text-5xl font-bold mb-4">{title}</h1>
+                        <HeadingTag className="text-white text-5xl font-bold mb-4">{title}</HeadingTag>
                         <div>
                             <nav>
                                 <ul className="flex items-center justify-center gap-2 flex-wrap">

@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import PageShell from "../../components/PageShell";
 import Breadcrumb from "../../components/Breadcrumb";
 import Newsletter from "../../components/Newsletter";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type ProjectSlugPageProps = {
-    params: {
+    params: Promise<{
         slug: string;
-    };
+    }>;
 };
 
 const PROJECT_ENTRIES = [
@@ -37,37 +38,27 @@ function formatSlug(slug: string) {
         .join(" ");
 }
 
-export function generateMetadata({ params }: ProjectSlugPageProps): Metadata {
-    const matchedProject = PROJECT_BY_SLUG.get(params.slug);
-    const projectName = matchedProject?.name ?? formatSlug(params.slug);
+export async function generateMetadata({ params }: ProjectSlugPageProps): Promise<Metadata> {
+    const { slug } = await params;
+    const matchedProject = PROJECT_BY_SLUG.get(slug);
+    const projectName = matchedProject?.name ?? formatSlug(slug);
     const description = `Explore ${projectName} and how Medikold delivers practical healthcare impact for families in Jodhpur.`;
 
-    return {
+    return buildPageMetadata({
         title: projectName,
         description,
+        canonicalPath: `/project/${slug}`,
+        ogType: "article",
         robots: {
             index: false,
             follow: true,
         },
-        alternates: {
-            canonical: `/project/${params.slug}`,
-        },
-        openGraph: {
-            title: projectName,
-            description,
-            url: `/project/${params.slug}`,
-            type: "article",
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: projectName,
-            description,
-        },
-    };
+    });
 }
 
-export default function ProjectSlugPage({ params }: ProjectSlugPageProps) {
-    const matchedProject = PROJECT_BY_SLUG.get(params.slug);
+export default async function ProjectSlugPage({ params }: ProjectSlugPageProps) {
+    const { slug } = await params;
+    const matchedProject = PROJECT_BY_SLUG.get(slug);
 
     if (!matchedProject) {
         notFound();

@@ -39,7 +39,7 @@ export interface OpeningHoursSpecification {
 }
 
 export interface MedicalService {
-  "@type": "MedicalBusiness" | "Thing";
+  "@type": "Service" | "MedicalBusiness" | "Thing";
   name: string;
   description?: string;
   url?: string;
@@ -75,24 +75,27 @@ export interface OrganizationSchemaParams {
 export function generateOrganizationSchema(
   params: OrganizationSchemaParams
 ): LDJsonSchema {
+  const baseUrl = params.url.replace(/\/$/, "");
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${baseUrl}/#organization`,
     name: params.name,
     url: params.url,
     logo: {
       "@type": "ImageObject",
       url: params.logo,
-      width: 200,
-      height: 200,
+      width: 225,
+      height: 225,
     },
     image: {
       "@type": "ImageObject",
       url: params.image,
-      width: 1200,
-      height: 628,
+      width: 225,
+      height: 225,
     },
     description: params.description,
+    address: params.address,
     sameAs: params.sameAs,
     telephone: params.telephone,
     email: params.email,
@@ -128,22 +131,24 @@ export interface MedicalBusinessSchemaParams {
 export function generateMedicalBusinessSchema(
   params: MedicalBusinessSchemaParams
 ): LDJsonSchema {
+  const baseUrl = params.url.replace(/\/$/, "");
   const schema: LDJsonSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalBusiness",
+    "@id": `${baseUrl}/#medicalbusiness`,
     name: params.name,
     url: params.url,
     logo: {
       "@type": "ImageObject",
       url: params.logo,
-      width: 200,
-      height: 200,
+      width: 225,
+      height: 225,
     },
     image: {
       "@type": "ImageObject",
       url: params.image,
-      width: 1200,
-      height: 628,
+      width: 225,
+      height: 225,
     },
     description: params.description,
     address: params.address,
@@ -153,7 +158,19 @@ export function generateMedicalBusinessSchema(
     contactPoint: params.contactPoints,
     openingHoursSpecification: params.openingHours,
     areaServed: params.areaServed,
-    availableService: params.services,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${params.name} Home Healthcare Services`,
+      itemListElement: params.services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.name,
+          ...(service.description ? { description: service.description } : {}),
+          ...(service.url ? { url: service.url } : {}),
+        },
+      })),
+    },
   };
 
   if (params.priceRange) {
@@ -249,11 +266,16 @@ export interface WebSiteSchemaParams {
 }
 
 export function generateWebSiteSchema(params: WebSiteSchemaParams): LDJsonSchema {
+  const baseUrl = params.url.replace(/\/$/, "");
   const schema: LDJsonSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${baseUrl}/#website`,
     name: params.name,
     url: params.url,
+    publisher: {
+      "@id": `${baseUrl}/#organization`,
+    },
   };
 
   if (params.searchUrl) {

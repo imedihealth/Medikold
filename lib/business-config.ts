@@ -21,7 +21,7 @@ export const BUSINESS_LOGO = "https://medikold.com/medikold-2.png";
 export const BUSINESS_IMAGE =
   "https://medikold.com/medikold-2.png";
 export const BUSINESS_EMAIL = ["contact@medikold.com", "support@medikold.com"];
-export const BUSINESS_PHONE = ["+91-9116146665", "+91-9116146665"];
+export const BUSINESS_PHONE = ["+91-9116146665"];
 export const BUSINESS_DESCRIPTION =
   "Medikold provides home healthcare and medical services in Jodhpur, Rajasthan, including 24/7 home nursing care by arrangement, doctor home visits, wound care, and injections.";
 
@@ -75,49 +75,64 @@ export const BUSINESS_OPENING_HOURS: OpeningHoursSpecification[] = [
 
 export const BUSINESS_SERVICES: MedicalService[] = [
   {
-    "@type": "MedicalBusiness",
-    name: "Nursing Home Care",
-    description: "Professional nursing care for patients at home",
+    "@type": "Service",
+    name: "Home Nursing Services",
+    description: "Qualified home nursing care in Jodhpur, including 24/7 nursing by arrangement",
+    url: "https://medikold.com/jodhpur/home-nursing-services",
   },
   {
-    "@type": "MedicalBusiness",
-    name: "Doctor Home Visit",
-    description: "Expert doctors visiting your home for consultation",
+    "@type": "Service",
+    name: "Doctor at Home",
+    description: "Doctor home visit consultations and follow-up care in Jodhpur",
+    url: "https://medikold.com/jodhpur/doctor-at-home",
   },
   {
-    "@type": "MedicalBusiness",
-    name: "Wound Care",
-    description: "Professional wound care and management services",
+    "@type": "Service",
+    name: "Online Pharmacy & Medicine Delivery",
+    description: "Prescription and OTC medicine delivery across Jodhpur",
+    url: "https://medikold.com/jodhpur/online-pharmacy",
   },
   {
-    "@type": "MedicalBusiness",
-    name: "Injections & IV",
-    description: "Medical injection and IV therapy services",
+    "@type": "Service",
+    name: "Wound Dressing at Home",
+    description: "Post-surgical, burn, diabetic, and bedsore wound dressing at home in Jodhpur",
+    url: "https://medikold.com/jodhpur/wound-care-jodhpur",
   },
   {
-    "@type": "MedicalBusiness",
+    "@type": "Service",
+    name: "Injection at Home",
+    description: "Prescribed injection and IV nursing support at home in Jodhpur",
+    url: "https://medikold.com/jodhpur/injections-at-home",
+  },
+  {
+    "@type": "Service",
     name: "ECG at Home",
-    description: "Electrocardiogram testing performed at your location",
+    description: "Portable electrocardiogram testing performed at home in Jodhpur",
+    url: "https://medikold.com/jodhpur/ecg-at-home",
   },
   {
-    "@type": "MedicalBusiness",
+    "@type": "Service",
     name: "X-ray at Home",
     description: "Portable X-ray coordination for patients at home in Jodhpur",
+    url: "https://medikold.com/jodhpur/x-ray-at-home-jodhpur",
   },
   {
-    "@type": "MedicalBusiness",
-    name: "Post-Operative Care",
-    description: "Comprehensive care after surgical procedures",
+    "@type": "Service",
+    name: "Lab Tests at Home",
+    description: "Doorstep blood sample collection and diagnostic testing in Jodhpur",
+    url: "https://medikold.com/jodhpur/lab-tests-jodhpur",
   },
   {
-    "@type": "MedicalBusiness",
-    name: "Chronic Disease Management",
-    description: "Ongoing care management for chronic health conditions",
+    "@type": "Service",
+    name: "Physiotherapy at Home",
+    description: "Therapeutic rehabilitation and home physiotherapy in Jodhpur",
+    url: "https://medikold.com/jodhpur/physiotherapy-jodhpur",
   },
   {
-    "@type": "MedicalBusiness",
-    name: "Physiotherapy",
-    description: "Therapeutic rehabilitation and physical therapy",
+    "@type": "Service",
+    name: "Senior Citizen Care",
+    description: "Home care assistance, vitals monitoring, and nursing support for seniors in Jodhpur",
+    url: "https://medikold.com/jodhpur/senior-care-jodhpur",
   },
 ];
 

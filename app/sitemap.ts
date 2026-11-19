@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BUSINESS_URL } from "@/lib/business-config";
 import { DOCTOR_PROFILES } from "@/lib/doctors";
-import { SERVICE_PAGES } from "@/lib/services";
 import { JODHPUR_KEYWORD_PAGES } from "@/lib/jodhpur-keywords";
 import { ROOT_CARE_PAGES } from "@/lib/root-care-pages";
+import { equipmentMockData } from "./data/equipment";
 import {
   BLOG_POSTS_PER_PAGE,
   fetchAllBlogSlugs,
@@ -19,15 +19,16 @@ const STATIC_ROUTES: Array<{
 }> = [
   { path: "/", changeFrequency: "daily", priority: 1 },
   { path: "/about", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/appointment", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/appointment", changeFrequency: "weekly", priority: 0.85 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", changeFrequency: "weekly", priority: 0.8 },
   { path: "/doctor", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/equipment", changeFrequency: "weekly", priority: 0.85 },
   { path: "/faq", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/homecare", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/homecare", changeFrequency: "weekly", priority: 0.85 },
   { path: "/jodhpur", changeFrequency: "weekly", priority: 0.95 },
   { path: "/medical-equipment", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/pharmacy", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/pharmacy", changeFrequency: "weekly", priority: 0.85 },
   { path: "/service", changeFrequency: "weekly", priority: 0.9 },
 ];
 
@@ -67,10 +68,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const serviceEntries: MetadataRoute.Sitemap = SERVICE_PAGES.map((service) => ({
-    url: `${BASE_URL}/service/${service.slug}`,
-    changeFrequency: "weekly",
-    priority: 0.8,
+  const equipmentEntries: MetadataRoute.Sitemap = equipmentMockData.map((eq) => ({
+    url: `${BASE_URL}/equipment/${eq.id}`,
+    changeFrequency: "monthly",
+    priority: 0.75,
   }));
 
   const rootCareEntries: MetadataRoute.Sitemap = ROOT_CARE_PAGES.map((page) => ({
@@ -88,10 +89,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticEntries,
     ...doctorEntries,
+    ...equipmentEntries,
     ...blogEntries,
     ...blogPaginationEntries,
     ...rootCareEntries,
     ...jodhpurKeywordEntries,
-    ...serviceEntries,
   ];
 }

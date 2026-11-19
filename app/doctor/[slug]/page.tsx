@@ -14,6 +14,7 @@ import {
   generateBreadcrumbSchema,
 } from "@/lib/schema";
 import type { BreadcrumbItem, LDJsonSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type DoctorSlugPageProps = {
   params: Promise<{ slug: string }>;
@@ -42,33 +43,19 @@ export async function generateMetadata({ params }: DoctorSlugPageProps): Promise
   }
 
   const canonicalUrl = buildDoctorCanonicalUrl(doctor.slug);
-  const title = `${doctor.name} | Doctor Profile`;
 
-  return {
-    title,
+  return buildPageMetadata({
+    title: `${doctor.name} | Doctor Profile`,
     description: doctor.description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description: doctor.description,
-      url: canonicalUrl,
-      type: "profile",
-      images: [
-        {
-          url: `${BUSINESS_URL}${doctor.image}`,
-          alt: doctor.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: doctor.description,
-      images: [`${BUSINESS_URL}${doctor.image}`],
-    },
-  };
+    canonicalPath: canonicalUrl,
+    ogType: "profile",
+    images: [
+      {
+        url: `${BUSINESS_URL}${doctor.image}`,
+        alt: doctor.name,
+      },
+    ],
+  });
 }
 
 export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
@@ -89,31 +76,50 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
 
   const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbItems);
 
-  const physicianSchema: LDJsonSchema = {
+  const doctorPersonSchema: LDJsonSchema = {
     "@context": "https://schema.org",
-    "@type": "Physician",
+    "@type": "Person",
+    "@id": `${canonicalUrl}#person`,
     name: doctor.name,
+    jobTitle: doctor.role,
+    description: doctor.description,
+    url: canonicalUrl,
+    image: `${BUSINESS_URL}${doctor.image}`,
+    knowsAbout: doctor.expertise,
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Medical Qualifications",
+        name: doctor.credentials,
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Medical Registration",
+        name: `${doctor.registrationCouncil} Reg. No. ${doctor.registrationNumber} (${doctor.registrationYear}, ${doctor.registrationStatus})`,
+        recognizedBy: {
+          "@type": "Organization",
+          name: doctor.registrationCouncil,
+        },
+      },
+    ],
     identifier: {
       "@type": "PropertyValue",
       propertyID: "Medical Council of India registration number",
       value: doctor.registrationNumber,
       description: `${doctor.registrationCouncil}, registered in ${doctor.registrationYear}; status: ${doctor.registrationStatus}`,
     },
-    url: canonicalUrl,
-    image: `${BUSINESS_URL}${doctor.image}`,
-    description: doctor.description,
-    medicalSpecialty: "Internal Medicine",
   };
 
   return (
     <PageShell>
       <main>
         <SchemaScript
-          schema={[breadcrumbSchema, physicianSchema]}
+          schema={[breadcrumbSchema, doctorPersonSchema]}
           id="doctor-profile-schema"
         />
 
         <Breadcrumb
+          headingTag="p"
           title={doctor.name}
           items={[
             { label: "Home", href: "/" },

@@ -210,7 +210,7 @@ export default function WhyChooseSection() {
             {/* Left Sidebar */}
             <div className="wc-sticky">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
@@ -225,7 +225,7 @@ export default function WhyChooseSection() {
                   Healthcare shouldn't be a waiting game. We've redesigned the medical experience around your living room.
                 </p>
 
-                <Link href="/about" className="group relative inline-flex items-center gap-3 bg-[#1a1a1e] text-white px-8 py-4 rounded-full text-sm font-semibold overflow-hidden transition-all hover:bg-[#2d35c9] mb-12 lg:mb-20">
+                <Link href="/appointment" className="group relative inline-flex items-center gap-3 bg-[#1a1a1e] text-white px-8 py-4 rounded-full text-sm font-semibold overflow-hidden transition-all hover:bg-[#2d35c9] mb-12 lg:mb-20">
                   <span className="relative z-10">Start Your Care</span>
                   <svg className="relative z-10 group-hover:translate-x-1 transition-transform" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M5 12h14M12 5l7 7-7 7" />
@@ -251,7 +251,7 @@ export default function WhyChooseSection() {
                 <motion.div
                   key={i}
                   className="wc-card-item"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.7, delay: i * 0.1 }}
@@ -267,7 +267,7 @@ export default function WhyChooseSection() {
                     <p className="wc-card-desc">{item.desc}</p>
                     
                     <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
-                      <Link href="/about" className="text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#2d35c9] transition-colors">
+                      <Link href="/appointment" className="text-[11px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#2d35c9] transition-colors">
                         View Details
                       </Link>
                       <motion.div

@@ -41,13 +41,13 @@ export function SchemaScript({ schema, id }: SchemaScriptProps): ReactElement {
     return <></>;
   }
 
-  // If multiple schemas, wrap in array with @graph
+  // If multiple schemas, wrap in @graph and strip inner @context
   const jsonLd: Record<string, unknown> =
     validSchemas.length === 1
       ? (validSchemas[0] as Record<string, unknown>)
       : {
           "@context": "https://schema.org",
-          "@graph": validSchemas,
+          "@graph": validSchemas.map(({ "@context": _context, ...rest }) => rest),
         };
 
   const jsonString = serializeSchema(jsonLd as LDJsonSchema);

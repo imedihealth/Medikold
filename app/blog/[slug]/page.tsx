@@ -21,6 +21,7 @@ import {
     formatDisplayDate,
     processBlogHtml,
 } from "@/lib/blog-seo";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 export const revalidate = 60;
 
@@ -54,40 +55,21 @@ export async function generateMetadata({ params }: BlogSlugPageProps): Promise<M
     const canonicalPath = buildBlogPostPath(slug);
     const canonicalUrl = buildCanonicalUrl(canonicalPath);
     const keywords = Array.isArray(post.keywords)
-        ? post.keywords.join(", ")
+        ? post.keywords
         : typeof post.keywords === "string"
             ? post.keywords
             : undefined;
     const imageUrl = post.coverImage || post.image || post.featuredImage;
 
-    return {
+    return buildPageMetadata({
         title: articleTitle,
         description,
+        canonicalPath: canonicalUrl,
         keywords,
-        alternates: {
-            canonical: canonicalUrl,
-        },
-        openGraph: {
-            title: articleTitle,
-            description,
-            url: canonicalUrl,
-            type: "article",
-            images: imageUrl
-                ? [
-                    {
-                        url: imageUrl,
-                        alt: articleTitle,
-                    },
-                ]
-                : undefined,
-        },
-        twitter: {
-            card: "summary_large_image",
-            title: articleTitle,
-            description,
-            images: imageUrl ? [imageUrl] : undefined,
-        },
-    };
+        ogType: "article",
+        ogTitle: articleTitle,
+        images: imageUrl ? [{ url: imageUrl, alt: articleTitle }] : undefined,
+    });
 }
 
 export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
@@ -133,6 +115,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
     const relatedPosts = relatedPostsResponse.data.filter((entry) => entry.slug !== post.slug).slice(0, 3);
 
     const featureImage = post.coverImage || post.image || post.featuredImage;
+    const isDrAshish = /ashish\s+kalla/i.test(post.author || "");
 
     return (
         <PageShell>
@@ -143,6 +126,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                 />
 
                 <Breadcrumb
+                    headingTag="p"
                     title={articleTitle}
                     items={[
                         { label: "Home", href: "/" },
@@ -163,13 +147,23 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                                         </div>
                                     )}
                                     <div className={`blog-details-content ${styles.postDetailContent}`}>
-                                        <div className="blog-meta d-flex align-items-center gap-3 mb-20">
+                                        <div className="blog-meta d-flex align-items-center flex-wrap gap-3 mb-20">
                                             <span><i className="fa-regular fa-calendar"></i> {formatDisplayDate(post.createdAt) || "Latest"}</span>
-                                            <span><i className="fa-regular fa-user"></i> {post.author || "Medikold Editorial Team"}</span>
+                                            <span>
+                                                <i className="fa-regular fa-user"></i>{" "}
+                                                {isDrAshish ? (
+                                                    <>
+                                                        <Link href="/doctor/dr-ashish-kalla">Dr. Ashish Kalla</Link>{" "}
+                                                        (MBBS, DNB (General Medicine), FCCM · MCI Reg. No. 08/33770, 2008, Active)
+                                                    </>
+                                                ) : (
+                                                    post.author || "Medikold Editorial Team"
+                                                )}
+                                            </span>
                                             <span><i className="fa-regular fa-tag"></i> {post.category || "Health"}</span>
                                             <span><i className="fa-regular fa-clock"></i> {readingTime} min read</span>
                                         </div>
-                                        <h2>{articleTitle}</h2>
+                                        <h1>{articleTitle}</h1>
                                         {post.excerpt && <p className="mt-20">{post.excerpt}</p>}
                                         <div dangerouslySetInnerHTML={{ __html: safeHtml }} />
                                     </div>

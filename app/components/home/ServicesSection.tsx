@@ -614,14 +614,14 @@ export default function ServicesSection() {
         }
       `}</style>
 
-      <section className="sv-root">
+      <section id="services" className="sv-root">
         <div className="sv-inner">
           <div className="sv-rule" />
 
           {/* Header */}
           <motion.div
             className="sv-header"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -682,10 +682,10 @@ export default function ServicesSection() {
                 <motion.div
                   key={s.href}
                   className="sv-card"
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.55, delay: Math.min(i * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
                 >
                   <CardInner s={s} />
                 </motion.div>
@@ -706,7 +706,7 @@ export default function ServicesSection() {
           {/* Footer */}
           <motion.div
             className="sv-footer"
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}

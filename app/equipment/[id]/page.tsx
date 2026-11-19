@@ -8,8 +8,9 @@ import Image from "next/image";
 import { ChevronLeft, ArrowUpRight } from "lucide-react";
 import EquipmentCarousel from "../../components/equipment/EquipmentCarousel";
 import { SchemaScript } from "../../components/SchemaScript";
-import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
+import { BUSINESS_URL } from "@/lib/business-config";
 import { generateBreadcrumbSchema, type LDJsonSchema } from "@/lib/schema";
+import { buildPageMetadata, toAbsoluteUrl } from "@/lib/seo-metadata";
 
 interface EquipmentDetailPageProps {
   params: Promise<{
@@ -38,26 +39,12 @@ export async function generateMetadata({ params }: EquipmentDetailPageProps): Pr
   const description = equipment.description;
   const canonicalUrl = `${BUSINESS_URL}/equipment/${equipment.id}`;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: {
-      canonical: `/equipment/${equipment.id}`,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      type: "website",
-      images: [{ url: equipment.image, alt: equipment.name }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [equipment.image],
-    },
-  };
+    canonicalPath: canonicalUrl,
+    images: [{ url: equipment.image, alt: equipment.name }],
+  });
 }
 
 export default async function EquipmentDetailPage({
@@ -76,15 +63,22 @@ export default async function EquipmentDetailPage({
     { label: "Equipment", url: `${BUSINESS_URL}/equipment` },
     { label: equipment.name, url: canonicalUrl },
   ]);
+  const resolvedImages = (
+    equipment.images?.length ? equipment.images : [equipment.image]
+  ).map(toAbsoluteUrl);
   const productSchema: LDJsonSchema = {
     "@context": "https://schema.org",
-    "@type": "MedicalDevice",
+    "@type": "Product",
     name: equipment.name,
     description: equipment.fullDescription || equipment.description,
     url: canonicalUrl,
-    image: equipment.images?.length ? equipment.images : [equipment.image],
+    image: resolvedImages,
     manufacturer: {
       "@type": "Organization",
+      name: equipment.partner,
+    },
+    brand: {
+      "@type": "Brand",
       name: equipment.partner,
     },
     ...(equipment.specifications?.length
@@ -96,15 +90,6 @@ export default async function EquipmentDetailPage({
           })),
         }
       : {}),
-    brand: {
-      "@type": "Brand",
-      name: equipment.partner,
-    },
-    seller: {
-      "@type": "Organization",
-      name: BUSINESS_NAME,
-      url: BUSINESS_URL,
-    },
   };
 
   return (

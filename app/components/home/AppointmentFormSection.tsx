@@ -272,7 +272,7 @@ export default function AppointmentFormSection() {
                 <motion.div
                   key={i}
                   className="mka2-thumb"
-                  initial={{ opacity: 0, scale: 0.85 }}
+                  initial={false}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
@@ -287,7 +287,7 @@ export default function AppointmentFormSection() {
           <div className="mka2-form-col">
             <motion.div
               className="mka2-form-wrap"
-              initial={{ opacity: 0, x: 24 }}
+              initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -312,7 +312,7 @@ export default function AppointmentFormSection() {
                       Request received
                     </h3>
                     <p style={{ fontSize: "14px", color: "#6B6B7B", margin: "0 0 20px" }}>
-                      We'll confirm your Know More shortly. Our team will contact you about your request.
+                      We'll confirm your enquiry shortly. Our team will contact you about your request.
                     </p>
                     <button
                       className="mka2-submit"
@@ -377,7 +377,7 @@ export default function AppointmentFormSection() {
                           <option>Stroke/ Paralysis care</option>
                           <option>Cardiac care</option>
                           <option>Cancer/ oncology care</option>
-                          <option>Rules tube feeding care</option>
+                          <option>Ryles tube feeding care</option>
                           <option>Eye care</option>
                           <option>Burn care</option>
                           <option>Post transplant care</option>
@@ -398,7 +398,7 @@ export default function AppointmentFormSection() {
                       </div>
                       <div className="mka2-full">
                         <button className="mka2-submit" type="submit" disabled={isSubmitting}>
-                          {isSubmitting ? "Sending…" : "Know More →"}
+                          {isSubmitting ? "Sending…" : "Send Enquiry →"}
                         </button>
                       </div>
                     </div>

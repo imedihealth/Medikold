@@ -5,35 +5,34 @@ import Hero from "../components/equipment/Hero";
 import PartnerSection, { Equipment } from "../components/equipment/PartnerSection";
 import { SchemaScript } from "../components/SchemaScript";
 import { BUSINESS_NAME, BUSINESS_URL } from "@/lib/business-config";
-import { generateItemListSchema, generateWebPageSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateItemListSchema,
+  generateWebPageSchema,
+} from "@/lib/schema";
+import { buildPageMetadata, toAbsoluteUrl } from "@/lib/seo-metadata";
 
 import { equipmentMockData } from "../data/equipment";
 
 const PAGE_URL = `${BUSINESS_URL}/equipment`;
 const PAGE_DESCRIPTION =
-  "Browse Medikold's exclusive medical equipment showcase — hyperbaric oxygen chambers, aesthetic platforms, body composition analyzers, and regenerative therapy systems from globally certified partners.";
+  "Browse Medikold's medical equipment showcase — hyperbaric oxygen chambers, aesthetic platforms, body composition analyzers, and rehabilitation systems from global partners.";
 
-export const metadata: Metadata = {
-  title: "Medical Equipment Showcase | Exclusive Partner Technologies",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Medical Equipment Showcase | Partner Technologies",
   description: PAGE_DESCRIPTION,
-  alternates: {
-    canonical: "/equipment",
-  },
-  openGraph: {
-    title: "Medical Equipment Showcase | Medikold",
-    description: PAGE_DESCRIPTION,
-    url: "/equipment",
-    type: "website",
-    images: equipmentMockData[0] ? [{ url: equipmentMockData[0].image, alt: equipmentMockData[0].name }] : undefined,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Medical Equipment Showcase | Medikold",
-    description: PAGE_DESCRIPTION,
-  },
-};
+  canonicalPath: "/equipment",
+  ogTitle: "Medical Equipment Showcase | Medikold",
+  images: equipmentMockData[0]
+    ? [{ url: equipmentMockData[0].image, alt: equipmentMockData[0].name }]
+    : undefined,
+});
 
 export default function EquipmentShowcasePage() {
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Equipment Showcase", url: PAGE_URL },
+  ]);
   const collectionSchema = generateWebPageSchema({
     name: "Medical Equipment Showcase",
     url: PAGE_URL,
@@ -47,14 +46,17 @@ export default function EquipmentShowcasePage() {
       name: `${eq.partner} - ${eq.name}`,
       url: `${PAGE_URL}/${eq.id}`,
       description: eq.description,
-      image: eq.image,
+      image: toAbsoluteUrl(eq.image),
     }))
   );
 
   return (
     <PageShell headerVariant="transparent">
       <main className="font-sans antialiased overflow-hidden bg-[#141414]">
-        <SchemaScript id="equipment-list-schema" schema={[collectionSchema, itemListSchema]} />
+        <SchemaScript
+          id="equipment-list-schema"
+          schema={[breadcrumbSchema, collectionSchema, itemListSchema]}
+        />
         <style dangerouslySetInnerHTML={{
           __html: `
           @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');

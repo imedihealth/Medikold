@@ -324,7 +324,7 @@ export const JODHPUR_KEYWORD_PAGES: JodhpurKeywordPage[] = [
           "Reports are usually shared digitally after processing, depending on the test type and partner lab turnaround time.",
       },
     ],
-    relatedSlugs: ["blood-test-jodhpur", "doctor-at-home", "full-body-checkup-at-home-jodhpur"],
+    relatedSlugs: ["blood-test-jodhpur", "doctor-at-home", "ecg-at-home"],
   },
   {
     slug: "blood-test-jodhpur",

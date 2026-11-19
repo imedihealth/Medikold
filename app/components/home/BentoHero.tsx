@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const fadeUp = (delay = 0) => ({
-  initial: { y: 20, opacity: 0 },
+  initial: false as const,
   animate: { y: 0, opacity: 1 },
   transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
 });
@@ -14,7 +14,7 @@ export default function MedikoldHero() {
   const services = [
     { 
       title: "Pharmacy", 
-      desc: "Genuine medicines delivered in 60 mins.", 
+      desc: "Prescription and OTC medicine delivery in Jodhpur.", 
       icon: "💊", 
       img: "/Gemini_Generated_Image_5m3ys5m3ys5m3ys5.png",
     },
@@ -27,7 +27,7 @@ export default function MedikoldHero() {
     { 
       title: "Homecare", 
 
-      desc: "24/7 nursing and ICU support at home by arrangement.",
+      desc: "24/7 nursing and critical-care nursing support at home by arrangement.",
       icon: "🏠", 
       img: "https://media.istockphoto.com/id/1365830421/vector/hands-holding-house-symbol-with-heart-shape-thick-line-icon-with-pointed-corners-and-edges.jpg?s=612x612&w=0&k=20&c=OcBjtznQ1DKxk07kYzVxH-UC9-QC6HtKlRU5cNGcmfM=",
     },
@@ -184,7 +184,7 @@ export default function MedikoldHero() {
             <div className="mk-text-content">
               <motion.div {...fadeUp(0)}>
                 <span style={{ color: '#4B55FB', fontWeight: 800, fontSize: '12px', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                  Jodhpur&apos;s Healthcare Leader
+                  Home Healthcare in Jodhpur
                 </span>
               </motion.div>
               
@@ -212,7 +212,7 @@ export default function MedikoldHero() {
               {services.map((s, idx) => (
                 <motion.div
                   key={s.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * idx }}
                   viewport={{ once: true }}

@@ -36,10 +36,10 @@ export default function EquipmentCard({
   return (
     <motion.div
       className="group grid grid-cols-1 lg:grid-cols-2 border-b border-[#262626]/[0.12]"
-      initial={{ opacity: 0, y: 32 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, delay: Math.min(index * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-[#262626]/[0.12] px-[clamp(32px,6vw,64px)] py-[clamp(48px,8vw,80px)]">
         <div className="flex items-center gap-4 mb-6 flex-wrap">

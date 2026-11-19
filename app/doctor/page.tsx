@@ -11,22 +11,16 @@ import {
     generateItemListSchema,
     generateWebPageSchema,
 } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
+const DOCTOR_LIST_DESCRIPTION =
+    "Read Dr. Ashish Kalla's professional profile, qualifications, medical registration, and clinical interests.";
+
+export const metadata: Metadata = buildPageMetadata({
     title: "Doctor Profile",
-    description:
-        "Read Dr. Ashish Kalla's professional profile and clinical interests.",
-    alternates: {
-        canonical: "/doctor",
-    },
-    openGraph: {
-        title: "Doctor Profile",
-        description:
-            "Read Dr. Ashish Kalla's professional profile.",
-        url: "/doctor",
-        type: "website",
-    },
-};
+    description: DOCTOR_LIST_DESCRIPTION,
+    canonicalPath: "/doctor",
+});
 
 export default function DoctorPage() {
     const doctor = DOCTOR_PROFILES[0];
@@ -38,7 +32,7 @@ export default function DoctorPage() {
     const collectionPageSchema = generateWebPageSchema({
         name: "Doctor Profile",
         url: canonicalUrl,
-        description: metadata.description as string,
+        description: DOCTOR_LIST_DESCRIPTION,
         pageType: "CollectionPage",
         isPartOf: {
             name: BUSINESS_NAME,

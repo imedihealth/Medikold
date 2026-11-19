@@ -48,7 +48,7 @@ export const DOCTOR_PROFILES: DoctorProfile[] = [
       "FCCM — Apollo Hospitals (2009)",
     ],
     locations: [
-      "iMedi Health, 5th Floor, Tower D, Urban Square, Sector 62, Gurugram",
+      "Gurugram & Delhi NCR (Online Consultations)",
     ],
     image: "/dr-ashish-kalla.jpg",
     coverImage: "/dr-ashish-kalla.jpg",

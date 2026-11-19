@@ -2,9 +2,16 @@
 
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
+import { SchemaScript } from "../components/SchemaScript";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_URL } from "@/lib/business-config";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  type LDJsonSchema,
+} from "@/lib/schema";
 
 const careServices = [
   {
@@ -40,10 +47,10 @@ const careServices = [
 ];
 
 const stats = [
-  { value: "24", unit: "/7", label: "Always available", sub: "Round-the-clock nursing support" },
-  { value: "48", unit: "h", label: "Care starts in", sub: "Assessment to active care in 48 hrs" },
-  { value: "100", unit: "%", label: "Registered nurses", sub: "All staff fully qualified & vetted" },
-  { value: "15", unit: "+", label: "Care specialisms", sub: "From surgical to palliative care" },
+  { value: "24", unit: "/7", label: "By arrangement", sub: "Home nursing care by arrangement" },
+  { value: "15", unit: "min", label: "Enquiry response", sub: "Fast coordinator callback in Jodhpur" },
+  { value: "RN", unit: "s", label: "Registered nurses", sub: "Qualified & background-checked staff" },
+  { value: "6", unit: "", label: "Core care areas", sub: "From post-surgical to elder care" },
 ];
 
 const faqs = [
@@ -75,10 +82,43 @@ const faqs = [
 
 export default function HomecarePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const pageUrl = `${BUSINESS_URL}/homecare`;
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Home Nursing Care", url: pageUrl },
+  ]);
+  const serviceSchema: LDJsonSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: "Home Nursing Care in Jodhpur",
+    serviceType: "Home Nursing Care",
+    description:
+      "Qualified, registered nurses and trained caregivers available 24/7 by arrangement for post-surgical recovery, elder care, IV therapy, chronic illness management, and palliative care at home in Jodhpur.",
+    url: pageUrl,
+    provider: {
+      "@id": `${BUSINESS_URL}/#medicalbusiness`,
+      "@type": "MedicalBusiness",
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+      telephone: BUSINESS_PHONE[0],
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Jodhpur",
+    },
+  };
+  const faqSchema = generateFAQSchema(
+    faqs.map((item) => ({ question: item.q, answer: item.a }))
+  );
 
   return (
     <PageShell headerVariant="transparent">
-      <>
+      <main>
+        <SchemaScript
+          id="homecare-page-schema"
+          schema={[breadcrumbSchema, serviceSchema, faqSchema]}
+        />
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap');
 
@@ -462,7 +502,7 @@ export default function HomecarePage() {
                 Qualified, registered nurses and trained caregivers — available 24/7 for post-surgical recovery, elder care, chronic illness and more.
               </p>
               <div className="hc-hero-btns">
-                <Link href="/about" className="hc-btn-primary">
+                <Link href="/appointment" className="hc-btn-primary">
                   Request Care
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -530,7 +570,7 @@ export default function HomecarePage() {
                 <p>
                   Our 24/7 home nursing service can provide ongoing assistance by arrangement — reducing stress for both the patient and their loved ones, while maintaining the comfort and dignity of home.
                 </p>
-                <Link href="/about" className="hc-btn-primary" style={{ display: "inline-flex" }}>
+                <Link href="/appointment" className="hc-btn-primary" style={{ display: "inline-flex" }}>
                   Request Care
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -556,7 +596,7 @@ export default function HomecarePage() {
                   <motion.div
                     key={i}
                     className="hc-service-card"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
@@ -567,7 +607,7 @@ export default function HomecarePage() {
                     </div>
                     <div className="hc-svc-body">
                       <p className="hc-svc-desc">{svc.desc}</p>
-                      <Link href="/about" className="hc-svc-link">
+                      <Link href="/appointment" className="hc-svc-link">
                         Request this service
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                           <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -653,7 +693,7 @@ export default function HomecarePage() {
                   We&apos;ll assess your needs and help schedule suitable nursing care at home.
                 </p>
               </div>
-              <Link href="/about" className="hc-cta-btn">
+              <Link href="/appointment" className="hc-cta-btn">
                 Request Care Now
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -664,7 +704,7 @@ export default function HomecarePage() {
 
           <Newsletter />
         </div>
-      </>
+      </main>
     </PageShell>
   );
 }

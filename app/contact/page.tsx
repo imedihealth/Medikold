@@ -5,7 +5,17 @@ import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import { SchemaScript } from "../components/SchemaScript";
 import { submitLead } from "@/lib/leads";
-import type { LDJsonSchema } from "@/lib/schema";
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_GEO,
+  BUSINESS_NAME,
+  BUSINESS_OPENING_HOURS,
+  BUSINESS_PHONE,
+  BUSINESS_SERVICES,
+  BUSINESS_SOCIAL_LINKS,
+  BUSINESS_URL,
+} from "@/lib/business-config";
+import { generateBreadcrumbSchema, type LDJsonSchema } from "@/lib/schema";
 
 const CONTACT_EMAIL = "contact@medikold.com";
 const CONTACT_PHONE_DISPLAY = "+91 91161 46665";
@@ -35,81 +45,65 @@ export default function ContactPage() {
     setSubmitError(!saved);
   };
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: "Home", url: BUSINESS_URL },
+    { label: "Contact", url: `${BUSINESS_URL}/contact` },
+  ]);
+
   const schema: LDJsonSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "url": "https://medikold.com/contact",
-    "name": "Contact Medikold",
-    "description":
-      "Get in touch with Medikold for home healthcare services, nursing care, and medical support.",
-    "mainEntity": {
+    url: `${BUSINESS_URL}/contact`,
+    name: "Contact Medikold",
+    description:
+      "Get in touch with Medikold for home healthcare services, nursing care, and medical support in Jodhpur.",
+    isPartOf: {
+      "@id": `${BUSINESS_URL}/#website`,
+    },
+    mainEntity: {
+      "@id": `${BUSINESS_URL}/#medicalbusiness`,
       "@type": "MedicalBusiness",
-      "name": "Medikold",
-      "url": "https://medikold.com",
-      "logo": "https://medikold.com/medikold-2.png",
-      "image": "https://medikold.com/medikold-2.png",
-      "email": CONTACT_EMAIL,
-      "telephone": CONTACT_PHONE_DISPLAY,
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "A-46A, U.I.T Colony, Pratap Nagar",
-        "addressLocality": "Jodhpur",
-        "addressRegion": "Rajasthan",
-        "postalCode": "342003",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 26.283535,
-        "longitude": 72.9918069
-      },
-      "contactPoint": [
+      name: BUSINESS_NAME,
+      url: BUSINESS_URL,
+      email: CONTACT_EMAIL,
+      telephone: BUSINESS_PHONE[0],
+      address: BUSINESS_ADDRESS,
+      geo: BUSINESS_GEO,
+      contactPoint: [
         {
           "@type": "ContactPoint",
-          "telephone": CONTACT_PHONE_DISPLAY,
-          "contactType": "customer support",
-          "areaServed": "IN",
-          "availableLanguage": ["English", "Hindi"]
-        }
+          telephone: BUSINESS_PHONE[0],
+          contactType: "customer service",
+          email: CONTACT_EMAIL,
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
       ],
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
+      areaServed: [
+        { "@type": "City", name: "Jodhpur" },
+        { "@type": "State", name: "Rajasthan" },
+      ],
+      openingHoursSpecification: BUSINESS_OPENING_HOURS,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Medikold Home Healthcare Services",
+        itemListElement: BUSINESS_SERVICES.map((svc) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: svc.name,
+            ...(svc.url ? { url: svc.url } : {}),
+          },
+        })),
       },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
-          ],
-          "opens": "10:00",
-          "closes": "22:30"
-        }
-      ],
-      "availableService": [
-        { "@type": "MedicalTherapy", "name": "Injections at home" },
-        { "@type": "MedicalTherapy", "name": "Dressing at home" },
-        { "@type": "MedicalTherapy", "name": "Post OP care" },
-        { "@type": "MedicalTherapy", "name": "Wound care" },
-        { "@type": "MedicalTherapy", "name": "Fracture care" },
-        { "@type": "MedicalTherapy", "name": "Stroke care" },
-        { "@type": "MedicalTherapy", "name": "Cardiac care" },
-        { "@type": "MedicalTherapy", "name": "Cancer care" },
-        { "@type": "MedicalTherapy", "name": "Diabetic care" }
-      ],
-      "sameAs": [
-        "https://www.facebook.com/PHARMACYJODHPUR/",
-        "https://www.instagram.com/medikoldjodhpur/",
-        "https://x.com/medikold",
-        "https://www.linkedin.com/company/medikold/"
-      ]
-    }
+      sameAs: BUSINESS_SOCIAL_LINKS,
+    },
   };
 
   return (
     <PageShell>
       {/* JSON-LD Schema */}
-      <SchemaScript id="contact-schema" schema={schema} />
+      <SchemaScript id="contact-schema" schema={[breadcrumbSchema, schema]} />
 
       <main className="bg-white">
 

@@ -15,31 +15,30 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://medikold.com"),
   title: {
-    default: "Medikold | Home Healthcare Services in Jodhpur",
+    default: "Medikold | Home Healthcare Services & Medical Equipment in Jodhpur",
     template: "%s | Medikold",
   },
   description:
-    "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, ambulance support, and medical equipment services across Jodhpur.",
-  alternates: {
-    canonical: "/",
-  },
+    "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, and medical equipment services across Jodhpur.",
   openGraph: {
-    title: "Medikold | Home Healthcare Services in Jodhpur",
+    title: "Medikold | Home Healthcare Services & Medical Equipment in Jodhpur",
     description:
       "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, and medical equipment services across Jodhpur.",
-    url: "/",
     siteName: "Medikold",
     locale: "en_IN",
     type: "website",
     images: [
       {
         url: "/medikold-2.png",
+        width: 225,
+        height: 225,
+        alt: "Medikold",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Medikold | Home Healthcare Services in Jodhpur",
+    title: "Medikold | Home Healthcare Services & Medical Equipment in Jodhpur",
     description:
       "Medikold brings home nursing, doctor at home, online pharmacy, medicine delivery, ECG, X-ray, lab tests, and medical equipment services across Jodhpur.",
     images: ["/medikold-2.png"],

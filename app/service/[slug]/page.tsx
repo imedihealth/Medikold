@@ -19,6 +19,7 @@ import {
     SERVICE_PAGE_BY_SLUG,
     buildServiceCanonicalUrl,
 } from "@/lib/services";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type ServiceSlugPageProps = {
     params: Promise<{ slug: string }>;
@@ -46,35 +47,20 @@ export async function generateMetadata({ params }: ServiceSlugPageProps): Promis
         };
     }
 
-    const title = `${service.name} in Jodhpur | ${BUSINESS_NAME}`;
     const canonicalUrl = buildServiceCanonicalUrl(service.slug);
 
-    return {
-        title,
+    return buildPageMetadata({
+        title: `${service.name} in Jodhpur`,
         description: service.seoDescription,
-        keywords: service.keywords.join(", "),
-        alternates: {
-            canonical: canonicalUrl,
-        },
-        openGraph: {
-            title,
-            description: service.seoDescription,
-            url: canonicalUrl,
-            type: "website",
-            images: [
-                {
-                    url: service.image,
-                    alt: `${service.name} by ${BUSINESS_NAME}`,
-                },
-            ],
-        },
-        twitter: {
-            card: "summary_large_image",
-            title,
-            description: service.seoDescription,
-            images: [service.image],
-        },
-    };
+        canonicalPath: canonicalUrl,
+        keywords: service.keywords,
+        images: [
+            {
+                url: service.image,
+                alt: `${service.name} by ${BUSINESS_NAME}`,
+            },
+        ],
+    });
 }
 
 export default async function ServiceSlugPage({ params }: ServiceSlugPageProps) {

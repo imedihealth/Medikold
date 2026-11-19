@@ -11,8 +11,11 @@ import {
   generateWebPageSchema,
 } from "@/lib/schema";
 import type { BreadcrumbItem, FAQItem } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 const FAQ_URL = `${BUSINESS_URL}/faq`;
+const FAQ_DESCRIPTION =
+  "Find answers about Medikold home healthcare services in Jodhpur, including home nursing, doctor visits, diagnostics, X-ray, ECG, injections, medicine delivery, and senior care.";
 
 const faqItems: FAQItem[] = [
   {
@@ -61,27 +64,14 @@ const faqItems: FAQItem[] = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Frequently Asked Questions",
-  description:
-    "Find answers about Medikold home healthcare services in Jodhpur, including home nursing, doctor visits, diagnostics, X-ray, ECG, injections, medicine delivery, and senior care.",
-  alternates: {
-    canonical: "/faq",
-  },
-  openGraph: {
-    title: "Frequently Asked Questions | Medikold",
-    description:
-      "Answers to common questions about Medikold home healthcare, diagnostics, pharmacy, nursing, doctor visits, and senior care in Jodhpur.",
-    url: FAQ_URL,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Frequently Asked Questions | Medikold",
-    description:
-      "Answers to common questions about Medikold home healthcare services in Jodhpur.",
-  },
-};
+  description: FAQ_DESCRIPTION,
+  canonicalPath: "/faq",
+  ogTitle: "Frequently Asked Questions | Medikold",
+  ogDescription:
+    "Answers to common questions about Medikold home healthcare, diagnostics, pharmacy, nursing, doctor visits, and senior care in Jodhpur.",
+});
 
 export default function FAQPage() {
   const breadcrumbItems: BreadcrumbItem[] = [
@@ -98,7 +88,7 @@ export default function FAQPage() {
   const webpageSchema = generateWebPageSchema({
     name: "Frequently Asked Questions",
     url: FAQ_URL,
-    description: metadata.description as string,
+    description: FAQ_DESCRIPTION,
     pageType: "WebPage",
     isPartOf: {
       name: BUSINESS_NAME,
@@ -115,6 +105,7 @@ export default function FAQPage() {
         />
 
         <Breadcrumb
+          headingTag="p"
           title="Frequently Asked Questions"
           items={[
             { label: "Home", href: "/" },

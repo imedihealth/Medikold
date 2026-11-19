@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.medikold.com" }],
+        destination: "https://medikold.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/lab-tests",
         destination: "/jodhpur/lab-tests-jodhpur",
         permanent: true,

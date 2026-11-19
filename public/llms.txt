@@ -1,35 +1,59 @@
 # Medikold
 
-> Medikold is a home healthcare provider based in Jodhpur, Rajasthan, India. It delivers nursing care, doctor home visits, online pharmacy and medicine delivery, diagnostic lab tests, ECG and X-ray at home, physiotherapy, injections, wound care, and medical equipment supply directly to patients' homes across Jodhpur.
+> Medikold is a home healthcare provider and clinical equipment supplier headquartered in Jodhpur, Rajasthan, India. It coordinates home nursing care, doctor home visits, online pharmacy and medicine delivery, diagnostic lab tests, ECG and portable X-ray at home, physiotherapy, prescribed injections, wound dressing, senior care, and clinical medical equipment across Jodhpur and partner healthcare facilities.
 
 Key facts:
-- Founded/operating in Jodhpur, Rajasthan, India (address: A-46A, U.I.T Colony, Pratap Nagar, Jodhpur, Rajasthan 342003).
+- Operating headquarters: A-46A, U.I.T Colony, Pratap Nagar, Jodhpur, Rajasthan 342003, India.
 - Contact: +91-9116146665, contact@medikold.com.
-- Services are available 24/7, with care typically starting within 24-48 hours of a request.
-- Medikold is the exclusive Indian importer of Zeugma 2.4 ATA hyperbaric oxygen chambers and partners with EMA Aesthetics, BTL Industries, InBody, and ExoCoBio for clinical equipment.
+- Hours & availability: Office and pharmacy support operate Monday–Sunday, 10:00–22:30 IST, with 15-minute enquiry response and 24/7 home nursing care available by arrangement.
+- Clinical equipment partnerships: Exclusive Indian importer of Zeugma 2.4 ATA hyperbaric oxygen chambers and channel partner for EMA Aesthetics, BTL Industries, InBody, ExoCoBio, Vald Performance, Storz Medical, Mecotec, Canfield Scientific, Telea Medical Group, TUR GmbH, Silverfox, and Ammortal.
 
-## Core Services
+## Core Platforms & Booking
 
-- [Home Nursing Care](https://medikold.com/homecare): Registered nurses for post-surgical, elder, palliative, and chronic-illness care at home.
-- [Doctor at Home](https://medikold.com/jodhpur/doctor-at-home): On-demand doctor home visits in Jodhpur.
-- [Online Pharmacy](https://medikold.com/pharmacy): Prescription and OTC medicine delivery, typically within 60 minutes.
-- [Lab Tests at Home](https://medikold.com/jodhpur/lab-tests-jodhpur): Sample collection and diagnostic lab testing at home.
-- [ECG at Home](https://medikold.com/jodhpur/ecg-at-home): Portable electrocardiogram testing at the patient's location.
-- [Physiotherapy at Home](https://medikold.com/jodhpur/physiotherapy-jodhpur): Rehabilitation and physical therapy services.
-- [Injections at Home](https://medikold.com/jodhpur/injections-at-home): Medical injection and IV therapy administered at home.
-- [Wound & Dressing Care](https://medikold.com/dressing-at-home): Wound dressing, burn care, and post-operative wound management.
-- [Medical Equipment](https://medikold.com/equipment): Exclusive and partner clinical equipment including hyperbaric oxygen chambers, aesthetic platforms, and diagnostic devices.
+- [Book Appointment](https://medikold.com/appointment): Request home nursing, doctor visits, diagnostics, physiotherapy, or care coordination in Jodhpur.
+- [Jodhpur Home Healthcare Hub](https://medikold.com/jodhpur): Complete directory of all 12 local home healthcare services across Jodhpur.
+- [Home Nursing Care](https://medikold.com/homecare): Qualified, registered nurses for post-surgical, elder, palliative, and chronic-illness care at home (24/7 by arrangement).
+- [Online Pharmacy](https://medikold.com/pharmacy): Prescription and OTC medicine ordering and doorstep delivery in Jodhpur (availability and delivery timing confirmed per order).
+- [Services Overview](https://medikold.com/service): Overview of Medikold healthcare services and FAQs.
+- [Equipment Showcase](https://medikold.com/equipment): Full 25-system clinical and rehabilitation equipment catalog with technical specifications.
+- [Medical Equipment Partners](https://medikold.com/medical-equipment): Partner technologies, clinical workshops, and procurement inquiries.
 
-## Company
+## Jodhpur Local Services (All 12)
 
-- [About Medikold](https://medikold.com/about): Mission, service standards, and coverage area.
-- [Contact](https://medikold.com/contact): Phone, email, and address.
-- [FAQ](https://medikold.com/faq): Common questions about home healthcare services.
-- [Doctors](https://medikold.com/doctor): Profiles of physicians available for home visits.
+- [Online Pharmacy in Jodhpur](https://medikold.com/jodhpur/online-pharmacy): Prescription and OTC medicine ordering with doorstep delivery support in Jodhpur.
+- [Medicine Delivery in Jodhpur](https://medikold.com/jodhpur/medicine-delivery-jodhpur): Prescription refills and home healthcare essentials delivered across Jodhpur.
+- [Home Nursing Services in Jodhpur](https://medikold.com/jodhpur/home-nursing-services): Trained nurses at home for vitals, post-surgery recovery, injections, and elder care.
+- [Doctor at Home in Jodhpur](https://medikold.com/jodhpur/doctor-at-home): Home-visit physician consultation and follow-up care coordination in Jodhpur.
+- [Lab Tests at Home in Jodhpur](https://medikold.com/jodhpur/lab-tests-jodhpur): Doorstep sample collection and routine diagnostic lab testing.
+- [Blood Test in Jodhpur](https://medikold.com/jodhpur/blood-test-jodhpur): Home blood sample collection for CBC, thyroid, diabetes, lipid, liver, and kidney panels.
+- [ECG at Home in Jodhpur](https://medikold.com/jodhpur/ecg-at-home): Portable electrocardiogram recording at the patient's home.
+- [Physiotherapy at Home in Jodhpur](https://medikold.com/jodhpur/physiotherapy-jodhpur): Home rehabilitation for orthopedic, post-surgical, stroke, and senior mobility needs.
+- [Senior Citizen Care in Jodhpur](https://medikold.com/jodhpur/senior-care-jodhpur): Daily assistance, vitals monitoring, medication reminders, and elder care support.
+- [Injection at Home in Jodhpur](https://medikold.com/jodhpur/injections-at-home): Prescribed injection and IV nursing visits at home in Jodhpur.
+- [Wound Dressing at Home in Jodhpur](https://medikold.com/jodhpur/wound-care-jodhpur): Surgical, diabetic, burn, and bedsore wound dressing support at home.
+- [X-ray at Home in Jodhpur](https://medikold.com/jodhpur/x-ray-at-home-jodhpur): Portable X-ray coordination at home based on doctor recommendation.
+
+## Specialized Care Guides (All 8)
+
+- [Burn Care at Home in Jodhpur](https://medikold.com/burn-care): Dressing coordination, wound observation, and recovery support after medical evaluation.
+- [Stroke & Paralysis Care at Home in Jodhpur](https://medikold.com/stroke-paralysis-care): Nursing, mobility, bedsore prevention, and physiotherapy alignment after stroke.
+- [Dressing at Home in Jodhpur](https://medikold.com/dressing-at-home): Surgical, diabetic, burn, and bedsore dressing coordination at home.
+- [Cancer Care at Home: What to Ask Your Doctor](https://medikold.com/cancer-care-at-home-what-to-ask-your-doctor): Care-planning checklist for families arranging supportive cancer care at home.
+- [Post Knee Replacement Care at Home in Jodhpur](https://medikold.com/post-knee-replacement-care): Post-surgical nursing, wound dressing, mobility safety, and physiotherapy support.
+- [Nurse for Prescribed Injections & IV Care at Home](https://medikold.com/injection-at-home): Prescription-based nursing visits for scheduled injections and IV support.
+- [Urostomy Care at Home in Jodhpur](https://medikold.com/urostomy-care-at-home): Pouch-change assistance, stoma skin care awareness, and caregiver guidance.
+- [Why Should You Get Injections Done at Home?](https://medikold.com/why-should-you-get-injections-done-at-home): Safety checklist and guidance on when prescribed home injection visits are appropriate.
+
+## Company & Clinical Directory
+
+- [About Medikold](https://medikold.com/about): Mission, care coordination standards, and Jodhpur service coverage.
+- [Contact](https://medikold.com/contact): Phone, email, and Pratap Nagar, Jodhpur address.
+- [FAQ](https://medikold.com/faq): Common questions about home healthcare services and booking in Jodhpur.
+- [Clinical Specialist Directory](https://medikold.com/doctor): Specialist profile directory featuring Dr. Ashish Kalla (Internal Medicine & Metabolic Health, Gurugram & Delhi NCR online consultations; MCI Reg. No. 08/33770). For Jodhpur home-visit doctor coordination, see https://medikold.com/jodhpur/doctor-at-home.
 
 ## Resources
 
-- [Blog](https://medikold.com/blog): Articles on home healthcare topics, condition-specific care guides, and patient education.
+- [Blog](https://medikold.com/blog): Educational articles on home healthcare topics, condition-specific care guides, and patient preparation.
 
 ## Optional
 

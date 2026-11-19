@@ -5,6 +5,7 @@ const BASE_URL = BUSINESS_URL.replace(/\/$/, "");
 
 export interface ServicePageData {
   slug: string;
+  jodhpurPath: string;
   name: string;
   icon: string;
   image: string;
@@ -18,6 +19,7 @@ export interface ServicePageData {
 export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: "nursing-home-care",
+    jodhpurPath: "/jodhpur/home-nursing-services",
     name: "Nursing Home Care",
     icon: "service-icon-1.svg",
     image:
@@ -56,6 +58,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
   },
   {
     slug: "doctor-home-visit",
+    jodhpurPath: "/jodhpur/doctor-at-home",
     name: "Doctor Home Visit",
     icon: "service-icon-2.svg",
     image:
@@ -94,6 +97,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
   },
   {
     slug: "ecg-at-home",
+    jodhpurPath: "/jodhpur/ecg-at-home",
     name: "ECG at Home",
     icon: "service-icon-3.svg",
     image:
@@ -132,6 +136,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
   },
   {
     slug: "pharmacy-services",
+    jodhpurPath: "/jodhpur/online-pharmacy",
     name: "Pharmacy Services",
     icon: "service-icon-4.svg",
     image:
@@ -170,6 +175,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
   },
   {
     slug: "lab-services",
+    jodhpurPath: "/jodhpur/lab-tests-jodhpur",
     name: "Lab Services",
     icon: "service-icon-5.svg",
     image:
@@ -208,6 +214,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
   },
   {
     slug: "rehabilitation",
+    jodhpurPath: "/jodhpur/physiotherapy-jodhpur",
     name: "Rehabilitation",
     icon: "service-icon-6.svg",
     image:
@@ -251,7 +258,8 @@ export const SERVICE_PAGE_BY_SLUG = new Map(
 );
 
 export function buildServicePath(slug: string) {
-  return `/service/${slug}`;
+  const matched = SERVICE_PAGE_BY_SLUG.get(slug);
+  return matched ? matched.jodhpurPath : `/service/${slug}`;
 }
 
 export function buildServiceCanonicalUrl(slug: string) {

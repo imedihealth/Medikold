@@ -13,6 +13,7 @@ import type { RootCarePage } from "@/lib/root-care-pages";
 import { buildRootCareCanonicalUrl } from "@/lib/root-care-pages";
 import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/schema";
 import type { BreadcrumbItem, LDJsonSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type CarePageTemplateProps = {
   page: RootCarePage;
@@ -21,29 +22,13 @@ type CarePageTemplateProps = {
 export function buildCarePageMetadata(page: RootCarePage): Metadata {
   const canonicalUrl = buildRootCareCanonicalUrl(page.slug);
 
-  return {
+  return buildPageMetadata({
     title: page.metaTitle,
     description: page.metaDescription,
-    keywords: [page.primaryKeyword, ...page.secondaryKeywords].join(", "),
-    alternates: { canonical: canonicalUrl },
-    openGraph: {
-      title: page.metaTitle,
-      description: page.metaDescription,
-      url: canonicalUrl,
-      type: "website",
-      images: [
-        {
-          url: `${BUSINESS_URL}/medikold-2.png`,
-          alt: `${page.title} by ${BUSINESS_NAME}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: page.metaTitle,
-      description: page.metaDescription,
-    },
-  };
+    canonicalPath: canonicalUrl,
+    keywords: [page.primaryKeyword, ...page.secondaryKeywords],
+    ogTitle: page.metaTitle,
+  });
 }
 
 export default async function CarePageTemplate({ page }: CarePageTemplateProps) {
@@ -73,16 +58,25 @@ export default async function CarePageTemplate({ page }: CarePageTemplateProps) 
     headline: page.title,
     description: page.metaDescription,
     url: canonicalUrl,
-    about: page.primaryKeyword,
-    provider: {
-      "@type": "MedicalBusiness",
-      name: BUSINESS_NAME,
-      url: BUSINESS_URL,
-      telephone: BUSINESS_PHONE[0],
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${BUSINESS_URL}/#website`,
     },
-    areaServed: {
-      "@type": "City",
-      name: "Jodhpur",
+    about: {
+      "@type": "Service",
+      name: page.title,
+      serviceType: page.primaryKeyword,
+      provider: {
+        "@id": `${BUSINESS_URL}/#medicalbusiness`,
+        "@type": "MedicalBusiness",
+        name: BUSINESS_NAME,
+        url: BUSINESS_URL,
+        telephone: BUSINESS_PHONE[0],
+      },
+      areaServed: {
+        "@type": "City",
+        name: "Jodhpur",
+      },
     },
   };
 
@@ -99,6 +93,7 @@ export default async function CarePageTemplate({ page }: CarePageTemplateProps) 
         />
 
         <Breadcrumb
+          headingTag="p"
           title={page.title}
           items={[
             { label: "Home", href: "/" },
@@ -262,12 +257,12 @@ export default async function CarePageTemplate({ page }: CarePageTemplateProps) 
                       Book Appointment
                     </Link>
 
-                    <Link
+                    <a
                       href="tel:+919116146665"
                       className="flex items-center justify-center gap-2 border border-slate-200 rounded-xl text-theme-primary font-bold text-[15px] py-[12px]"
                     >
                       Call +91 91161 46665
-                    </Link>
+                    </a>
                   </div>
 
                   <div className="border-t pt-5">

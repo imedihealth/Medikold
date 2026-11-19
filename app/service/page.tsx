@@ -8,6 +8,7 @@ import { SchemaScript } from "../components/SchemaScript";
 import { SERVICE_PAGES } from "@/lib/services";
 import {
   HIGH_PRIORITY_JODHPUR_PAGES,
+  JODHPUR_KEYWORD_PAGES,
   buildJodhpurCanonicalUrl,
   buildJodhpurPath,
 } from "@/lib/jodhpur-keywords";
@@ -19,22 +20,16 @@ import {
   generateWebPageSchema,
 } from "@/lib/schema";
 import type { FAQItem, BreadcrumbItem } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
+const SERVICE_DESCRIPTION =
+  "Explore Medikold services including home nursing, doctor visits, ECG, diagnostics, rehabilitation, and pharmacy support in Jodhpur.";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Services",
-  description:
-    "Explore Medikold services including home nursing, doctor visits, ECG, diagnostics, rehabilitation, and pharmacy support in Jodhpur.",
-  alternates: {
-    canonical: "/service",
-  },
-  openGraph: {
-    title: "Services",
-    description:
-      "Explore Medikold services including home nursing, doctor visits, ECG, diagnostics, rehabilitation, and pharmacy support in Jodhpur.",
-    url: "/service",
-    type: "website",
-  },
-};
+  description: SERVICE_DESCRIPTION,
+  canonicalPath: "/service",
+});
 
 export default function ServicePage() {
   const services = SERVICE_PAGES;
@@ -73,13 +68,7 @@ export default function ServicePage() {
   // Generate schemas (server-side)
   const faqSchema = generateFAQSchema(servicePageFAQs);
   const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbItems);
-  const legacyServiceItems = services.map((service) => ({
-    name: service.name,
-    url: `${BUSINESS_URL}/service/${service.slug}`,
-    description: service.shortDescription,
-    image: service.image,
-  }));
-  const localServiceItems = localKeywordPages.map((page) => ({
+  const canonicalServiceItems = JODHPUR_KEYWORD_PAGES.map((page) => ({
     name: page.title,
     url: buildJodhpurCanonicalUrl(page.slug),
     description: page.metaDescription,
@@ -87,17 +76,17 @@ export default function ServicePage() {
   const collectionPageSchema = generateWebPageSchema({
     name: "Medikold Services",
     url: `${BUSINESS_URL}/service`,
-    description: metadata.description as string,
+    description: SERVICE_DESCRIPTION,
     pageType: "CollectionPage",
     isPartOf: {
       name: BUSINESS_NAME,
       url: BUSINESS_URL,
     },
   });
-  const itemListSchema = generateItemListSchema("Medikold Service Listings", [
-    ...legacyServiceItems,
-    ...localServiceItems,
-  ]);
+  const itemListSchema = generateItemListSchema(
+    "Medikold Service Listings",
+    canonicalServiceItems
+  );
 
   // Legacy format for display state management
   const faqs = [
@@ -135,7 +124,7 @@ export default function ServicePage() {
         <Breadcrumb
           title="Service"
           items={[{ label: "Home", href: "/" }, { label: "Service" }]}
-          bgImage="https://medikold.com/wp-content/uploads/2024/03/imgpsh_fullsize_anim.jpg"
+          bgImage="/assets/imgs/bg/breadcrumb-bg.jpg"
         />
 
         {/* Service area */}
@@ -145,7 +134,7 @@ export default function ServicePage() {
               {services.map((s) => (
                 <article className="mk-service-card" key={s.slug}>
                   <Link
-                    href={`/service/${s.slug}`}
+                    href={s.jodhpurPath}
                     className="mk-service-media"
                   >
                     <img src={s.image} alt={s.name} />
@@ -154,7 +143,7 @@ export default function ServicePage() {
                   <div className="mk-service-body">
                     <p className="mk-service-copy">{s.shortDescription}</p>
                     <Link
-                      href={`/service/${s.slug}`}
+                      href={s.jodhpurPath}
                       className="mk-service-cta"
                     >
                       Request this service
@@ -165,7 +154,7 @@ export default function ServicePage() {
               ))}
             </div>
             <div className="text-center">
-              <Link href="/service/nursing-home-care" className="fill-btn">
+              <Link href="/jodhpur/home-nursing-services" className="fill-btn">
                 <span className="fill-btn-inner">
                   <span className="fill-btn-normal">
                     View More <i className="fa-regular fa-angle-right ml-1"></i>
@@ -298,16 +287,16 @@ export default function ServicePage() {
                   Get healthcare at home in Jodhpur with one trusted platform
                 </h2>
                 <Link
-                  href="/about"
+                  href="/appointment"
                   className="fill-btn bg-white !text-theme-secondary hover:!bg-black hover:!text-white"
                 >
                   <span className="fill-btn-inner">
                     <span className="fill-btn-normal">
-                      Know More{" "}
+                      Book Appointment{" "}
                       <i className="fa-regular fa-angle-right ml-1"></i>
                     </span>
                     <span className="fill-btn-hover">
-                      Know More{" "}
+                      Book Appointment{" "}
                       <i className="fa-regular fa-angle-right ml-1"></i>
                     </span>
                   </span>
@@ -317,7 +306,6 @@ export default function ServicePage() {
           </div>
         </div>
 
-        {/* FAQ area */}
         {/* FAQ area */}
         <section className="py-24 md:py-32 bg-white">
           <div className="container mx-auto px-4 max-w-7xl">
@@ -333,7 +321,7 @@ export default function ServicePage() {
                 </h2>
                 <p className="mk-font-ui text-xl text-gray-500 mb-8 leading-relaxed">
                   Find answers to frequently asked questions about our medical
-                  services, Know Mores, and billing.
+                  services, appointments, and billing.
                 </p>
                 <Link
                   href="/contact"

@@ -272,7 +272,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "Adjustable Air-Pressure Unweighting" },
       { label: "Dimensions", value: "Width: 2120mm | Height: 1700mm | Depth: 1020mm" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Adjustable unweighting down to 20% of body weight",
@@ -295,7 +295,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Class IV Therapeutic Laser" },
       { label: "Session Length", value: "5-10 minutes per area" },
       { label: "Dimensions", value: "Width: 570mm | Height: 1360mm | Depth: 600mm" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Deeper tissue penetration than Class III devices",
@@ -317,7 +317,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "Mobile Diagnostic Ultrasound" },
       { label: "Dimensions", value: "Width: 600mm | Height: 1120mm | Depth: 600mm" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Mobile trolley design for flexible use across treatment rooms",
@@ -339,7 +339,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "Markerless Camera-Based 3D Motion Capture" },
       { label: "Footprint", value: "Portable — compact carry case, sets up in under 5 minutes" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Instant range-of-motion and asymmetry reporting",
@@ -361,7 +361,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "Multi-Position Fixed-Frame Dynamometry" },
       { label: "Dimensions", value: "Width: 1130mm | Height: 1150mm | Depth: 740mm" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Multi-position frame for hip adduction/abduction, shoulder, and more",
@@ -384,7 +384,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Motorized Recline with Position Memory" },
       { label: "Dimensions", value: "Width: 1900mm | Height: 800mm | Depth: 605mm" },
       { label: "Bundled Components", value: "Medical Grade Couch x4 (2000×650×770mm), Therapist Stool x5 (360mm dia × 660mm H)" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Motorized recline with programmable position memory",
@@ -406,7 +406,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "Segmented Motorized Traction Table" },
       { label: "Dimensions", value: "Width: 2800mm | Height: Adjustable (telescopic column) | Depth: 820mm" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Segmented, cushioned table with programmable traction protocols",
@@ -429,7 +429,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Quantum Molecular Resonance (QMR)" },
       { label: "Dimensions", value: "Width: 480mm | Height: 1250mm | Depth: 470mm" },
       { label: "Bundled Components", value: "Trolley for QMR Device, Accessories / Consumables" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Non-thermal, deep-tissue energy delivery for pain and inflammation",
@@ -451,7 +451,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "Multi-Spectral Imaging (UV, Polarized, Standard)" },
       { label: "Bundled Components", value: "Device Workstation — 1200×570×400mm (W×H×D)" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "AI-assisted scoring for skin quality metrics over time",
@@ -473,7 +473,7 @@ export const equipmentMockData: Equipment[] = [
     specifications: [
       { label: "Technology", value: "AI-Enabled D200 Handheld Imaging Probe" },
       { label: "Bundled Components", value: "Device Workstation — 1200×570×400mm (W×H×D)" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Magnified analysis of skin texture and scalp/follicle condition",
@@ -496,7 +496,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Combined Electrotherapy + Therapeutic Ultrasound" },
       { label: "Dimensions", value: "Width: 380mm | Height: 190mm | Depth: 260mm (~3kg tabletop unit)" },
       { label: "Bundled Components", value: "Handsfree Sono 6 Applicators, Trolley Set for Unit" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Combined electrotherapy + ultrasound modalities in one unit",
@@ -519,7 +519,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Combined Focused + Radial Shockwave" },
       { label: "Display", value: "10.1-inch touchscreen with programmable protocols" },
       { label: "Dimensions", value: "Width: 490mm | Height: 1030mm | Depth: 425mm" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Combined focused + radial shockwave technology in one unit",
@@ -542,7 +542,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Isokinetic, Isometric, Isotonic & CPM Modes" },
       { label: "Dimensions", value: "Width: 1900mm | Height: Adjustable | Depth: 700mm" },
       { label: "Clearance", value: "Requires 2300mm diameter rotational clearance around the unit" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Isokinetic, isometric, isotonic, and CPM modes",
@@ -557,7 +557,7 @@ export const equipmentMockData: Equipment[] = [
     name: "G1 EDU U8 Robot + Nvidia AGX Thor System",
     tagline: "AI-Powered Humanoid Robotics Platform",
     logo: "/logos/unitree-robotics.png",
-    description: "A walking, AI-powered humanoid robot for demos and research — an innovation showcase for AI-driven robotics at M3M.",
+    description: "A walking, AI-powered humanoid robot for demos and research — an innovation showcase for AI-driven robotics.",
     fullDescription: "A bipedal humanoid robotics research platform combining Unitree's G1 humanoid hardware with Nvidia's AGX Thor AI compute system, serving as an innovation showcase that demonstrates AI-driven robotics for future wellness, guest-experience, and research applications. Rather than a clinical device, it functions as a visible symbol of investment in frontier technology, while also providing a genuine platform for internal experimentation with robotics-assisted guest interactions.",
     image: "/equipment/g1-edu-u8-robot.png",
     images: ["/equipment/g1-edu-u8-robot.png"],
@@ -565,7 +565,7 @@ export const equipmentMockData: Equipment[] = [
       { label: "Technology", value: "Bipedal Humanoid + Nvidia AGX Thor AI Compute" },
       { label: "Dimensions", value: "Width: 550mm | Height: 1680mm | Depth: 230mm" },
       { label: "Bundled Components", value: "Nvidia AGX Thor System, AI-Based Robotics Control Solution, Battery Pack" },
-      { label: "Vendor", value: "Medikold, GGN" },
+      { label: "Vendor", value: "Medikold" },
     ],
     features: [
       "Bipedal humanoid with 40+ degrees of freedom and force-controlled hands",

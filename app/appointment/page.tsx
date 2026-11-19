@@ -93,22 +93,31 @@ export default function AppointmentPage() {
         url: APPOINTMENT_URL,
         inLanguage: "en-IN",
         isPartOf: {
-            "@type": "WebSite",
-            name: BUSINESS_NAME,
-            url: BUSINESS_URL,
+            "@id": `${BUSINESS_URL}/#website`,
         },
         about: {
+            "@id": `${BUSINESS_URL}/#medicalbusiness`,
             "@type": "MedicalBusiness",
             name: BUSINESS_NAME,
             url: BUSINESS_URL,
             telephone: BUSINESS_PHONE[0],
             email: BUSINESS_EMAIL[0],
-            areaServed: "Jodhpur, Rajasthan",
-            availableService: SERVICE_PAGES.map((service) => ({
-                "@type": "MedicalBusiness",
-                name: service.name,
-                url: `${BUSINESS_URL}/service/${service.slug}`,
-            })),
+            areaServed: {
+                "@type": "City",
+                name: "Jodhpur",
+            },
+            hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Medikold Home Healthcare Services",
+                itemListElement: SERVICE_PAGES.map((service) => ({
+                    "@type": "Offer",
+                    itemOffered: {
+                        "@type": "Service",
+                        name: service.name,
+                        url: `${BUSINESS_URL}${service.jodhpurPath}`,
+                    },
+                })),
+            },
         },
         potentialAction: {
             "@type": "ReserveAction",
@@ -132,6 +141,7 @@ export default function AppointmentPage() {
                 />
 
                 <Breadcrumb
+                    headingTag="p"
                     title="Appointment"
                     items={[
                         { label: "Home", href: "/" },
@@ -158,7 +168,7 @@ export default function AppointmentPage() {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                                     <div className="rounded-2xl bg-white border border-gray-100 p-5 shadow-sm">
                                         <p className="mk-font-ui text-sm text-gray-500 uppercase tracking-[0.08em] mb-2">Response Time</p>
-                                        <p className="mk-font-ui text-2xl font-bold text-gray-900 mb-1">Within 30 mins</p>
+                                        <p className="mk-font-ui text-2xl font-bold text-gray-900 mb-1">Within 15 mins</p>
                                         <p className="mk-font-ui text-gray-500 text-sm">Fast callback for booking confirmation.</p>
                                     </div>
                                     <div className="rounded-2xl bg-white border border-gray-100 p-5 shadow-sm">
