@@ -82,6 +82,11 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
     "@id": `${canonicalUrl}#person`,
     name: doctor.name,
     jobTitle: doctor.role,
+    affiliation: [
+      { "@type": "Organization", name: "UN:BLOC" },
+      { "@type": "Organization", name: "iMedi.Health" },
+      { "@type": "Organization", name: "ABCD Health" },
+    ],
     description: doctor.description,
     url: canonicalUrl,
     image: `${BUSINESS_URL}${doctor.image}`,
@@ -146,7 +151,12 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
                 <div className="doctor-details-content">
                   <h1 className="doctor-name">{doctor.name}</h1>
                   <span className="doctor-designation">{doctor.role}</span>
-                  <p className="mt-20 mb-10">{doctor.credentials}</p>
+                  <ul className="mt-15 mb-15 list-disc pl-5 space-y-1">
+                    {doctor.leadershipRoles.map((item) => (
+                      <li key={item}><strong>{item}</strong></li>
+                    ))}
+                  </ul>
+                  <p className="mt-15 mb-10">{doctor.credentials}</p>
                   <p className="mb-10"><strong>Medical registration:</strong> {doctor.registrationNumber} · {doctor.registrationCouncil}, {doctor.registrationYear} · {doctor.registrationStatus}</p>
                   <p>{doctor.description}</p>
                   <p className="mb-0"><strong>Experience:</strong> {doctor.experience}</p>

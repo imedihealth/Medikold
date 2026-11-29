@@ -89,6 +89,11 @@ export default function DoctorPage() {
                                             <Link href={`/doctor/${doctor.slug}`}>{doctor.name}</Link>
                                         </h4>
                                         <span>{doctor.role}</span>
+                                        <ul className="mt-2 mb-0 text-sm list-none p-0 space-y-1">
+                                            {doctor.leadershipRoles.map((item) => (
+                                                <li key={item}>{item}</li>
+                                            ))}
+                                        </ul>
                                         <p className="mt-3 mb-0">{doctor.credentials}</p>
                                         <p className="mt-2 mb-0 text-sm">Medical registration: {doctor.registrationNumber} · {doctor.registrationCouncil}, {doctor.registrationYear} · {doctor.registrationStatus}</p>
                                     </div>
