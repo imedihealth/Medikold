@@ -150,11 +150,20 @@ const slugify = (value: string) =>
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
 
+type BlogApiPayload = {
+  success?: boolean;
+  data?: BlogPost | BlogPost[] | null;
+  totalPages?: number;
+  currentPage?: number;
+  totalPosts?: number;
+  status: number;
+};
+
 const fetchApi = async (
   path: string,
   params: Record<string, string | number | undefined>,
   revalidate = BLOG_REVALIDATE_SECONDS
-) => {
+): Promise<BlogApiPayload> => {
   try {
     const response = await fetch(buildApiUrl(path, params), {
       next: { revalidate },
@@ -174,7 +183,7 @@ const fetchApi = async (
       };
     }
 
-    const payload = await response.json();
+    const payload = (await response.json()) as Partial<BlogApiPayload>;
     return {
       ...payload,
       status: response.status,
@@ -226,9 +235,12 @@ export const fetchBlogBySlug = async ({
   const response = await fetchApi(`/api/posts/${encodeURIComponent(slug)}`, { siteId });
   const fallbackPost = FALLBACK_BLOG_POSTS.find((post) => post.slug === slug) || null;
 
+  const remotePost =
+    response?.data && !Array.isArray(response.data) ? response.data : null;
+
   return {
     success: Boolean(response?.success) || Boolean(fallbackPost),
-    data: response?.data || fallbackPost,
+    data: remotePost || fallbackPost,
     status: Number(response?.status || 0),
   };
 };

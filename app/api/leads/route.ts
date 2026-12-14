@@ -8,12 +8,16 @@ const FORM_TYPES = new Set([
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    if (!body || !FORM_TYPES.has(body.formType) || typeof body.data !== "object" || !body.data || Array.isArray(body.data)) {
+    const body = (await request.json()) as {
+      formType?: string;
+      data?: Record<string, unknown>;
+      pageUrl?: unknown;
+    } | null;
+    if (!body || typeof body.formType !== "string" || !FORM_TYPES.has(body.formType) || typeof body.data !== "object" || !body.data || Array.isArray(body.data)) {
       return NextResponse.json({ success: false, message: "Invalid enquiry." }, { status: 400 });
     }
     const fields = Object.fromEntries(
-      Object.entries(body.data as Record<string, unknown>)
+      Object.entries(body.data)
         .filter(([key, value]) => key.length < 60 && typeof value === "string" && value.length <= 2000)
         .map(([key, value]) => [key, String(value).trim()]),
     );
@@ -33,7 +37,7 @@ export async function POST(request: Request) {
       cache: "no-store",
       signal: AbortSignal.timeout(12000),
     });
-    const result = await upstream.json().catch(() => null);
+    const result = (await upstream.json().catch(() => null)) as { result?: string } | null;
     if (!upstream.ok || result?.result !== "success") {
       console.error("Medikold lead endpoint rejected enquiry", upstream.status, result);
       return NextResponse.json({ success: false, message: "Could not save the enquiry." }, { status: 502 });

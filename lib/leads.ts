@@ -14,8 +14,8 @@ export async function submitLead(formType: LeadFormType, data: Record<string, st
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ formType, data, pageUrl: window.location.href }),
     });
-    const result = await response.json();
-    return response.ok && result.success === true;
+    const result = (await response.json()) as { success?: boolean } | null;
+    return response.ok && result?.success === true;
   } catch (error) {
     console.error(`[leads] Failed to submit ${formType}:`, error);
     return false;
