@@ -97,6 +97,13 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
+
+        {/* Cloudflare Turnstile (explicit render for multi-form + modal support) */}
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          strategy="afterInteractive"
+        />
 
         {/* Google tag (gtag.js) */}
         <Script

@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Check } from "lucide-react";
-import { submitLead } from "@/lib/leads";
+import { FORM_TURNSTILE_ACTIONS, submitLead } from "@/lib/leads";
+import TurnstileWidget from "../TurnstileWidget";
 
 interface InquiryModalProps {
   isOpen: boolean;
@@ -21,6 +22,8 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
   const [submitError, setSubmitError] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   useEffect(() => {
     setMounted(true);
@@ -29,22 +32,27 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName || !email || !phone) {
+    if (!fullName || !email || !phone || !turnstileToken) {
       return;
     }
 
     setIsSubmitting(true);
     setSubmitError(false);
-    const saved = await submitLead("Equipment Inquiry", {
-      fullName,
-      email,
-      phone,
-      message,
-      product: equipmentName || "General Inquiry",
-    });
-    setIsSubmitting(false);
-    setIsSubmitted(saved);
-    setSubmitError(!saved);
+    try {
+      const saved = await submitLead("Equipment Inquiry", {
+        fullName,
+        email,
+        phone,
+        message,
+        product: equipmentName || "General Inquiry",
+      }, turnstileToken);
+      setIsSubmitted(saved);
+      setSubmitError(!saved);
+    } finally {
+      setIsSubmitting(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
+    }
   };
 
   const handleClose = () => {
@@ -54,6 +62,9 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
     setPhone("");
     setMessage("");
     setIsSubmitted(false);
+    setSubmitError(false);
+    setTurnstileToken("");
+    setTurnstileResetKey((k) => k + 1);
     onClose();
   };
 
@@ -189,6 +200,16 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
                           placeholder="I would like to receive clinical data and pricing..." 
                         />
                       </div>
+
+                      <div>
+                        <TurnstileWidget
+                          action={FORM_TURNSTILE_ACTIONS["Equipment Inquiry"]}
+                          onToken={setTurnstileToken}
+                          resetKey={turnstileResetKey}
+                          theme="light"
+                          size="flexible"
+                        />
+                      </div>
                     </div>
                   </div>
                   
@@ -197,7 +218,7 @@ export default function InquiryModal({ isOpen, onClose, equipmentName }: Inquiry
                     {submitError && <p role="alert" className="mb-3 text-sm text-red-700">We could not save your inquiry. Please try again.</p>}
                     <button 
                       type="submit" 
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !turnstileToken}
                       className="w-full py-3 bg-[#262626] text-white text-[12px] font-bold tracking-[0.14em] uppercase hover:bg-[#1c69d4] transition-colors rounded-none border-none shadow-[0_4px_14px_rgba(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(28,105,212,0.23)] flex items-center justify-center gap-2 disabled:bg-[#757575]"
                     >
                       {isSubmitting ? (

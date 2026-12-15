@@ -4,7 +4,8 @@ import { useState } from "react";
 import PageShell from "../components/PageShell";
 import Newsletter from "../components/Newsletter";
 import { SchemaScript } from "../components/SchemaScript";
-import { submitLead } from "@/lib/leads";
+import TurnstileWidget from "../components/TurnstileWidget";
+import { FORM_TURNSTILE_ACTIONS, submitLead } from "@/lib/leads";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_GEO,
@@ -30,6 +31,9 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const [captchaNotice, setCaptchaNotice] = useState(false);
 
   const set =
     (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -37,12 +41,22 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!turnstileToken) {
+      setCaptchaNotice(true);
+      return;
+    }
+    setCaptchaNotice(false);
     setSubmitError(false);
     setIsSubmitting(true);
-    const saved = await submitLead("Contact Form", form);
-    setIsSubmitting(false);
-    setSubmitted(saved);
-    setSubmitError(!saved);
+    try {
+      const saved = await submitLead("Contact Form", form, turnstileToken);
+      setSubmitted(saved);
+      setSubmitError(!saved);
+    } finally {
+      setIsSubmitting(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
+    }
   };
 
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -208,10 +222,26 @@ export default function ContactPage() {
                 value={form.message}
                 onChange={set("message")}
               ></textarea>
+              <div>
+                <TurnstileWidget
+                  action={FORM_TURNSTILE_ACTIONS["Contact Form"]}
+                  onToken={(token) => {
+                    setTurnstileToken(token);
+                    if (token) setCaptchaNotice(false);
+                  }}
+                  resetKey={turnstileResetKey}
+                  theme="light"
+                />
+                {captchaNotice && (
+                  <p role="alert" className="mt-2 text-sm text-red-700">
+                    Please complete the human verification before sending your message.
+                  </p>
+                )}
+              </div>
               <button
                 className="px-8 py-4 bg-theme-primary text-white rounded-xl disabled:opacity-60"
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !turnstileToken}
               >
                 {isSubmitting ? "Sending…" : "Send Message"}
               </button>

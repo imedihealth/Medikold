@@ -1,17 +1,31 @@
 "use client";
 import { useState } from "react";
-import { submitLead } from "@/lib/leads";
+import { FORM_TURNSTILE_ACTIONS, submitLead } from "@/lib/leads";
+import TurnstileWidget from "./TurnstileWidget";
 
 export default function Newsletter() {
     const [email, setEmail] = useState("");
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+    const [captchaNotice, setCaptchaNotice] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!email) return;
+        if (!turnstileToken) {
+            setCaptchaNotice(true);
+            return;
+        }
+        setCaptchaNotice(false);
         setStatus("loading");
-        const saved = await submitLead("Newsletter Signup", { email });
-        setStatus(saved ? "success" : "error");
+        try {
+            const saved = await submitLead("Newsletter Signup", { email }, turnstileToken);
+            setStatus(saved ? "success" : "error");
+        } finally {
+            setTurnstileToken("");
+            setTurnstileResetKey((k) => k + 1);
+        }
     };
 
     return (
@@ -63,7 +77,7 @@ export default function Newsletter() {
 
                                     <button
                                         type="submit"
-                                        disabled={status === "loading" || status === "success"}
+                                        disabled={status === "loading" || status === "success" || !turnstileToken}
                                         className="mk-font-ui w-full sm:w-auto h-10 sm:h-11 px-6 bg-theme-secondary hover:bg-theme-primary disabled:opacity-60 disabled:cursor-default text-white text-sm font-bold rounded-xl sm:rounded-full transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap shadow-md hover:shadow-xl transform hover:-translate-y-0.5 disabled:hover:translate-y-0"
                                     >
                                         {status === "loading" ? (
@@ -85,6 +99,20 @@ export default function Newsletter() {
                                     </button>
                                 </div>
 
+                                {status !== "success" && (
+                                    <TurnstileWidget
+                                        action={FORM_TURNSTILE_ACTIONS["Newsletter Signup"]}
+                                        onToken={(token) => {
+                                            setTurnstileToken(token);
+                                            if (token) setCaptchaNotice(false);
+                                        }}
+                                        resetKey={turnstileResetKey}
+                                        theme="light"
+                                        className="mt-4 flex justify-center sm:justify-start"
+                                    />
+                                )}
+
+                                {captchaNotice && <p role="alert" className="mt-2 text-sm text-white">Please verify that you are human before subscribing.</p>}
                                 {status === "error" && <p role="alert" className="mt-3 text-sm text-white">We could not save your subscription. Please try again.</p>}
 
                                 {status !== "success" && (

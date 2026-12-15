@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { submitLead } from "@/lib/leads";
+import { FORM_TURNSTILE_ACTIONS, submitLead } from "@/lib/leads";
+import TurnstileWidget from "../TurnstileWidget";
 
 const IMAGES = [
   "/WhatsApp Image 2026-03-12 at 21.54.27.jpeg",
@@ -16,6 +17,9 @@ export default function AppointmentFormSection() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const [captchaNotice, setCaptchaNotice] = useState(false);
   const [form, setForm] = useState({
     name: "", email: "", phone: "", date: "",
     service: "", doctor: "", message: "",
@@ -26,12 +30,22 @@ export default function AppointmentFormSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!turnstileToken) {
+      setCaptchaNotice(true);
+      return;
+    }
+    setCaptchaNotice(false);
     setSubmitError(false);
     setIsSubmitting(true);
-    const saved = await submitLead("Home Appointment Request", form);
-    setIsSubmitting(false);
-    setSubmitted(saved);
-    setSubmitError(!saved);
+    try {
+      const saved = await submitLead("Home Appointment Request", form, turnstileToken);
+      setSubmitted(saved);
+      setSubmitError(!saved);
+    } finally {
+      setIsSubmitting(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
+    }
   };
 
   return (
@@ -397,7 +411,24 @@ export default function AppointmentFormSection() {
                         />
                       </div>
                       <div className="mka2-full">
-                        <button className="mka2-submit" type="submit" disabled={isSubmitting}>
+                        <TurnstileWidget
+                          action={FORM_TURNSTILE_ACTIONS["Home Appointment Request"]}
+                          onToken={(token) => {
+                            setTurnstileToken(token);
+                            if (token) setCaptchaNotice(false);
+                          }}
+                          resetKey={turnstileResetKey}
+                          theme="light"
+                          size="flexible"
+                        />
+                        {captchaNotice && (
+                          <p role="alert" style={{ color: "#b42318", fontSize: 13, marginTop: 6, marginBottom: 0 }}>
+                            Please complete the human verification before sending.
+                          </p>
+                        )}
+                      </div>
+                      <div className="mka2-full">
+                        <button className="mka2-submit" type="submit" disabled={isSubmitting || !turnstileToken} style={{ opacity: isSubmitting || !turnstileToken ? 0.65 : 1 }}>
                           {isSubmitting ? "Sending…" : "Send Enquiry →"}
                         </button>
                       </div>

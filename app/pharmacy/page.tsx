@@ -5,7 +5,8 @@ import Newsletter from "../components/Newsletter";
 import { SchemaScript } from "../components/SchemaScript";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { submitLead } from "@/lib/leads";
+import { FORM_TURNSTILE_ACTIONS, submitLead } from "@/lib/leads";
+import TurnstileWidget from "../components/TurnstileWidget";
 import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_URL } from "@/lib/business-config";
 import { generateBreadcrumbSchema, type LDJsonSchema } from "@/lib/schema";
 
@@ -32,13 +33,19 @@ export default function PharmacyPage() {
     medicines: "", notes: "", rx: "no",
   });
   const [sent, setSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const set = (k: string, v: string) => setForm(p => ({ ...p, [k]: v }));
 
-  const canSubmit = form.name && form.phone && form.address && form.medicines;
+  const canSubmit = Boolean(form.name && form.phone && form.address && form.medicines && turnstileToken && !isSubmitting);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!canSubmit) return;
+    setSubmitError(false);
+    setIsSubmitting(true);
     const lines =
       `🏥 *Medicine Order — Medikold*\n\n` +
       `*Name:* ${form.name}\n` +
@@ -47,19 +54,29 @@ export default function PharmacyPage() {
       `*Medicines Required:* ${form.medicines}\n` +
       `*Has Prescription:* ${form.rx === "yes" ? "Yes ✅" : "No"}\n` +
       (form.notes ? `*Additional Notes:* ${form.notes}` : "");
-    submitLead("Pharmacy Order", {
-      name: form.name,
-      phone: form.phone,
-      address: form.address,
-      medicines: form.medicines,
-      hasPrescription: form.rx === "yes" ? "Yes" : "No",
-      notes: form.notes,
-    });
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines)}`;
-    const opened = window.open(url, "_blank");
-    if (opened) opened.opener = null;
-    else window.location.assign(url);
-    setSent(true);
+    try {
+      const saved = await submitLead("Pharmacy Order", {
+        name: form.name,
+        phone: form.phone,
+        address: form.address,
+        medicines: form.medicines,
+        hasPrescription: form.rx === "yes" ? "Yes" : "No",
+        notes: form.notes,
+      }, turnstileToken);
+      if (!saved) {
+        setSubmitError(true);
+        return;
+      }
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines)}`;
+      const opened = window.open(url, "_blank");
+      if (opened) opened.opener = null;
+      else window.location.assign(url);
+      setSent(true);
+    } finally {
+      setIsSubmitting(false);
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
+    }
   };
 
   const pageUrl = `${BUSINESS_URL}/pharmacy`;
@@ -633,6 +650,22 @@ export default function PharmacyPage() {
                       </div>
                     </div>
 
+                    <div style={{ marginBottom: "14px" }}>
+                      <TurnstileWidget
+                        action={FORM_TURNSTILE_ACTIONS["Pharmacy Order"]}
+                        onToken={setTurnstileToken}
+                        resetKey={turnstileResetKey}
+                        theme="light"
+                        size="flexible"
+                      />
+                    </div>
+
+                    {submitError && (
+                      <p role="alert" style={{ color: "#b91c1c", fontSize: "13px", marginBottom: "12px" }}>
+                        We could not verify or submit your order. Please complete the human verification and try again.
+                      </p>
+                    )}
+
                     <button
                       className="ph2-submit"
                       disabled={!canSubmit}
@@ -641,7 +674,7 @@ export default function PharmacyPage() {
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path d="M13.6 2.4A7.8 7.8 0 0 0 1.1 11.3L0 16l4.8-1.1a7.8 7.8 0 0 0 3.7.9A7.8 7.8 0 0 0 16 8a7.8 7.8 0 0 0-2.4-5.6zm-5.1 12a6.5 6.5 0 0 1-3.3-.9l-.2-.1-2.4.6.6-2.3-.2-.2a6.5 6.5 0 1 1 5.5 2.9zm3.5-4.8c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1-.1.2-.5.7-.6.8-.1.1-.2.1-.4 0-.2-.1-.8-.3-1.5-.9-.6-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.3-.3.2-.4v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.8.8 0 0 0-.6.3C4.7 6 4.3 6.8 4.3 7.7c0 1 .7 1.9.8 2 .1.1 1.4 2.2 3.5 3 .5.2.9.3 1.2.4.5.2 1 .1 1.3.1.4-.1 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.6-.2z" fill="white"/>
                       </svg>
-                      Send Order via WhatsApp
+                      {isSubmitting ? "Verifying & Submitting…" : "Send Order via WhatsApp"}
                     </button>
 
                     <p style={{ textAlign: "center", fontSize: "11px", color: "var(--ink-4)", marginTop: "10px", fontWeight: 300 }}>

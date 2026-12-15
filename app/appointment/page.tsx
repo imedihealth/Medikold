@@ -7,7 +7,8 @@ import Breadcrumb from "../components/Breadcrumb";
 import Newsletter from "../components/Newsletter";
 import FaqAccordion from "../components/FaqAccordion";
 import { SchemaScript } from "../components/SchemaScript";
-import { submitLead } from "@/lib/leads";
+import TurnstileWidget from "../components/TurnstileWidget";
+import { FORM_TURNSTILE_ACTIONS, submitLead } from "@/lib/leads";
 import {
     BUSINESS_EMAIL,
     BUSINESS_NAME,
@@ -60,6 +61,9 @@ export default function AppointmentPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
     const [submitError, setSubmitError] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+    const [captchaNotice, setCaptchaNotice] = useState(false);
 
     const set =
         (key: keyof typeof form) =>
@@ -68,12 +72,22 @@ export default function AppointmentPage() {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!turnstileToken) {
+            setCaptchaNotice(true);
+            return;
+        }
+        setCaptchaNotice(false);
         setSubmitError(false);
         setIsSubmitting(true);
-        const saved = await submitLead("Appointment Page", form);
-        setIsSubmitting(false);
-        setSubmitted(saved);
-        setSubmitError(!saved);
+        try {
+            const saved = await submitLead("Appointment Page", form, turnstileToken);
+            setSubmitted(saved);
+            setSubmitError(!saved);
+        } finally {
+            setIsSubmitting(false);
+            setTurnstileToken("");
+            setTurnstileResetKey((k) => k + 1);
+        }
     };
 
     const breadcrumbItems: BreadcrumbItem[] = [
@@ -278,8 +292,26 @@ export default function AppointmentPage() {
                                             ></textarea>
                                         </div>
 
+                                        <div className="md:col-span-2">
+                                            <TurnstileWidget
+                                                action={FORM_TURNSTILE_ACTIONS["Appointment Page"]}
+                                                onToken={(token) => {
+                                                    setTurnstileToken(token);
+                                                    if (token) setCaptchaNotice(false);
+                                                }}
+                                                resetKey={turnstileResetKey}
+                                                theme="light"
+                                                size="flexible"
+                                            />
+                                            {captchaNotice && (
+                                                <p role="alert" className="mt-2 text-sm text-red-700 mb-0">
+                                                    Please complete the human verification before submitting.
+                                                </p>
+                                            )}
+                                        </div>
+
                                         <div className="md:col-span-2 mt-2">
-                                            <button className="fill-btn w-full md:w-auto" type="submit" disabled={isSubmitting}>
+                                            <button className="fill-btn w-full md:w-auto disabled:opacity-60" type="submit" disabled={isSubmitting || !turnstileToken}>
                                                 <span className="fill-btn-inner">
                                                     <span className="fill-btn-normal">
                                                         {isSubmitting ? "Sending…" : "Request Appointment"} <i className="fa-regular fa-angle-right ml-1"></i>

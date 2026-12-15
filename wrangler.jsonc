@@ -25,6 +25,10 @@
 	"images": {
 		"binding": "IMAGES"
 	},
+	"vars": {
+		"NEXT_PUBLIC_TURNSTILE_SITEKEY": "0x4AAAAAAGwq_naSHfphEabU",
+		"TURNSTILE_HOSTNAMES": "medikold.com,www.medikold.com,meditek.avengersxdeadpool.workers.dev"
+	},
 	"observability": {
 		"enabled": true,
 		"traces": {

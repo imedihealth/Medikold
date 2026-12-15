@@ -1,20 +1,35 @@
-export type LeadFormType =
-  | "Home Appointment Request"
-  | "Appointment Page"
-  | "Contact Form"
-  | "Pharmacy Order"
-  | "Newsletter Signup"
-  | "Equipment Inquiry";
+import type { LeadFormType } from "./turnstile-actions";
 
-/** Returns true only when the sheet endpoint confirms a saved row. */
-export async function submitLead(formType: LeadFormType, data: Record<string, string>): Promise<boolean> {
+export type { LeadFormType } from "./turnstile-actions";
+export {
+  BLOG_ENQUIRY_TURNSTILE_ACTION,
+  FORM_TURNSTILE_ACTIONS,
+} from "./turnstile-actions";
+
+/** Returns true only when Turnstile verification and the sheet endpoint confirm a saved row. */
+export async function submitLead(
+  formType: LeadFormType,
+  data: Record<string, string>,
+  turnstileToken: string,
+): Promise<boolean> {
+  if (!turnstileToken) {
+    return false;
+  }
+
   try {
     const response = await fetch("/api/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ formType, data, pageUrl: window.location.href }),
+      body: JSON.stringify({
+        formType,
+        data,
+        pageUrl: window.location.href,
+        "cf-turnstile-response": turnstileToken,
+      }),
     });
-    const result = (await response.json()) as { success?: boolean } | null;
+    const result = (await response.json().catch(() => null)) as {
+      success?: boolean;
+    } | null;
     return response.ok && result?.success === true;
   } catch (error) {
     console.error(`[leads] Failed to submit ${formType}:`, error);
