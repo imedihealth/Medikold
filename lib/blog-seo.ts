@@ -2,7 +2,7 @@ import "server-only";
 
 import { BUSINESS_NAME, BUSINESS_URL } from "./business-config";
 
-const BACKEND_BASE_URL = "https://seo-blog-backend-seven.vercel.app";
+const BACKEND_BASE_URL = "https://seo-blog-backend.avengersxdeadpool.workers.dev";
 const APP_ORIGIN = BUSINESS_URL.replace(/\/$/, "");
 const DEFAULT_SITE_ID =
   process.env.NEXT_PUBLIC_SITE_ID ||
