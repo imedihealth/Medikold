@@ -32,14 +32,7 @@ export default function NotFound() {
     return (
         <PageShell>
             <main>
-                <section className="error-area section-space relative overflow-hidden">
-                    <div
-                        className="absolute inset-0 z-0 bg-cover bg-center opacity-10"
-                        style={{
-                            backgroundImage:
-                                "url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1920&auto=format&fit=crop')",
-                        }}
-                    ></div>
+                <section className="error-area section-space relative overflow-hidden bg-gradient-to-b from-[#f4f8fb] via-white to-[#f7fafc]">
                     <div className="container">
                         <div className="row justify-content-center">
                             <div className="col-xxl-10 col-xl-10 col-lg-11">
