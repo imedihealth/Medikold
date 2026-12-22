@@ -25,13 +25,18 @@ export type BlogPost = {
   metaTitle?: string;
   metaDescription?: string;
   keywords?: string[] | string;
+  tags?: string[];
   content?: string;
+  body?: string;
+  html?: string;
+  text?: string;
   coverImage?: string;
   image?: string;
   featuredImage?: string;
   category?: string;
   status?: string;
   author?: string;
+  publishedAt?: string;
   createdAt?: string;
   updatedAt?: string;
   faq?: Array<{ question?: string; answer?: string; q?: string; a?: string }>;
@@ -134,9 +139,99 @@ const buildApiUrl = (path: string, params: Record<string, string | number | unde
   return url.toString();
 };
 
-const cleanText = (value = "") =>
+export type ResolvedArticleDates = {
+  publishedDate: Date | null;
+  modifiedDate: Date | null;
+  publishedIso: string | null;
+  modifiedIso: string | null;
+  publishedLabel: string | null;
+  modifiedLabel: string | null;
+  shortPublishedLabel: string | null;
+  shortModifiedLabel: string | null;
+  isUpdated: boolean;
+};
+
+const IST_TIME_ZONE = "Asia/Kolkata";
+
+const istCalendarDayFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: IST_TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+const longDateFormatter = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: IST_TIME_ZONE,
+});
+
+const shortDateFormatter = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: IST_TIME_ZONE,
+});
+
+export const parseValidDate = (raw?: string | null): Date | null => {
+  if (!raw || typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const parsed = new Date(trimmed);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+};
+
+const getIstDay = (date: Date): string => istCalendarDayFormatter.format(date);
+
+export const resolveArticleDates = (post: {
+  publishedAt?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+}): ResolvedArticleDates => {
+  const publishedDate = parseValidDate(post.publishedAt) ?? parseValidDate(post.createdAt);
+  const rawUpdated = parseValidDate(post.updatedAt);
+
+  const modifiedDate =
+    publishedDate && rawUpdated
+      ? rawUpdated.getTime() >= publishedDate.getTime()
+        ? rawUpdated
+        : publishedDate
+      : rawUpdated ?? publishedDate;
+
+  const isUpdated = Boolean(
+    publishedDate && modifiedDate && getIstDay(modifiedDate) > getIstDay(publishedDate)
+  );
+
+  return {
+    publishedDate,
+    modifiedDate,
+    publishedIso: publishedDate ? publishedDate.toISOString() : null,
+    modifiedIso: modifiedDate ? modifiedDate.toISOString() : null,
+    publishedLabel: publishedDate ? longDateFormatter.format(publishedDate) : null,
+    modifiedLabel: modifiedDate ? longDateFormatter.format(modifiedDate) : null,
+    shortPublishedLabel: publishedDate ? shortDateFormatter.format(publishedDate) : null,
+    shortModifiedLabel: modifiedDate ? shortDateFormatter.format(modifiedDate) : null,
+    isUpdated,
+  };
+};
+
+export const getPostContent = (post: BlogPost) =>
+  (post.content || post.body || post.html || post.text || "").trim();
+
+const decodeHtmlEntities = (value = "") =>
   value
-    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&quot;/gi, '"')
+    .replace(/&ndash;/gi, "\u2013")
+    .replace(/&mdash;/gi, "\u2014")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">");
+
+const cleanText = (value = "") =>
+  decodeHtmlEntities(value.replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 
@@ -154,7 +249,9 @@ type BlogApiPayload = {
   success?: boolean;
   data?: BlogPost | BlogPost[] | null;
   totalPages?: number;
+  page?: number;
   currentPage?: number;
+  total?: number;
   totalPosts?: number;
   status: number;
 };
@@ -210,13 +307,17 @@ export const fetchBlogPosts = async ({
   siteId?: string;
 } = {}): Promise<BlogPostsResponse> => {
   const response = await fetchApi("/api/posts", { siteId, page, limit });
+  const hasRemoteData = Boolean(response?.success) && Array.isArray(response?.data);
+  const remotePosts = hasRemoteData ? (response.data as BlogPost[]) : [];
+  const useFallback = page === 1 && remotePosts.length === 0;
+  const data = useFallback ? FALLBACK_BLOG_POSTS : remotePosts;
 
   return {
-    success: Boolean(response?.success) || FALLBACK_BLOG_POSTS.length > 0,
-    data: Array.isArray(response?.data) && response.data.length > 0 ? response.data : FALLBACK_BLOG_POSTS,
+    success: Boolean(response?.success) || useFallback,
+    data,
     totalPages: Number(response?.totalPages || 1),
-    currentPage: Number(response?.currentPage || page),
-    totalPosts: Number(response?.totalPosts || FALLBACK_BLOG_POSTS.length),
+    currentPage: Number(response?.page ?? response?.currentPage ?? page),
+    totalPosts: Number(response?.total ?? response?.totalPosts ?? data.length),
     status: Number(response?.status || 0),
   };
 };
@@ -248,27 +349,50 @@ export const fetchBlogBySlug = async ({
 export const fetchAllBlogSlugs = async (
   siteId = DEFAULT_SITE_ID
 ): Promise<Array<{ slug: string; updatedAt: string | null }>> => {
-  const response = await fetchApi("/api/posts", { siteId, page: 1, limit: 1000 });
+  const firstPage = await fetchApi("/api/posts", { siteId, page: 1, limit: 100 });
 
-  if (!response?.success || !Array.isArray(response?.data)) {
+  if (!firstPage?.success || !Array.isArray(firstPage?.data)) {
     return FALLBACK_BLOG_POSTS.map((post) => ({
       slug: post.slug,
-      updatedAt: post.updatedAt || post.createdAt || null,
+      updatedAt: post.updatedAt || post.publishedAt || post.createdAt || null,
     }));
   }
 
-  const remoteSlugs = response.data
-    .filter((post: BlogPost) => post?.slug)
+  const allPosts: BlogPost[] = [...(firstPage.data as BlogPost[])];
+  const totalPages = Math.max(1, Number(firstPage.totalPages || 1));
+
+  if (totalPages > 1) {
+    const remainingPages = await Promise.all(
+      Array.from({ length: totalPages - 1 }, (_, index) =>
+        fetchApi("/api/posts", { siteId, page: index + 2, limit: 100 })
+      )
+    );
+    for (const pageRes of remainingPages) {
+      if (pageRes?.success && Array.isArray(pageRes.data)) {
+        allPosts.push(...(pageRes.data as BlogPost[]));
+      }
+    }
+  }
+
+  const seen = new Set<string>();
+  const remoteSlugs = allPosts
+    .filter((post: BlogPost) => {
+      if (!post?.slug) return false;
+      const slug = String(post.slug);
+      if (seen.has(slug)) return false;
+      seen.add(slug);
+      return true;
+    })
     .map((post: BlogPost) => ({
       slug: String(post.slug),
-      updatedAt: post.updatedAt || post.createdAt || null,
+      updatedAt: post.updatedAt || post.publishedAt || post.createdAt || null,
     }));
 
   return remoteSlugs.length > 0
     ? remoteSlugs
     : FALLBACK_BLOG_POSTS.map((post) => ({
         slug: post.slug,
-        updatedAt: post.updatedAt || post.createdAt || null,
+        updatedAt: post.updatedAt || post.publishedAt || post.createdAt || null,
       }));
 };
 
@@ -364,8 +488,8 @@ export const getRelevantBlogPosts = ({
     })
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
-      const bDate = new Date(b.post.updatedAt || b.post.createdAt || 0).getTime();
-      const aDate = new Date(a.post.updatedAt || a.post.createdAt || 0).getTime();
+      const bDate = parseValidDate(b.post.updatedAt || b.post.publishedAt || b.post.createdAt)?.getTime() ?? 0;
+      const aDate = parseValidDate(a.post.updatedAt || a.post.publishedAt || a.post.createdAt)?.getTime() ?? 0;
       return bDate - aDate;
     });
 
@@ -374,15 +498,10 @@ export const getRelevantBlogPosts = ({
 };
 
 export const formatDisplayDate = (date?: string) => {
-  if (!date) return "";
-  const parsed = new Date(date);
-  if (Number.isNaN(parsed.getTime())) return "";
+  const parsed = parseValidDate(date);
+  if (!parsed) return "";
 
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(parsed);
+  return shortDateFormatter.format(parsed);
 };
 
 export const calculateReadingTime = (html = "") => {
@@ -394,8 +513,25 @@ export const processBlogHtml = (html = "") => {
   let safeHtml = html;
 
   safeHtml = safeHtml.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "");
-  safeHtml = safeHtml.replace(/\son[a-z]+=\"[^\"]*\"/gi, "");
-  safeHtml = safeHtml.replace(/\son[a-z]+=\'[^\']*\'/gi, "");
+  safeHtml = safeHtml.replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, "");
+  safeHtml = safeHtml.replace(
+    /<(?:iframe|object|embed|form|input|button|textarea|select|meta|link|base)\b[^>]*>[\s\S]*?<\/(?:iframe|object|embed|form|input|button|textarea|select)>/gi,
+    ""
+  );
+  safeHtml = safeHtml.replace(
+    /<(?:iframe|object|embed|form|input|button|textarea|select|meta|link|base)\b[^>]*\/?\s*>/gi,
+    ""
+  );
+  safeHtml = safeHtml.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  safeHtml = safeHtml.replace(
+    /\s(?:href|src|action|formaction)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*'|\s*javascript:[^\s>]+)/gi,
+    ""
+  );
+  safeHtml = safeHtml.replace(/<\/?article\b[^>]*>/gi, "");
+
+  // The page renders post.title as the single <h1>, so strip any leading <h1>
+  // at the very start of article body HTML before demoting later <h1> tags.
+  safeHtml = safeHtml.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, "");
   safeHtml = safeHtml.replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>");
 
   const tableOfContents: Array<{ id: string; level: number; text: string }> = [];
@@ -432,42 +568,88 @@ export const processBlogHtml = (html = "") => {
   };
 };
 
-export const extractFaqItems = (post: BlogPost, safeHtml = "") => {
+export type BlogFaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type BlogFaqResult = {
+  items: BlogFaqItem[];
+  source: "structured" | "embedded";
+};
+
+const FAQ_HEADING_PATTERN = /faq|frequently\s+asked/i;
+
+const extractFaqFromHtml = (safeHtml: string): BlogFaqItem[] => {
+  const headingRegex = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi;
+  const headings: Array<{ level: number; text: string; start: number; end: number }> = [];
+
+  let match = headingRegex.exec(safeHtml);
+  while (match) {
+    headings.push({
+      level: Number(match[1]),
+      text: cleanText(match[2]),
+      start: match.index,
+      end: match.index + match[0].length,
+    });
+    match = headingRegex.exec(safeHtml);
+  }
+
+  const faqIndex = headings.findIndex((heading) => FAQ_HEADING_PATTERN.test(heading.text));
+  if (faqIndex === -1) return [];
+
+  const faqHeading = headings[faqIndex];
+  const nextSection = headings
+    .slice(faqIndex + 1)
+    .find((heading) => heading.level <= faqHeading.level);
+  const section = safeHtml.slice(faqHeading.end, nextSection?.start);
+
+  const questionLevel = faqHeading.level + 1;
+  if (questionLevel > 6) return [];
+
+  const questionRegex = new RegExp(
+    `<h([${questionLevel}-6])[^>]*>([\\s\\S]*?)<\\/h\\1>`,
+    "gi"
+  );
+  const questions: Array<{ text: string; start: number; end: number }> = [];
+  let qMatch = questionRegex.exec(section);
+  while (qMatch) {
+    questions.push({
+      text: cleanText(qMatch[2]),
+      start: qMatch.index,
+      end: qMatch.index + qMatch[0].length,
+    });
+    qMatch = questionRegex.exec(section);
+  }
+
+  return questions
+    .map((question, index) => ({
+      question: question.text,
+      answer: cleanText(section.slice(question.end, questions[index + 1]?.start)),
+    }))
+    .filter((item) => item.question && item.answer);
+};
+
+export const extractFaqItems = (post: BlogPost, safeHtml = ""): BlogFaqResult => {
   const fromPost = Array.isArray(post?.faq)
     ? post.faq
     : Array.isArray(post?.faqs)
       ? post.faqs
       : [];
 
-  const normalized = fromPost
+  const structured = fromPost
     .map((item) => ({
       question: cleanText(item?.question || item?.q || ""),
       answer: cleanText(item?.answer || item?.a || ""),
     }))
     .filter((item) => item.question && item.answer);
 
-  if (normalized.length > 0) {
-    return normalized;
+  if (structured.length > 0) {
+    return { items: structured, source: "structured" };
   }
 
-  if (!/faq/i.test(safeHtml)) {
-    return [];
-  }
-
-  const fallbackFaq = [] as Array<{ question: string; answer: string }>;
-  const faqRegex = /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
-
-  let match = faqRegex.exec(safeHtml);
-  while (match) {
-    const question = cleanText(match[1]);
-    const answer = cleanText(match[2]);
-    if (question && answer) {
-      fallbackFaq.push({ question, answer });
-    }
-    match = faqRegex.exec(safeHtml);
-  }
-
-  return fallbackFaq;
+  const embedded = extractFaqFromHtml(safeHtml);
+  return { items: embedded, source: "embedded" };
 };
 
 export const buildBreadcrumbSchema = (items: Array<{ name: string; url: string }>) => ({
@@ -511,14 +693,16 @@ export const buildBlogPostingSchema = ({
           name: rawAuthor,
         };
 
+  const dates = resolveArticleDates(post);
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post?.metaTitle || post?.title || "Blog Article",
     description: post?.metaDescription || post?.excerpt || "",
     author: authorSchema,
-    datePublished: post?.createdAt || new Date().toISOString(),
-    dateModified: post?.updatedAt || post?.createdAt || new Date().toISOString(),
+    ...(dates.publishedIso ? { datePublished: dates.publishedIso } : {}),
+    ...(dates.modifiedIso ? { dateModified: dates.modifiedIso } : {}),
     image:
       post?.coverImage ||
       post?.image ||

@@ -317,12 +317,16 @@
     justify-content: center;
   }
 
+  .postDetailContent :global(h1) {
+    font-size: clamp(30px, 4.6vw, 36px);
+  }
+
   .postDetailContent :global(h2) {
-    font-size: clamp(32px, 6vw, 44px);
+    font-size: clamp(24px, 3.6vw, 28px);
   }
 
   .postDetailContent :global(h3) {
-    font-size: clamp(26px, 5vw, 34px);
+    font-size: clamp(20px, 3vw, 24px);
   }
 }
 
@@ -361,19 +365,24 @@
     font-size: 14px;
   }
 
-  .postDetailContent :global(h2) {
-    font-size: 31px;
+  .postDetailContent :global(h1) {
+    font-size: 28px;
     line-height: 1.15;
   }
 
+  .postDetailContent :global(h2) {
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
   .postDetailContent :global(h3) {
-    font-size: 26px;
-    line-height: 1.18;
-    margin-top: 34px;
+    font-size: 20px;
+    line-height: 1.25;
+    margin-top: 30px;
   }
 
   .postDetailContent :global(h4) {
-    font-size: 22px;
+    font-size: 18px;
   }
 
   .postDetailContent :global(p),

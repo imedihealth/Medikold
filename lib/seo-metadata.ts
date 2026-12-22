@@ -40,6 +40,10 @@ type BuildPageMetadataParams = {
   ogTitle?: string;
   ogDescription?: string;
   ogType?: "website" | "article" | "profile";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  tags?: string[];
   images?: Array<{
     url: string;
     width?: number;
@@ -58,6 +62,10 @@ export function buildPageMetadata({
   ogTitle,
   ogDescription,
   ogType = "website",
+  publishedTime,
+  modifiedTime,
+  authors,
+  tags,
   images,
   robots,
   absoluteTitle = false,
@@ -82,6 +90,30 @@ export function buildPageMetadata({
 
   const resolvedTwitterImages = resolvedOgImages.map((img) => img.url);
 
+  const baseOpenGraph = {
+    title: fullDisplayTitle,
+    description: resolvedOgDescription,
+    url: canonicalUrl,
+    siteName: BUSINESS_NAME,
+    locale: "en_IN",
+    images: resolvedOgImages,
+  };
+
+  const openGraph: NonNullable<Metadata["openGraph"]> =
+    ogType === "article"
+      ? {
+          ...baseOpenGraph,
+          type: "article",
+          ...(publishedTime ? { publishedTime } : {}),
+          ...(modifiedTime ? { modifiedTime } : {}),
+          ...(authors?.length ? { authors } : {}),
+          ...(tags?.length ? { tags } : {}),
+        }
+      : {
+          ...baseOpenGraph,
+          type: ogType,
+        };
+
   return {
     title: absoluteTitle ? { absolute: cleanTitle } : cleanTitle,
     description,
@@ -92,15 +124,7 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
-    openGraph: {
-      title: fullDisplayTitle,
-      description: resolvedOgDescription,
-      url: canonicalUrl,
-      siteName: BUSINESS_NAME,
-      locale: "en_IN",
-      type: ogType,
-      images: resolvedOgImages,
-    },
+    openGraph,
     twitter: {
       card: "summary_large_image",
       title: fullDisplayTitle,

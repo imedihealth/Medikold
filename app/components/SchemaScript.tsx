@@ -50,14 +50,14 @@ export function SchemaScript({ schema, id }: SchemaScriptProps): ReactElement {
           "@graph": validSchemas.map(({ "@context": _context, ...rest }) => rest),
         };
 
-  const jsonString = serializeSchema(jsonLd as LDJsonSchema);
+  const jsonString = serializeSchema(jsonLd);
 
   return (
     <script
       id={id || "seo-schema"}
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: jsonString,
+        __html: jsonString.replace(/</g, "\\u003c"),
       }}
     />
   );

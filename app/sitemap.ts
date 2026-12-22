@@ -4,11 +4,9 @@ import { DOCTOR_PROFILES } from "@/lib/doctors";
 import { JODHPUR_KEYWORD_PAGES } from "@/lib/jodhpur-keywords";
 import { ROOT_CARE_PAGES } from "@/lib/root-care-pages";
 import { equipmentMockData } from "./data/equipment";
-import {
-  BLOG_POSTS_PER_PAGE,
-  fetchAllBlogSlugs,
-  fetchBlogPosts,
-} from "@/lib/blog-seo";
+import { fetchAllBlogSlugs, parseValidDate } from "@/lib/blog-seo";
+
+export const revalidate = 60;
 
 const BASE_URL = BUSINESS_URL.replace(/\/$/, "");
 
@@ -33,34 +31,30 @@ const STATIC_ROUTES: Array<{
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [blogSlugs, blogMeta] = await Promise.all([
-    fetchAllBlogSlugs(),
-    fetchBlogPosts({ page: 1, limit: BLOG_POSTS_PER_PAGE }),
-  ]);
+  const blogSlugs = await fetchAllBlogSlugs();
 
-  const totalBlogPages = Math.max(1, blogMeta.totalPages || 1);
+  const latestBlogDate = blogSlugs.reduce<Date | null>((latest, entry) => {
+    const validUpdated = parseValidDate(entry.updatedAt);
+    if (!validUpdated) return latest;
+    return !latest || validUpdated.getTime() > latest.getTime() ? validUpdated : latest;
+  }, null);
+
+  const blogEntries: MetadataRoute.Sitemap = blogSlugs.map((entry) => {
+    const validUpdated = parseValidDate(entry.updatedAt);
+    return {
+      url: `${BASE_URL}/blog/${entry.slug}`,
+      ...(validUpdated ? { lastModified: validUpdated } : {}),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    };
+  });
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
+    ...(route.path === "/blog" && latestBlogDate ? { lastModified: latestBlogDate } : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
-
-  const blogEntries: MetadataRoute.Sitemap = blogSlugs.map((entry) => ({
-    url: `${BASE_URL}/blog/${entry.slug}`,
-    ...(entry.updatedAt ? { lastModified: new Date(entry.updatedAt) } : {}),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  const blogPaginationEntries: MetadataRoute.Sitemap = Array.from(
-    { length: Math.max(0, totalBlogPages - 1) },
-    (_, index) => ({
-      url: `${BASE_URL}/blog/page/${index + 2}`,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    })
-  );
 
   const doctorEntries: MetadataRoute.Sitemap = DOCTOR_PROFILES.map((doctor) => ({
     url: `${BASE_URL}/doctor/${doctor.slug}`,
@@ -91,7 +85,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...doctorEntries,
     ...equipmentEntries,
     ...blogEntries,
-    ...blogPaginationEntries,
     ...rootCareEntries,
     ...jodhpurKeywordEntries,
   ];

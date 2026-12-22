@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { BLOG_ENQUIRY_TURNSTILE_ACTION } from "@/lib/turnstile-actions";
 import TurnstileWidget from "../TurnstileWidget";
+
+const emptySubscribe = () => () => {};
 
 type Props = {
   brand: string;
@@ -34,15 +36,13 @@ export default function BlogLeadPopup({
   delayMs = 4000,
 }: Props) {
   const id = useId();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [mode, setMode] = useState<"hidden" | "popup" | "reopen">("hidden");
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [verifying, setVerifying] = useState(false);
   const [verifyError, setVerifyError] = useState("");
   const storageKey = `blog-enquiry-prompt:${brand}:v2`;
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     try {
@@ -58,11 +58,14 @@ export default function BlogLeadPopup({
   useEffect(() => {
     if (mode !== "popup") return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismiss();
+      if (event.key === "Escape") {
+        try { sessionStorage.setItem(storageKey, "seen"); } catch { /* Ignore storage errors. */ }
+        setMode("reopen");
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [mode]);
+  }, [mode, storageKey]);
 
   useEffect(() => {
     if (mode !== "popup") return;
@@ -103,13 +106,20 @@ export default function BlogLeadPopup({
     const fields = new FormData(formEl);
     const name = String(fields.get("name") || "").trim();
     const phone = String(fields.get("phone") || "").replace(/\D/g, "");
-    if (!name || phone.length < 10 || phone.length > 13) {
-      const input = formEl.elements.namedItem("phone") as HTMLInputElement | null;
-      input?.setCustomValidity("Enter a valid 10-digit mobile number.");
+    const nameInput = formEl.elements.namedItem("name") as HTMLInputElement | null;
+    const phoneInput = formEl.elements.namedItem("phone") as HTMLInputElement | null;
+    nameInput?.setCustomValidity("");
+    phoneInput?.setCustomValidity("");
+    if (!name) {
+      nameInput?.setCustomValidity("Please enter your name.");
       formEl.reportValidity();
       return;
     }
-    (formEl.elements.namedItem("phone") as HTMLInputElement | null)?.setCustomValidity("");
+    if (phone.length < 10 || phone.length > 13) {
+      phoneInput?.setCustomValidity("Enter a valid 10-digit mobile number.");
+      formEl.reportValidity();
+      return;
+    }
     if (!turnstileToken) {
       setVerifyError("Please complete the human verification first.");
       return;
@@ -286,7 +296,7 @@ export default function BlogLeadPopup({
           <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
             <div>
               <label htmlFor={`${id}-name`} style={{ display: "block", fontSize: 12, fontWeight: 700, color: "#334155", marginBottom: 4 }}>Your name</label>
-              <input id={`${id}-name`} name="name" type="text" autoComplete="name" required maxLength={80} placeholder="Full name"
+              <input id={`${id}-name`} name="name" type="text" autoComplete="name" required maxLength={80} placeholder="Full name" onInput={(event) => event.currentTarget.setCustomValidity("")}
                 style={{ width: "100%", boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: 10, padding: "11px 13px", color: "#0b1734", background: "#fff", fontSize: 15 }} />
             </div>
             <div>

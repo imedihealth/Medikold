@@ -16,7 +16,7 @@ import {
     buildBlogListPath,
     buildCanonicalUrl,
     fetchBlogPosts,
-    formatDisplayDate,
+    resolveArticleDates,
 } from "@/lib/blog-seo";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
@@ -102,32 +102,51 @@ export default async function BlogPage() {
                                     </div>
                                 )}
 
-                                {posts.map((post) => (
-                                    <div className={`blog-item mb-40 ${styles.postCard}`} key={post._id || post.slug}>
-                                        <div className={`blog-thumb w-img ${styles.postThumb}`}>
-                                            <Link href={`/blog/${post.slug}`}>
-                                                <img
-                                                    className={styles.postImage}
-                                                    src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop"}
-                                                    alt={`${post.title} cover image`}
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                />
-                                            </Link>
-                                        </div>
-                                        <div className="blog-content">
-                                            <div className="blog-meta d-flex align-items-center gap-3 mb-15">
-                                                <span><i className="fa-regular fa-calendar"></i> {formatDisplayDate(post.createdAt) || "Updated recently"}</span>
-                                                <span><i className="fa-regular fa-tag"></i> {post.category || "General"}</span>
+                                {posts.map((post) => {
+                                    const dates = resolveArticleDates(post);
+                                    return (
+                                        <div className={`blog-item mb-40 ${styles.postCard}`} key={post._id || post.slug}>
+                                            <div className={`blog-thumb w-img ${styles.postThumb}`}>
+                                                <Link href={`/blog/${post.slug}`}>
+                                                    <img
+                                                        className={styles.postImage}
+                                                        src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop"}
+                                                        alt={`${post.title} cover image`}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    />
+                                                </Link>
                                             </div>
-                                            <h4><Link href={`/blog/${post.slug}`}>{post.title}</Link></h4>
-                                            <p>{post.excerpt || post.metaDescription || "Read practical healthcare insights and guidance from the Medikold team."}</p>
-                                            <Link href={`/blog/${post.slug}`} className="blog-link">
-                                                Read More <i className="fa-regular fa-angle-right"></i>
-                                            </Link>
+                                            <div className="blog-content">
+                                                <div className="blog-meta d-flex align-items-center flex-wrap gap-3 mb-15">
+                                                    {dates.isUpdated && dates.modifiedIso && dates.publishedIso ? (
+                                                        <span>
+                                                            <i className="fa-regular fa-calendar"></i>{" "}
+                                                            Updated <time dateTime={dates.modifiedIso}>{dates.shortModifiedLabel}</time>
+                                                            {" · "}Published <time dateTime={dates.publishedIso}>{dates.shortPublishedLabel}</time>
+                                                        </span>
+                                                    ) : dates.publishedIso ? (
+                                                        <span>
+                                                            <i className="fa-regular fa-calendar"></i>{" "}
+                                                            <time dateTime={dates.publishedIso}>{dates.shortPublishedLabel}</time>
+                                                        </span>
+                                                    ) : dates.modifiedIso ? (
+                                                        <span>
+                                                            <i className="fa-regular fa-calendar"></i>{" "}
+                                                            Updated <time dateTime={dates.modifiedIso}>{dates.shortModifiedLabel}</time>
+                                                        </span>
+                                                    ) : null}
+                                                    <span><i className="fa-regular fa-tag"></i> {post.category || "General"}</span>
+                                                </div>
+                                                <h4><Link href={`/blog/${post.slug}`}>{post.title}</Link></h4>
+                                                <p>{post.excerpt || post.metaDescription || "Read practical healthcare insights and guidance from the Medikold team."}</p>
+                                                <Link href={`/blog/${post.slug}`} className="blog-link">
+                                                    Read More <i className="fa-regular fa-angle-right"></i>
+                                                </Link>
+                                            </div>
                                         </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
 
                                 {/* Pagination */}
                                 {totalPages > 1 && (
@@ -172,17 +191,6 @@ export default async function BlogPage() {
                             {/* Sidebar */}
                             <div className="col-xxl-4 col-xl-4 col-lg-4">
                                 <aside className={`blog-sidebar ${styles.sidebar}`}>
-                                    {/* Search */}
-                                    <div className={`sidebar-widget sidebar-search mb-40 ${styles.sidebarCard}`}>
-                                        <div className={`sidebar-search-input ${styles.searchInput}`}>
-                                            <form action="#">
-                                                <input type="text" placeholder="Search here..." aria-label="Search blog posts" />
-                                                <button type="submit" aria-label="Submit search">
-                                                    <i className="fa-regular fa-search"></i>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
                                     {/* Categories */}
                                     <div className={`sidebar-widget sidebar-category mb-40 ${styles.sidebarCard}`}>
                                         <div className="sidebar-widget-title"><h4>Categories</h4></div>
@@ -196,25 +204,38 @@ export default async function BlogPage() {
                                     <div className={`sidebar-widget sidebar-recent-post mb-40 ${styles.sidebarCard}`}>
                                         <div className="sidebar-widget-title"><h4>Recent Post</h4></div>
                                         <div className={styles.recentList}>
-                                            {posts.slice(0, 3).map((post) => (
-                                                <div className="recent-post-item d-flex align-items-center gap-3" key={post._id || post.slug}>
-                                                    <div className={`recent-post-thumb ${styles.recentThumb}`}>
-                                                        <Link href={`/blog/${post.slug}`}>
-                                                            <img
-                                                                className={styles.recentImage}
-                                                                src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"}
-                                                                alt={`${post.title} thumbnail`}
-                                                                loading="lazy"
-                                                                decoding="async"
-                                                            />
-                                                        </Link>
+                                            {posts.slice(0, 3).map((post) => {
+                                                const dates = resolveArticleDates(post);
+                                                return (
+                                                    <div className="recent-post-item d-flex align-items-center gap-3" key={post._id || post.slug}>
+                                                        <div className={`recent-post-thumb ${styles.recentThumb}`}>
+                                                            <Link href={`/blog/${post.slug}`}>
+                                                                <img
+                                                                    className={styles.recentImage}
+                                                                    src={post.coverImage || post.image || post.featuredImage || "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop"}
+                                                                    alt={`${post.title} thumbnail`}
+                                                                    loading="lazy"
+                                                                    decoding="async"
+                                                                />
+                                                            </Link>
+                                                        </div>
+                                                        <div className="recent-post-content">
+                                                            {dates.isUpdated && dates.modifiedIso ? (
+                                                                <span>
+                                                                    Updated <time dateTime={dates.modifiedIso}>{dates.shortModifiedLabel}</time>
+                                                                </span>
+                                                            ) : dates.publishedIso ? (
+                                                                <time dateTime={dates.publishedIso}>{dates.shortPublishedLabel}</time>
+                                                            ) : dates.modifiedIso ? (
+                                                                <span>
+                                                                    Updated <time dateTime={dates.modifiedIso}>{dates.shortModifiedLabel}</time>
+                                                                </span>
+                                                            ) : null}
+                                                            <h6><Link href={`/blog/${post.slug}`}>{post.title.length > 42 ? `${post.title.substring(0, 42)}...` : post.title}</Link></h6>
+                                                        </div>
                                                     </div>
-                                                    <div className="recent-post-content">
-                                                        <span>{formatDisplayDate(post.createdAt) || "Latest"}</span>
-                                                        <h6><Link href={`/blog/${post.slug}`}>{post.title.length > 42 ? `${post.title.substring(0, 42)}...` : post.title}</Link></h6>
-                                                    </div>
-                                                </div>
-                                            ))}
+                                                );
+                                            })}
                                         </div>
                                     </div>
                                     {/* Tags */}

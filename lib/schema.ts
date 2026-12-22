@@ -389,12 +389,11 @@ export function generateOfferCatalogSchema(
 // ============================================================================
 
 /**
- * Safely serialize schema to JSON string
- * Handles circular references and undefined values
+ * Safely serialize schema to JSON string and escape `<` to prevent script-tag breakouts
  */
-export function serializeSchema(schema: LDJsonSchema): string {
+export function serializeSchema(schema: LDJsonSchema | Record<string, unknown>): string {
   try {
-    return JSON.stringify(schema);
+    return JSON.stringify(schema).replace(/</g, "\\u003c");
   } catch (error) {
     console.error("Schema serialization error:", error);
     return "{}";

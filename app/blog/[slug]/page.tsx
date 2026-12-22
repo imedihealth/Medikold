@@ -18,8 +18,9 @@ import {
     fetchAllBlogSlugs,
     fetchBlogBySlug,
     fetchBlogPosts,
-    formatDisplayDate,
+    getPostContent,
     processBlogHtml,
+    resolveArticleDates,
 } from "@/lib/blog-seo";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: BlogSlugPageProps): Promise<M
     const { slug } = await params;
     const response = await fetchBlogBySlug({ slug });
 
-    if (!response.success || !response.data) {
+    if (!response.success || !response.data || !getPostContent(response.data)) {
         return {
             title: "Blog Post Not Found",
             description: "The requested blog post could not be found.",
@@ -54,6 +55,15 @@ export async function generateMetadata({ params }: BlogSlugPageProps): Promise<M
     const description = post.metaDescription || post.excerpt || `Read ${articleTitle} on Medikold's blog.`;
     const canonicalPath = buildBlogPostPath(slug);
     const canonicalUrl = buildCanonicalUrl(canonicalPath);
+    const dates = resolveArticleDates(post);
+    const authorName = /ashish\s+kalla/i.test(post.author || "")
+        ? "Dr. Ashish Kalla"
+        : post.author?.trim() || "Medikold Editorial Team";
+    const tags = Array.isArray(post.tags) && post.tags.length > 0
+        ? post.tags
+        : post.category
+            ? [post.category]
+            : undefined;
     const keywords = Array.isArray(post.keywords)
         ? post.keywords
         : typeof post.keywords === "string"
@@ -68,6 +78,10 @@ export async function generateMetadata({ params }: BlogSlugPageProps): Promise<M
         keywords,
         ogType: "article",
         ogTitle: articleTitle,
+        publishedTime: dates.publishedIso ?? undefined,
+        modifiedTime: dates.modifiedIso ?? undefined,
+        authors: [authorName],
+        tags,
         images: imageUrl ? [{ url: imageUrl, alt: articleTitle }] : undefined,
     });
 }
@@ -81,10 +95,16 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
     }
 
     const post = response.data;
+    const postContent = getPostContent(post);
+    if (!postContent) {
+        notFound();
+    }
+
     const articleTitle = post.title;
-    const { safeHtml } = processBlogHtml(post.content || "");
+    const { safeHtml } = processBlogHtml(postContent);
     const readingTime = calculateReadingTime(safeHtml);
-    const faqItems = extractFaqItems(post, safeHtml);
+    const faqResult = extractFaqItems(post, safeHtml);
+    const dates = resolveArticleDates(post);
 
     const canonicalPath = buildBlogPostPath(slug);
     const canonicalUrl = buildCanonicalUrl(canonicalPath);
@@ -96,11 +116,11 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
 
     const blogPostingSchema = buildBlogPostingSchema({ post, canonicalUrl }) as LDJsonSchema;
     const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbItems) as LDJsonSchema;
-    const faqSchema = faqItems.length
+    const faqSchema = faqResult.items.length
         ? {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: faqItems.map((item) => ({
+            mainEntity: faqResult.items.map((item) => ({
                 "@type": "Question",
                 name: item.question,
                 acceptedAnswer: {
@@ -148,7 +168,31 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                                     )}
                                     <div className={`blog-details-content ${styles.postDetailContent}`}>
                                         <div className="blog-meta d-flex align-items-center flex-wrap gap-3 mb-20">
-                                            <span><i className="fa-regular fa-calendar"></i> {formatDisplayDate(post.createdAt) || "Latest"}</span>
+                                            {dates.isUpdated && dates.modifiedIso && dates.publishedIso ? (
+                                                <>
+                                                    <span>
+                                                        <i className="fa-regular fa-calendar"></i>{" "}
+                                                        <strong>Updated on</strong>{" "}
+                                                        <time dateTime={dates.modifiedIso}>{dates.modifiedLabel}</time>
+                                                    </span>
+                                                    <span>
+                                                        Originally published on{" "}
+                                                        <time dateTime={dates.publishedIso}>{dates.publishedLabel}</time>
+                                                    </span>
+                                                </>
+                                            ) : dates.publishedIso ? (
+                                                <span>
+                                                    <i className="fa-regular fa-calendar"></i>{" "}
+                                                    Published on{" "}
+                                                    <time dateTime={dates.publishedIso}>{dates.publishedLabel}</time>
+                                                </span>
+                                            ) : dates.modifiedIso ? (
+                                                <span>
+                                                    <i className="fa-regular fa-calendar"></i>{" "}
+                                                    Updated on{" "}
+                                                    <time dateTime={dates.modifiedIso}>{dates.modifiedLabel}</time>
+                                                </span>
+                                            ) : null}
                                             <span>
                                                 <i className="fa-regular fa-user"></i>{" "}
                                                 {isDrAshish ? (
@@ -188,11 +232,11 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
                                         </div>
                                     )}
 
-                                    {faqItems.length > 0 && (
+                                    {faqResult.source === "structured" && faqResult.items.length > 0 && (
                                         <section className="mt-40" aria-labelledby="faq-heading">
                                             <h4 id="faq-heading" className="mb-20">Frequently Asked Questions</h4>
                                             <div className="space-y-4">
-                                                {faqItems.map((item) => (
+                                                {faqResult.items.map((item) => (
                                                     <div key={item.question} className="mb-20">
                                                         <h6>{item.question}</h6>
                                                         <p>{item.answer}</p>
