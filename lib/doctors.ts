@@ -33,11 +33,11 @@ export const DOCTOR_PROFILES: DoctorProfile[] = [
     role: "Longevity, Metabolic Health and Internal Medicine",
     leadershipRoles: [
       "Founding Clinical Partner & Chief Clinical Officer — UN:BLOC",
-      "Founder — iMedi.Health",
+      "Founder — IMEDI.HEALTH",
       "Founder — ABCD Health",
     ],
     description:
-      "Dr. Ashish Kalla specializes in Longevity, Metabolic Health and Internal Medicine. He is Founding Clinical Partner & Chief Clinical Officer — UN:BLOC, Founder — iMedi.Health, and Founder — ABCD Health, with clinical work covering obesity, diabetes, thyroid disorders, hypertension, and long-term chronic disease care.",
+      "Dr. Ashish Kalla specializes in Longevity, Metabolic Health and Internal Medicine. He is Founding Clinical Partner & Chief Clinical Officer — UN:BLOC, Founder — IMEDI.HEALTH, and Founder — ABCD Health, with clinical work covering obesity, diabetes, thyroid disorders, hypertension, and long-term chronic disease care.",
     experience: "20+ years of clinical experience, as stated on his practice website",
     expertise: [
       "Internal Medicine",

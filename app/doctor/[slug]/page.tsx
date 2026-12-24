@@ -84,7 +84,7 @@ export default async function DoctorSlugPage({ params }: DoctorSlugPageProps) {
     jobTitle: doctor.role,
     affiliation: [
       { "@type": "Organization", name: "UN:BLOC" },
-      { "@type": "Organization", name: "iMedi.Health" },
+      { "@type": "Organization", name: "IMEDI.HEALTH" },
       { "@type": "Organization", name: "ABCD Health" },
     ],
     description: doctor.description,
