@@ -1,18 +1,29 @@
 import "server-only";
 
 import { BUSINESS_NAME, BUSINESS_URL } from "./business-config";
+import {
+  fetchSanityAllSlugs,
+  fetchSanityBlogBySlug,
+  fetchSanityBlogList,
+} from "./sanityBlog";
 
-const BACKEND_BASE_URL = "https://seo-blog-backend.avengersxdeadpool.workers.dev";
 const APP_ORIGIN = BUSINESS_URL.replace(/\/$/, "");
-const DEFAULT_SITE_ID =
-  process.env.NEXT_PUBLIC_SITE_ID ||
-  (() => {
-    try {
-      return new URL(BUSINESS_URL).hostname.replace(/^www\./i, "");
-    } catch {
-      return "medikold.com";
-    }
-  })();
+const SANITY_SITE_ID = process.env.NEXT_PUBLIC_SANITY_SITE_ID || "medikold";
+
+const toSanitySiteId = (siteId?: string) => {
+  const normalized = (siteId || "").trim().toLowerCase();
+  if (
+    !normalized ||
+    normalized === "medikold.com" ||
+    normalized === "www.medikold.com" ||
+    normalized === "medikold"
+  ) {
+    return SANITY_SITE_ID;
+  }
+  return normalized;
+};
+
+const DEFAULT_SITE_ID = SANITY_SITE_ID;
 
 export const BLOG_REVALIDATE_SECONDS = 60;
 export const BLOG_POSTS_PER_PAGE = 6;
@@ -127,18 +138,6 @@ type BlogPostResponse = {
   status: number;
 };
 
-const buildApiUrl = (path: string, params: Record<string, string | number | undefined>) => {
-  const url = new URL(path, `${BACKEND_BASE_URL.replace(/\/$/, "")}/`);
-
-  for (const [key, value] of Object.entries(params)) {
-    if (value !== undefined && value !== null && value !== "") {
-      url.searchParams.set(key, String(value));
-    }
-  }
-
-  return url.toString();
-};
-
 export type ResolvedArticleDates = {
   publishedDate: Date | null;
   modifiedDate: Date | null;
@@ -245,58 +244,6 @@ const slugify = (value: string) =>
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
 
-type BlogApiPayload = {
-  success?: boolean;
-  data?: BlogPost | BlogPost[] | null;
-  totalPages?: number;
-  page?: number;
-  currentPage?: number;
-  total?: number;
-  totalPosts?: number;
-  status: number;
-};
-
-const fetchApi = async (
-  path: string,
-  params: Record<string, string | number | undefined>,
-  revalidate = BLOG_REVALIDATE_SECONDS
-): Promise<BlogApiPayload> => {
-  try {
-    const response = await fetch(buildApiUrl(path, params), {
-      next: { revalidate },
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-
-    if (!response.ok) {
-      return {
-        success: false,
-        data: null,
-        totalPages: 0,
-        currentPage: 1,
-        totalPosts: 0,
-        status: response.status,
-      };
-    }
-
-    const payload = (await response.json()) as Partial<BlogApiPayload>;
-    return {
-      ...payload,
-      status: response.status,
-    };
-  } catch {
-    return {
-      success: false,
-      data: null,
-      totalPages: 0,
-      currentPage: 1,
-      totalPosts: 0,
-      status: 0,
-    };
-  }
-};
-
 export const fetchBlogPosts = async ({
   page = 1,
   limit = BLOG_POSTS_PER_PAGE,
@@ -306,19 +253,23 @@ export const fetchBlogPosts = async ({
   limit?: number;
   siteId?: string;
 } = {}): Promise<BlogPostsResponse> => {
-  const response = await fetchApi("/api/posts", { siteId, page, limit });
-  const hasRemoteData = Boolean(response?.success) && Array.isArray(response?.data);
-  const remotePosts = hasRemoteData ? (response.data as BlogPost[]) : [];
+  const response = await fetchSanityBlogList({
+    siteId: toSanitySiteId(siteId),
+    page,
+    limit,
+    revalidate: BLOG_REVALIDATE_SECONDS,
+  });
+  const remotePosts = response.success ? (response.data as BlogPost[]) : [];
   const useFallback = page === 1 && remotePosts.length === 0;
   const data = useFallback ? FALLBACK_BLOG_POSTS : remotePosts;
 
   return {
-    success: Boolean(response?.success) || useFallback,
+    success: response.success || useFallback,
     data,
-    totalPages: Number(response?.totalPages || 1),
-    currentPage: Number(response?.page ?? response?.currentPage ?? page),
-    totalPosts: Number(response?.total ?? response?.totalPosts ?? data.length),
-    status: Number(response?.status || 0),
+    totalPages: response.totalPages || 1,
+    currentPage: response.currentPage || page,
+    totalPosts: useFallback ? data.length : response.totalPosts,
+    status: response.status || 200,
   };
 };
 
@@ -333,60 +284,28 @@ export const fetchBlogBySlug = async ({
     return { success: false, data: null, status: 0 };
   }
 
-  const response = await fetchApi(`/api/posts/${encodeURIComponent(slug)}`, { siteId });
+  const response = await fetchSanityBlogBySlug({
+    siteId: toSanitySiteId(siteId),
+    slug,
+    revalidate: BLOG_REVALIDATE_SECONDS,
+  });
   const fallbackPost = FALLBACK_BLOG_POSTS.find((post) => post.slug === slug) || null;
-
-  const remotePost =
-    response?.data && !Array.isArray(response.data) ? response.data : null;
+  const remotePost = response.data ? (response.data as BlogPost) : null;
 
   return {
-    success: Boolean(response?.success) || Boolean(fallbackPost),
+    success: response.success || Boolean(fallbackPost),
     data: remotePost || fallbackPost,
-    status: Number(response?.status || 0),
+    status: response.status || 0,
   };
 };
 
 export const fetchAllBlogSlugs = async (
   siteId = DEFAULT_SITE_ID
 ): Promise<Array<{ slug: string; updatedAt: string | null }>> => {
-  const firstPage = await fetchApi("/api/posts", { siteId, page: 1, limit: 100 });
-
-  if (!firstPage?.success || !Array.isArray(firstPage?.data)) {
-    return FALLBACK_BLOG_POSTS.map((post) => ({
-      slug: post.slug,
-      updatedAt: post.updatedAt || post.publishedAt || post.createdAt || null,
-    }));
-  }
-
-  const allPosts: BlogPost[] = [...(firstPage.data as BlogPost[])];
-  const totalPages = Math.max(1, Number(firstPage.totalPages || 1));
-
-  if (totalPages > 1) {
-    const remainingPages = await Promise.all(
-      Array.from({ length: totalPages - 1 }, (_, index) =>
-        fetchApi("/api/posts", { siteId, page: index + 2, limit: 100 })
-      )
-    );
-    for (const pageRes of remainingPages) {
-      if (pageRes?.success && Array.isArray(pageRes.data)) {
-        allPosts.push(...(pageRes.data as BlogPost[]));
-      }
-    }
-  }
-
-  const seen = new Set<string>();
-  const remoteSlugs = allPosts
-    .filter((post: BlogPost) => {
-      if (!post?.slug) return false;
-      const slug = String(post.slug);
-      if (seen.has(slug)) return false;
-      seen.add(slug);
-      return true;
-    })
-    .map((post: BlogPost) => ({
-      slug: String(post.slug),
-      updatedAt: post.updatedAt || post.publishedAt || post.createdAt || null,
-    }));
+  const remoteSlugs = await fetchSanityAllSlugs(
+    toSanitySiteId(siteId),
+    BLOG_REVALIDATE_SECONDS
+  );
 
   return remoteSlugs.length > 0
     ? remoteSlugs
